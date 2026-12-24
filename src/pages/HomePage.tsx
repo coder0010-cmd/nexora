@@ -1,0 +1,21 @@
+import { AboutPreviewSection } from '../components/home/AboutPreviewSection';
+import { ArchitectureSchematic } from '../components/home/ArchitectureSchematic';
+import { FeaturedProjectsSection } from '../components/home/FeaturedProjectsSection';
+import { HeroSection } from '../components/home/HeroSection';
+import { ResearchPreviewSection } from '../components/home/ResearchPreviewSection';
+import { TechDiscoveriesSection } from '../components/home/TechDiscoveriesSection';
+import { ToolsPreviewSection } from '../components/home/ToolsPreviewSection';
+
+export function HomePage() {
+  return (
+    <div className="nx-page-enter">
+      <HeroSection />
+      <ArchitectureSchematic />
+      <FeaturedProjectsSection />
+      <ToolsPreviewSection />
+      <TechDiscoveriesSection />
+      <ResearchPreviewSection />
+      <AboutPreviewSection />
+    </div>
+  );
+}

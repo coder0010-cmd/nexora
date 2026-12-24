@@ -1,0 +1,143 @@
+import { Menu, Search, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useRouter } from '../../context/useRouter';
+import { NAV_ITEMS } from '../../data';
+import { NexoraLogo } from '../ui/NexoraLogo';
+
+export function Navbar() {
+  const {
+    route,
+    navigate,
+    setSearchOpen,
+    mobileMenuOpen,
+    setMobileMenuOpen,
+  } = useRouter();
+
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 18);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300 sm:px-6 ${
+          scrolled
+            ? 'nx-nav-glass shadow-[0_24px_60px_-18px_rgba(0,0,0,0.85)]'
+            : 'border border-[#9BCBB0]/12 bg-[#081A16]/65 backdrop-blur-md'
+        }`}
+      >
+        {/* Left: Brand */}
+        <button
+          type="button"
+          onClick={() => navigate('/')}
+          aria-label="NEXORA Home"
+          className="rounded-xl p-1 text-left transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5AA78]"
+        >
+          <NexoraLogo />
+        </button>
+
+        {/* Center: Desktop Navigation */}
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+          {NAV_ITEMS.map((item) => {
+            const isActive = route.basePath === item.path;
+            return (
+              <button
+                key={item.path}
+                type="button"
+                onClick={() => navigate(item.path)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative rounded-xl px-3.5 py-2 text-[13px] font-medium tracking-[0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C5AA78]/70 ${
+                  isActive
+                    ? 'text-[#F0F2E9]'
+                    : 'text-[#A5B5AA] hover:bg-[#112D25]/60 hover:text-[#F0F2E9]'
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3.5 bottom-1 h-[1.5px] rounded-full bg-gradient-to-r from-[#368363] via-[#C5AA78] to-[#368363]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Right: Command Search + Mobile Drawer Trigger */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Search NEXORA"
+            className="group flex items-center gap-2.5 rounded-xl border border-[#9BCBB0]/16 bg-[#112D25]/70 px-3 py-1.5 text-xs text-[#A5B5AA] transition-all duration-200 hover:border-[#C5AA78]/45 hover:bg-[#19382D] hover:text-[#F0F2E9]"
+          >
+            <Search className="h-3.5 w-3.5 text-[#9BCBB0] transition-colors group-hover:text-[#C5AA78]" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="hidden rounded border border-[#9BCBB0]/20 bg-[#081A16]/80 px-1.5 py-0.5 font-mono-tech text-[10px] text-[#9BCBB0] md:inline-block">
+              ⌘K
+            </kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#9BCBB0]/18 bg-[#112D25]/70 text-[#F0F2E9] transition-colors hover:border-[#C5AA78]/40 hover:bg-[#19382D] lg:hidden"
+          >
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Responsive Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="mx-auto mt-2 max-w-7xl overflow-hidden rounded-2xl border border-[#9BCBB0]/20 bg-[#0D211B]/95 p-4 shadow-2xl backdrop-blur-xl lg:hidden">
+          <div className="mb-3 flex items-center justify-between border-b border-[#9BCBB0]/12 pb-2.5">
+            <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#C5AA78] uppercase">
+              PLATFORM NAVIGATION
+            </span>
+            <span className="font-mono-tech text-[10px] text-[#A5B5AA]">
+              EXPLORE · ENGINEER · EVOLVE
+            </span>
+          </div>
+          <nav aria-label="Mobile navigation" className="grid gap-1.5">
+            {NAV_ITEMS.map((item) => {
+              const isActive = route.basePath === item.path;
+              return (
+                <button
+                  key={item.path}
+                  type="button"
+                  onClick={() => navigate(item.path)}
+                  className={`flex items-center justify-between rounded-xl border px-3.5 py-3 text-left transition-all ${
+                    isActive
+                      ? 'border-[#C5AA78]/45 bg-[#19382D]/85 text-[#F0F2E9]'
+                      : 'border-transparent bg-[#112D25]/45 text-[#A5B5AA] hover:border-[#9BCBB0]/20 hover:text-[#F0F2E9]'
+                  }`}
+                >
+                  <div>
+                    <div className="text-sm font-medium">{item.label}</div>
+                    <div className="mt-0.5 text-[11px] text-[#A5B5AA]/80">
+                      {item.description}
+                    </div>
+                  </div>
+                  <span className="font-mono-tech text-[11px] text-[#C5AA78]">
+                    {item.code}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

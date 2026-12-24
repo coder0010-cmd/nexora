@@ -1,0 +1,66 @@
+import { useState } from 'react';
+import type { MediaAsset } from '../../types/content';
+
+interface MediaFrameProps {
+  asset: MediaAsset;
+  className?: string;
+  aspectClass?: string;
+  hoverZoom?: boolean;
+  vignette?: boolean;
+  priority?: boolean;
+  topRightTag?: string;
+}
+
+export function MediaFrame({
+  asset,
+  className = '',
+  aspectClass = 'aspect-[16/9]',
+  hoverZoom = true,
+  vignette = true,
+  priority = false,
+  topRightTag,
+}: MediaFrameProps) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const hasError = failedSrc === asset.src;
+
+  return (
+    <div
+      className={`relative overflow-hidden bg-[#0D211B] ${aspectClass} ${className}`}
+    >
+      {!hasError ? (
+        <img
+          src={asset.src}
+          alt={asset.alt}
+          loading="eager"
+          decoding={priority ? 'sync' : 'async'}
+          onError={() => setFailedSrc(asset.src)}
+          style={{ objectPosition: asset.focalPoint ?? 'center center' }}
+          className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
+            hoverZoom ? 'group-hover:scale-[1.035]' : ''
+          }`}
+        />
+      ) : (
+        <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_center,rgba(54,131,99,0.22),#081A16_75%)] p-6 pt-14 text-center">
+          <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#C5AA78] uppercase">
+            Visual Frame Unavailable
+          </span>
+          <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#A5B5AA]">
+            {asset.alt}
+          </p>
+        </div>
+      )}
+
+      {vignette && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081A16]/85 via-[#081A16]/15 to-transparent"
+        />
+      )}
+      {topRightTag && (
+        <span className="pointer-events-none absolute top-3.5 right-3.5 z-10 rounded-full border border-[#9BCBB0]/20 bg-[#081A16]/75 px-3 py-1 font-mono-tech text-[10px] tracking-[0.14em] text-[#9BCBB0] uppercase backdrop-blur-md">
+          {topRightTag}
+        </span>
+      )}
+    </div>
+  );
+}
