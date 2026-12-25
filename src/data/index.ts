@@ -118,5 +118,33 @@ export const searchPlatformContent = (query: string): SearchResultItem[] => {
     route: `/research/${r.slug}`,
   }));
 
-  return [...projectHits, ...toolHits, ...articleHits, ...researchHits];
+  const rawBioEntries: SearchResultItem[] = [
+    {
+      id: 'bio-ai-lab',
+      kind: 'Project',
+      title: 'HELIX — AI in Biology & 3D DNA Lab',
+      subtitle: 'Interactive 3D B-DNA helix, replication, transcription, translation & mutations (Built by Abhishek · Idea by Ved)',
+      category: 'Use of AI in Biology',
+      code: 'BIO-AI',
+      route: '/bio-ai',
+    },
+    {
+      id: 'bio-ai-mutations',
+      kind: 'AI Tool',
+      title: 'Genetic Mutation & Codon Simulator',
+      subtitle: 'Live before-and-after DNA, mRNA, and amino acid translation analysis for substitutions and frameshifts',
+      category: 'AI in Biology',
+      code: 'MOD-07',
+      route: '/bio-ai/mutations',
+    },
+  ];
+
+  const bioAiEntries = rawBioEntries.filter((item) =>
+    [item.title, item.subtitle, item.category, 'DNA', 'Biology', 'Helix', 'Genomics']
+      .join(' ')
+      .toLowerCase()
+      .includes(q),
+  );
+
+  return [...bioAiEntries, ...projectHits, ...toolHits, ...articleHits, ...researchHits];
 };

@@ -23,9 +23,11 @@ export function Footer() {
               {SITE_CONFIG.tagline}
             </p>
             <p className="max-w-sm text-sm leading-relaxed text-[#A5B5AA]">
-              An independent AI innovation and technology platform uniting experimental
-              intelligence systems, modular tool interfaces, semiconductor explorations,
-              and technical notes.
+              An independent AI innovation and technology platform created by{' '}
+              <strong className="font-medium text-[#F0F2E9]">Abhishek</strong>, uniting
+              experimental intelligence systems, modular tools, AI in biology (HELIX — idea
+              by <strong className="font-medium text-[#C5AA78]">Ved</strong>), and
+              technical notes.
             </p>
           </div>
 
@@ -52,9 +54,19 @@ export function Footer() {
           {/* Featured Lab Entries */}
           <div className="md:col-span-3">
             <h3 className="font-mono-tech text-[11px] tracking-[0.16em] text-[#C5AA78] uppercase">
-              AI Lab Modules
+              AI &amp; Bio-AI Modules
             </h3>
             <ul className="mt-4 space-y-2.5">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('/bio-ai')}
+                  className="group inline-flex items-center gap-1.5 text-left text-sm text-[#9BCBB0] transition-colors hover:text-[#F0F2E9]"
+                >
+                  <span>HELIX 3D Bio-AI Lab</span>
+                  <ArrowUpRight className="h-3 w-3 text-[#C5AA78]" />
+                </button>
+              </li>
               {LAB_PROJECTS.slice(0, 4).map((project) => (
                 <li key={project.id}>
                   <button

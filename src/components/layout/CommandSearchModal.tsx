@@ -158,7 +158,7 @@ function CommandSearchDialog({
           <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#A5B5AA] uppercase">
             Index:
           </span>
-          {['Silicon', 'Photonics', 'Quantum', 'Inference', 'SRAM'].map((term) => (
+          {['Silicon', 'DNA', 'Biology', 'Photonics', 'Quantum', 'SRAM'].map((term) => (
             <button
               key={term}
               type="button"

@@ -59,8 +59,22 @@
   font-family: var(--font-serif);
 }
 
-.font-mono-tech {
+.font-mono-tech,
+.font-lab-mono {
   font-family: var(--font-mono);
+}
+
+.font-lab-display {
+  font-family: var(--font-display);
+}
+
+.font-lab-serif {
+  font-family: var(--font-serif);
+}
+
+.hlx-panel {
+  background-color: rgba(13, 33, 27, 0.94);
+  border: 1px solid var(--nx-border);
 }
 
 /* Subtle obsidian texture + atmospheric light layers */

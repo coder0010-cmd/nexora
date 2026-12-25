@@ -83,4 +83,12 @@ export const MEDIA_ASSETS = {
     focalPoint: 'center center',
     caption: 'Independent workbench space dedicated to quiet iterative engineering.',
   },
+  bioAiHelix: {
+    id: 'media-bio-ai-helix',
+    src: mediaUrl('bio-ai-helix.jpg'),
+    alt: 'Translucent obsidian-glass and brushed champagne-gold DNA double helix with soft mint hydrogen bond bridges',
+    aspect: '16/9',
+    focalPoint: 'center center',
+    caption: 'AI-assisted molecular biology and 3D structural DNA simulation integrated via HELIX.',
+  },
 } as const satisfies Record<string, MediaAsset>;

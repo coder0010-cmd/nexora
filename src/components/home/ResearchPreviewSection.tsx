@@ -15,7 +15,7 @@ export function ResearchPreviewSection() {
     <section className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="05 // RESEARCH & NOTES"
+          eyebrow="06 // RESEARCH & NOTES"
           title="Technical explorations &"
           italicAccent="open field notes."
           subtitle="Structured research memos, compiler hypotheses, and hardware experiments documented transparently as ongoing inquiries."

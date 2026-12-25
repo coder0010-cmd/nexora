@@ -30,7 +30,14 @@ export function AboutPage() {
                 <p key={p}>{p}</p>
               ))}
               <p>
-                NEXORA is built intentionally without corporate hype, invented milestones, or bloated dashboards—serving instead as an enduring workspace where prototypes, utilities, and architectural essays live under one calm design grammar.
+                Created and engineered by{' '}
+                <strong className="font-medium text-[#F0F2E9]">Abhishek</strong> as a calm,
+                enduring workspace where experimental prototypes, AI utilities, and the
+                integrated{' '}
+                <strong className="font-medium text-[#9BCBB0]">HELIX Bio-AI DNA Lab</strong>{' '}
+                (concept &amp; idea by{' '}
+                <strong className="font-medium text-[#C5AA78]">Ved</strong>) live under one
+                cohesive architecture—without corporate hype or fabricated milestones.
               </p>
             </div>
           </div>
@@ -40,7 +47,7 @@ export function AboutPage() {
               <MediaFrame
                 asset={MEDIA_ASSETS.heroChip}
                 aspectClass="aspect-[4/3] rounded-2xl"
-                topRightTag="EXPLORE · ENGINEER · EVOLVE"
+                topRightTag="CREATED BY ABHISHEK"
               />
             </div>
           </div>
@@ -52,7 +59,7 @@ export function AboutPage() {
             Platform{' '}
             <span className="font-editorial italic text-[#9BCBB0]">Architecture</span>
           </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
+          <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             <div className="nx-surface flex flex-col justify-between rounded-2xl p-6">
               <div>
                 <span className="font-mono-tech text-xs text-[#C5AA78]">01 // LAB</span>
@@ -95,11 +102,31 @@ export function AboutPage() {
 
             <div className="nx-surface flex flex-col justify-between rounded-2xl p-6">
               <div>
+                <span className="font-mono-tech text-xs text-[#C5AA78]">03 // BIO-AI</span>
+                <h3 className="mt-2 font-display text-xl font-semibold text-[#F0F2E9]">
+                  AI in Biology
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#A5B5AA]">
+                  Integrated HELIX 3D DNA molecular intelligence lab covering architecture, replication, translation, and genetic mutations.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/bio-ai')}
+                className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#9BCBB0] hover:text-[#C5AA78]"
+              >
+                <span>Open Bio-AI Lab</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <div className="nx-surface flex flex-col justify-between rounded-2xl p-6">
+              <div>
                 <span className="font-mono-tech text-xs text-[#C5AA78]">
-                  03 // EXPLORER & RESEARCH
+                  04 // EXPLORER &amp; RESEARCH
                 </span>
                 <h3 className="mt-2 font-display text-xl font-semibold text-[#F0F2E9]">
-                  Publication & Archive
+                  Publication &amp; Archive
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#A5B5AA]">
                   Longform dispatches across semiconductors, quantum control, robotics, and structured research notes documenting open engineering questions.

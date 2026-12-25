@@ -14,7 +14,7 @@ export function TechDiscoveriesSection() {
     <section className="relative py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="04 // TECH EXPLORER"
+          eyebrow="05 // TECH EXPLORER"
           title="Technology discoveries &"
           italicAccent="architectural dispatches."
           subtitle="Editorial essays and visual briefings covering breakthroughs across artificial intelligence, semiconductor physics, quantum control, and computing systems."

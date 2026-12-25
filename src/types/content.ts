@@ -10,6 +10,7 @@ export type RoutePath =
   | '/'
   | '/lab'
   | '/tools'
+  | '/bio-ai'
   | '/explorer'
   | '/research'
   | '/about';

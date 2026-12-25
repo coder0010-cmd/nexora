@@ -6,6 +6,7 @@ import { ToolWorkbenchModal } from './components/tools/ToolWorkbenchModal';
 import { RouterProvider } from './context/RouterContext';
 import { useRouter } from './context/useRouter';
 import { AboutPage } from './pages/AboutPage';
+import { BioAIPage } from './pages/BioAIPage';
 import { ExplorerPage } from './pages/ExplorerPage';
 import { HomePage } from './pages/HomePage';
 import { LabPage } from './pages/LabPage';
@@ -20,6 +21,8 @@ function PageSwitch() {
       return <LabPage slug={route.slug} />;
     case '/tools':
       return <ToolsPage slug={route.slug} />;
+    case '/bio-ai':
+      return <BioAIPage slug={route.slug} />;
     case '/explorer':
       return <ExplorerPage slug={route.slug} />;
     case '/research':

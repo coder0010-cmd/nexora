@@ -34,6 +34,17 @@ function cachePublicMedia(): Plugin {
 export default defineConfig({
   base: process.env.VITE_BASE_PATH || '/',
   plugins: [react(), tailwindcss(), cachePublicMedia()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three')) {
+            return 'three';
+          }
+        },
+      },
+    },
+  },
   server: {
     host: true,
     port: 4173,

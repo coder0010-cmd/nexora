@@ -2,30 +2,32 @@ import type { ArchitectureBusNode, NavItem } from '../types/content';
 
 export const SITE_CONFIG = {
   brandName: 'NEXORA',
+  creatorName: 'Abhishek',
+  bioAiIdeaCredit: 'Ved',
   tagline: 'Explore. Engineer. Evolve.',
   descriptor: 'Independent AI Innovation & Technology Platform',
   heroEyebrow: 'INDEPENDENT AI & SEMICONDUCTOR PLATFORM',
   heroSupportingText:
     'An independent space for artificial intelligence, experimental technology and intelligent tools.',
   platformStatusItems: [
-    { label: 'FOCUS', value: 'AI × SILICON' },
-    { label: 'SYSTEM', value: 'MODULAR FRONTEND' },
+    { label: 'FOCUS', value: 'AI × SILICON × BIO' },
+    { label: 'CREATOR', value: 'ABHISHEK' },
     { label: 'MODE', value: 'OPEN EXPLORATION' },
   ],
   aboutShort: {
-    eyebrow: '06 // INDEPENDENT INITIATIVE',
+    eyebrow: '07 // INDEPENDENT INITIATIVE',
     headline: 'Built outside corporate velocity.',
     italicAccent: 'Designed for depth.',
     paragraphs: [
-      'NEXORA is an independent AI innovation and technology initiative created as a unified home for personal AI prototypes, modular tool interfaces, semiconductor explorations, and original technical notes.',
-      'Rather than separating research curiosities from engineering craft, NEXORA organizes experimental builds, quiet utility interfaces, and long-form hardware-software publications into one coherent, living architecture.',
+      'NEXORA is an independent AI innovation and technology initiative created by Abhishek as a unified home for personal AI prototypes, modular tool interfaces, AI in molecular biology, semiconductor explorations, and original technical notes.',
+      'Rather than separating research curiosities from engineering craft, NEXORA organizes experimental builds, quiet utility interfaces, interactive molecular visualizations, and long-form publications into one coherent, living architecture.',
     ],
     pillars: [
       {
         code: '01',
-        title: 'AI Lab',
+        title: 'AI Lab & Bio-AI',
         description:
-          'Personal engineering experiments spanning edge inference, photonic concepts, and spatial interfaces.',
+          'Personal engineering experiments spanning edge inference, photonic concepts, and the integrated HELIX 3D DNA lab (Idea by Ved).',
       },
       {
         code: '02',
@@ -42,8 +44,8 @@ export const SITE_CONFIG = {
     ],
   },
   footer: {
-    copyright: `© ${new Date().getFullYear()} NEXORA. Independent AI & Technology Platform.`,
-    editionNote: 'Frontend Architecture Phase · Content & Runtime Modules Ready for Integration',
+    copyright: `© ${new Date().getFullYear()} NEXORA · Created by Abhishek. Independent AI & Technology Platform.`,
+    editionNote: 'Includes Integrated HELIX Bio-AI Lab (Built by Abhishek · Idea by Ved)',
     socialLinks: [
       { label: 'GitHub', href: '#github-placeholder', note: 'Repository link slot' },
       { label: 'X / Dispatch', href: '#x-placeholder', note: 'Editorial feed slot' },
@@ -73,22 +75,28 @@ export const NAV_ITEMS: NavItem[] = [
     description: 'Modular frontend tool prototypes prepared for live AI runtimes',
   },
   {
+    label: 'AI in Biology',
+    path: '/bio-ai',
+    code: '03',
+    description: 'Computational biology & integrated HELIX 3D DNA Molecular Lab',
+  },
+  {
     label: 'Tech Explorer',
     path: '/explorer',
-    code: '03',
+    code: '04',
     description: 'Editorial coverage across AI, semiconductors, robotics, and quantum',
   },
   {
     label: 'Research',
     path: '/research',
-    code: '04',
+    code: '05',
     description: 'Technical notes, open experiments, and structured research entries',
   },
   {
     label: 'About',
     path: '/about',
-    code: '05',
-    description: 'Independent purpose, platform principles, and content architecture',
+    code: '06',
+    description: 'Creator profile, independent purpose, and content architecture',
   },
 ];
 
@@ -106,16 +114,16 @@ export const ARCHITECTURE_BUS_NODES: ArchitectureBusNode[] = [
     specBadge: '6 ACTIVE SPECS',
   },
   {
-    id: 'node-silicon',
+    id: 'node-bio-ai',
     code: 'BUS-02',
-    label: 'Semiconductor Core',
+    label: 'AI in Biology (HELIX)',
     sector: 'left',
     slot: 1,
-    subtitle: 'Chiplet & Die Topology',
+    subtitle: '3D DNA & Computational Molecular Lab',
     detail:
-      'Explores 3D packaging, wafer-scale interconnects, SRAM-near-compute layouts, and thermal efficiency.',
-    targetPath: '/explorer',
-    specBadge: 'SILICON DISPATCH',
+      'Integrates interactive B-DNA structural exploration, replication/transcription/translation timelines, and sequence mutation analysis.',
+    targetPath: '/bio-ai',
+    specBadge: '10 BIO MODULES',
   },
   {
     id: 'node-research',
@@ -149,7 +157,7 @@ export const ARCHITECTURE_BUS_NODES: ArchitectureBusNode[] = [
     slot: 1,
     subtitle: 'Editorial Technology Publication',
     detail:
-      'Curated essays covering artificial intelligence, quantum hardware, robotics, and emergent computing.',
+      'Curated essays covering artificial intelligence, semiconductors, quantum hardware, robotics, and emergent computing.',
     targetPath: '/explorer',
     specBadge: '6 DISCIPLINES',
   },
