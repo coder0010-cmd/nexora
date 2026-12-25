@@ -376,7 +376,7 @@ export async function askAxiom(
       return {
         ...localHints,
         note: timedOut
-          ? 'Gemini took over 10s — switched to instant verified local answer.'
+          ? 'SCAR Terminal took over 10s — switched to instant verified local answer.'
           : 'Could not reach proxy — switched to instant verified local answer.',
       };
     } finally {
