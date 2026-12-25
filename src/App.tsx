@@ -12,6 +12,7 @@ import { ExplorerPage } from './pages/ExplorerPage';
 import { HomePage } from './pages/HomePage';
 import { LabPage } from './pages/LabPage';
 import { ResearchPage } from './pages/ResearchPage';
+import { SiliconPage } from './pages/SiliconPage';
 import { ToolsPage } from './pages/ToolsPage';
 
 function PageSwitch() {
@@ -22,6 +23,8 @@ function PageSwitch() {
       return <LabPage slug={route.slug} />;
     case '/tools':
       return <ToolsPage slug={route.slug} />;
+    case '/silicon':
+      return <SiliconPage slug={route.slug} />;
     case '/bio-ai':
       return <BioAIPage slug={route.slug} />;
     case '/explorer':

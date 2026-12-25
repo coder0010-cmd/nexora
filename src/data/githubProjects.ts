@@ -22,6 +22,23 @@ const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes to respect GitHub public API 
  */
 export const CURATED_PUBLIC_PROJECTS: PublicGitHubProject[] = [
   {
+    name: 'silicon-universe',
+    title: 'SILICON UNIVERSE — 3D GPU & Semiconductor Lab',
+    description:
+      'Interactive Ada Lovelace (AD102) educational digital twin spanning 10 nested 3D scales (GPU card → die → GPC → TPC → SM → CUDA ALU → CMOS → MOSFET → Si lattice), 11 physics domains, and 13 live simulators.',
+    language: 'TypeScript',
+    url: 'https://github.com/coder0010-cmd/silicon-universe',
+    liveUrl: 'https://coder0010-cmd.github.io/silicon-universe/',
+    updatedAt: '2026-12-25T17:26:49Z',
+    credits: 'Created & Engineered by Abhishek',
+    highlights: [
+      '20 independently selectable & explodable physical GPU assembly parts',
+      'AD102 full-die reference: 12 GPCs, 72 TPCs, 144 SMs, 96 MB L2 crossbar',
+      '13 live physics simulators: MOSFET, CMOS, Bandgap, DRAM, Thermal, Warps, BVH & Tensor MMA',
+    ],
+    source: 'curated-snapshot',
+  },
+  {
     name: 'tokamak-fusion-reactor',
     title: 'ITER-Grade 3D Tokamak Nuclear Fusion Reactor',
     description:

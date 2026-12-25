@@ -4,6 +4,7 @@ import { BioAISection } from '../components/home/BioAISection';
 import { FeaturedProjectsSection } from '../components/home/FeaturedProjectsSection';
 import { HeroSection } from '../components/home/HeroSection';
 import { ResearchPreviewSection } from '../components/home/ResearchPreviewSection';
+import { SiliconSection } from '../components/home/SiliconSection';
 import { TechDiscoveriesSection } from '../components/home/TechDiscoveriesSection';
 import { ToolsPreviewSection } from '../components/home/ToolsPreviewSection';
 
@@ -15,6 +16,7 @@ export function HomePage() {
       <FeaturedProjectsSection />
       <ToolsPreviewSection />
       <BioAISection />
+      <SiliconSection />
       <TechDiscoveriesSection />
       <ResearchPreviewSection />
       <AboutPreviewSection />

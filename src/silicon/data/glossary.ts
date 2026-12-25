@@ -1,0 +1,27 @@
+import type { GlossaryEntry } from '../types/silicon';
+
+export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
+  { term: 'AD102', category: 'Architecture', definition: 'Flagship monolithic silicon die of NVIDIA’s Ada Lovelace architecture (TSMC 4N, 608.4 mm², 76.3B transistors, 12 GPC / 72 TPC / 144 SM full die).', relatedComponentId: 'gpu-die' },
+  { term: 'BVH (Bounding Volume Hierarchy)', category: 'Ray Tracing', definition: 'Tree of nested bounding boxes wrapping 3D scene triangles so RT Cores skip empty space rapidly during ray intersection.', relatedComponentId: 'rt-core', relatedSimId: 'ray-tracing' },
+  { term: 'CMOS', category: 'Electronics', definition: 'Complementary Metal-Oxide-Semiconductor logic pairing pull-up PMOS and pull-down NMOS transistors for minimal static power.', relatedComponentId: 'cmos-inverter', relatedSimId: 'cmos-inverter' },
+  { term: 'CUDA Core', category: 'Compute', definition: 'Single scalar execution lane inside an SM executing FP32 (and dual-purpose INT32) arithmetic in lockstep warps.', relatedComponentId: 'cuda-cores', relatedSimId: 'parallel-processing' },
+  { term: 'Depletion Region', category: 'Semiconductor', definition: 'Carrier-free space-charge barrier at a PN junction formed by exposed immobile dopant ions.', relatedComponentId: 'depletion-region', relatedSimId: 'pn-junction' },
+  { term: 'DRAM (1T1C)', category: 'Memory', definition: 'Dynamic RAM storing each bit as charge in a microscopic capacitor accessed by 1 transistor; requires periodic refresh.', relatedComponentId: 'dram-cell', relatedSimId: 'dram' },
+  { term: 'FMA (Fused Multiply-Add)', category: 'Compute', definition: 'Computes D = A×B + C with a single rounding step—doubling effective FLOP/clock throughput vs separate MUL and ADD.', relatedComponentId: 'alu-fma' },
+  { term: 'GDDR6X', category: 'Memory', definition: 'High-speed graphics DRAM employing 4-level PAM4 signaling (2 bits/symbol) delivering 21 Gbps/pin on RTX 4090 class.', relatedComponentId: 'vram-chips' },
+  { term: 'GPC', category: 'Architecture', definition: 'Graphics Processing Cluster: top-level compute tile housing 1 Raster Engine and 6 TPCs (12 SMs) on AD102.', relatedComponentId: 'gpc-0' },
+  { term: 'High-k Metal Gate (HKMG)', category: 'Fabrication', definition: 'Modern gate stack combining HfO₂ high-permittivity dielectric with metal gate to defeat quantum tunneling leakage.', relatedComponentId: 'gate-dielectric' },
+  { term: 'Inversion Channel', category: 'Semiconductor', definition: 'Thin conducting layer of minority carriers induced directly under a MOSFET gate oxide when V_GS exceeds V_th.', relatedComponentId: 'inversion-channel', relatedSimId: 'mosfet' },
+  { term: 'MOSFET', category: 'Semiconductor', definition: 'Metal-Oxide-Semiconductor Field-Effect Transistor: voltage-controlled solid-state switch forming the basis of all GPUs.', relatedComponentId: 'nmos-transistor', relatedSimId: 'mosfet' },
+  { term: 'NVLink', category: 'Interconnect', definition: 'High-bandwidth coherent multi-GPU bridge present on data-center GPUs (e.g., H100/A100); absent on consumer Ada AD102.', relatedComponentId: 'nvlink' },
+  { term: 'PAM4', category: 'Signaling', definition: 'Pulse Amplitude Modulation with 4 distinct voltage levels carrying 2 bits per symbol, used by GDDR6X memory PHYs.', relatedComponentId: 'memory-phy' },
+  { term: 'ROP', category: 'Graphics', definition: 'Render Output Unit performing Z/stencil tests, blending, anti-aliasing resolve, and delta color compression.', relatedComponentId: 'rop-partitions' },
+  { term: 'SIMT', category: 'Compute', definition: 'Single Instruction, Multiple Threads: executes 32 threads (1 warp) in lockstep with per-thread registers and active masks.', relatedComponentId: 'warp-scheduler', relatedSimId: 'parallel-processing' },
+  { term: 'SRAM (6T)', category: 'Memory', definition: 'Static RAM built from 6 transistors in a bistable cross-coupled inverter latch; powers GPU Register Files, L1 & L2 caches.', relatedComponentId: 'sram-cell', relatedSimId: 'sram' },
+  { term: 'Streaming Multiprocessor (SM)', category: 'Architecture', definition: 'Programmable core engine of an NVIDIA GPU; Ada sm_89 packs 128 FP32 cores, 4 Tensor Cores, 1 RT Core, 256 KB RegFile, 128 KB L1/Shared.', relatedComponentId: 'sm' },
+  { term: 'Tensor Core', category: 'AI Compute', definition: 'Specialized matrix multiply-accumulate unit executing mixed-precision tiles (FP8/FP16/BF16/TF32) per instruction.', relatedComponentId: 'tensor-cores', relatedSimId: 'tensor-mma' },
+  { term: 'Threshold Voltage (V_th)', category: 'Semiconductor', definition: 'Minimum gate-to-source voltage required to establish strong inversion conduction in a MOSFET.', relatedComponentId: 'nmos-transistor', relatedSimId: 'mosfet' },
+  { term: 'Vapor Chamber', category: 'Thermal', definition: 'Planar two-phase copper heat spreader utilizing evaporation/condensation latent heat to tame intense die heat flux.', relatedComponentId: 'vapor-chamber', relatedSimId: 'thermal' },
+  { term: 'Warp', category: 'Compute', definition: 'Fundamental scheduling group of 32 threads executed together by one SM sub-partition Warp Scheduler.', relatedComponentId: 'warp-scheduler', relatedSimId: 'parallel-processing' },
+  { term: 'Warp Divergence', category: 'Compute', definition: 'When threads inside the same 32-thread warp take different if/else branches, forcing masked serial execution passes.', relatedSimId: 'parallel-processing' },
+];

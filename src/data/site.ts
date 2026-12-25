@@ -45,7 +45,8 @@ export const SITE_CONFIG = {
   },
   footer: {
     copyright: `© ${new Date().getFullYear()} NEXORA · Created by Abhishek. Independent AI & Technology Platform.`,
-    editionNote: 'Includes Integrated HELIX Bio-AI Lab (Built by Abhishek · Idea by Ved)',
+    editionNote:
+      'Includes HELIX Bio-AI Lab (Idea by Ved) & Silicon Universe 3D GPU Lab (Created by Abhishek)',
     socialLinks: [
       { label: 'GitHub', href: '#github-placeholder', note: 'Repository link slot' },
       { label: 'X / Dispatch', href: '#x-placeholder', note: 'Editorial feed slot' },
@@ -75,27 +76,33 @@ export const NAV_ITEMS: NavItem[] = [
     description: 'Modular frontend tool prototypes prepared for live AI runtimes',
   },
   {
-    label: 'AI in Biology',
-    path: '/bio-ai',
+    label: 'Silicon',
+    path: '/silicon',
     code: '03',
+    description: 'Interactive 3D AD102 GPU architecture, MOSFET & semiconductor lab',
+  },
+  {
+    label: 'Bio-AI',
+    path: '/bio-ai',
+    code: '04',
     description: 'Computational biology & integrated HELIX 3D DNA Molecular Lab',
   },
   {
-    label: 'Tech Explorer',
+    label: 'Explorer',
     path: '/explorer',
-    code: '04',
+    code: '05',
     description: 'Editorial coverage across AI, semiconductors, robotics, and quantum',
   },
   {
     label: 'Research',
     path: '/research',
-    code: '05',
+    code: '06',
     description: 'Technical notes, open experiments, and structured research entries',
   },
   {
     label: 'About',
     path: '/about',
-    code: '06',
+    code: '07',
     description: 'Creator profile, independent purpose, and content architecture',
   },
 ];

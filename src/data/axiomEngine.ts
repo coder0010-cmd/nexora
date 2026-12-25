@@ -111,6 +111,34 @@ function answerLocally(
     };
   }
 
+  // 1b. Silicon Universe / GPU / Chip / MOSFET queries
+  if (
+    q.includes('silicon') ||
+    q.includes('gpu') ||
+    q.includes('nvidia') ||
+    q.includes('ad102') ||
+    q.includes('mosfet') ||
+    q.includes('transistor') ||
+    q.includes('tensor') ||
+    q.includes('cuda')
+  ) {
+    return {
+      text: `**SILICON UNIVERSE** (**Created by Abhishek**) is NEXORA’s interactive **Ada Lovelace (AD102, CC 8.9 / sm_89)** 3D GPU architecture & semiconductor monograph.\n\nExplore **10 nested 3D scales** (GPU card → Die → GPC → TPC → SM → CUDA ALU → CMOS → MOSFET → Si lattice), **20 explodable physical parts**, **11 physics domains (A–K)**, and **13 live interactive simulators**.`,
+      mode: 'local-engine',
+      actions: [
+        { label: 'Launch Embedded Silicon Lab', route: '/silicon' },
+        {
+          label: 'Standalone Silicon Universe',
+          externalUrl: 'https://coder0010-cmd.github.io/silicon-universe/',
+        },
+        {
+          label: 'GitHub Repo',
+          externalUrl: 'https://github.com/coder0010-cmd/silicon-universe',
+        },
+      ],
+    };
+  }
+
   // 2. HELIX / DNA / Biology / Mutation queries
   if (
     q.includes('dna') ||
