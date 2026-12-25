@@ -1,4 +1,4 @@
-import { Eye, Layers, RotateCcw, Tag } from 'lucide-react';
+import { Eye, Layers, Maximize2, Minimize2, RotateCcw, Tag } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -97,6 +97,7 @@ export function HelixViewport3D({
 
   const [showLabels, setShowLabels] = useState(true);
   const [pairFilter, setPairFilter] = useState<BasePairFilter>('all');
+  const [expanded, setExpanded] = useState(false);
   const [webglError] = useState<string | null>(() => {
     if (typeof document === 'undefined') return null;
     try {
@@ -172,6 +173,15 @@ export function HelixViewport3D({
   }, [resetToken]);
 
   useEffect(() => {
+    if (!expanded) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExpanded(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [expanded]);
+
+  useEffect(() => {
     if (webglError) return;
     const container = containerRef.current;
     if (!container) return;
@@ -202,8 +212,8 @@ export function HelixViewport3D({
 
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    const defaultCameraPos = new THREE.Vector3(0, 0.4, 9.6);
+    const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 100);
+    const defaultCameraPos = new THREE.Vector3(0, 0.15, 7.35);
     camera.position.copy(defaultCameraPos);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -211,19 +221,19 @@ export function HelixViewport3D({
     controls.dampingFactor = 0.09;
     controls.rotateSpeed = 0.85;
     controls.zoomSpeed = 0.9;
-    controls.minDistance = 4.2;
-    controls.maxDistance = 17;
+    controls.minDistance = 3.0;
+    controls.maxDistance = 16;
     controls.enablePan = true;
 
     // Fast 3-source laboratory lighting tuned for MeshLambertMaterial
-    const hemiLight = new THREE.HemisphereLight(0xdff5ea, 0x0b221c, 0.95);
+    const hemiLight = new THREE.HemisphereLight(0xe4f9ee, 0x0b221c, 1.05);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xf0f2e9, 1.25);
+    const keyLight = new THREE.DirectionalLight(0xf6f7ee, 1.4);
     keyLight.position.set(5, 7, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x368363, 0.85);
+    const rimLight = new THREE.DirectionalLight(0x45a37b, 1.0);
     rimLight.position.set(-6, -3, -4);
     scene.add(rimLight);
 
@@ -707,7 +717,13 @@ export function HelixViewport3D({
   }, [webglError]);
 
   return (
-    <div className="relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-2xl border border-[#9BCBB0]/16 bg-[#071512]">
+    <div
+      className={
+        expanded
+          ? 'fixed inset-3 z-50 flex flex-col overflow-hidden rounded-2xl border border-[#C5AA78]/45 bg-[#071512] shadow-[0_36px_120px_-20px_rgba(0,0,0,0.96)] sm:inset-5'
+          : 'relative flex h-full min-h-[520px] flex-col overflow-hidden rounded-2xl border border-[#9BCBB0]/16 bg-[#071512] sm:min-h-[580px] lg:min-h-[620px]'
+      }
+    >
       {/* Top Floating Viewport Controls */}
       <div className="z-20 flex flex-wrap items-center justify-between gap-2 border-b border-[#9BCBB0]/12 bg-[#081A16]/85 px-3.5 py-2.5 backdrop-blur-md">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -782,11 +798,30 @@ export function HelixViewport3D({
             <RotateCcw className="h-3 w-3" />
             <span>Reset View</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            aria-pressed={expanded}
+            title={expanded ? 'Exit fullscreen view (Esc)' : 'Expand 3D DNA viewport'}
+            className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] transition-colors ${
+              expanded
+                ? 'border-[#C5AA78]/60 bg-[#19382D] text-[#C5AA78]'
+                : 'border-[#9BCBB0]/18 bg-[#0D211B] text-[#9BCBB0] hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]'
+            }`}
+          >
+            {expanded ? (
+              <Minimize2 className="h-3 w-3" />
+            ) : (
+              <Maximize2 className="h-3 w-3" />
+            )}
+            <span>{expanded ? 'Minimize' : 'Expand'}</span>
+          </button>
         </div>
       </div>
 
       {/* 3D Canvas Stage */}
-      <div className="relative flex-1 min-h-[340px]">
+      <div className="relative flex-1 min-h-[440px] bg-[radial-gradient(ellipse_at_center,rgba(54,131,99,0.22)_0%,rgba(11,34,28,0.08)_46%,rgba(7,21,18,0)_72%)] sm:min-h-[500px] lg:min-h-[540px]">
         {webglError ? (
           <div className="flex h-full flex-col items-center justify-center p-6 text-center">
             <Eye className="mb-2 h-6 w-6 text-[#C5AA78]" />

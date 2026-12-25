@@ -50,7 +50,7 @@ export function ExplorerOverviewStage({
       <LabErrorBoundary fallbackTitle="The 3D DNA viewport encountered a rendering issue.">
         <Suspense
           fallback={
-            <div className="flex min-h-[380px] items-center justify-center rounded-2xl border border-[#9BCBB0]/16 bg-[#071512] p-6 text-xs text-[#A5B5AA]">
+            <div className="flex min-h-[520px] items-center justify-center rounded-2xl border border-[#9BCBB0]/16 bg-[#071512] p-6 text-xs text-[#A5B5AA] sm:min-h-[580px] lg:min-h-[620px]">
               Initializing 3D B-DNA Molecular Geometry...
             </div>
           }

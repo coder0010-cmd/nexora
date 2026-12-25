@@ -298,7 +298,7 @@ export function HelixWorkbench({ initialModule = 'overview' }: HelixWorkbenchPro
           <div
             className={`min-w-0 lg:col-span-3 xl:col-span-2 ${
               mobilePane === 'explorer' ? 'block' : 'hidden lg:block'
-            } lg:max-h-[760px]`}
+            } lg:max-h-[840px]`}
           >
             <StructureExplorerPanel
               selectedComponent={selectedComponent}
@@ -322,7 +322,7 @@ export function HelixWorkbench({ initialModule = 'overview' }: HelixWorkbenchPro
           <div
             className={`min-w-0 lg:col-span-3 xl:col-span-3 ${
               mobilePane === 'inspector' ? 'block' : 'hidden lg:block'
-            } lg:max-h-[760px]`}
+            } lg:max-h-[840px]`}
           >
             <ComponentInspectorPanel
               selectedComponentId={selectedComponent}
