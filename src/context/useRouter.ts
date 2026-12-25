@@ -18,6 +18,10 @@ export interface RouterContextValue {
   openProjectModal: (slug: string | null) => void;
   activeToolModalSlug: string | null;
   openToolModal: (slug: string | null) => void;
+  axiomOpen: boolean;
+  axiomInitialPrompt: string;
+  openAxiom: (prompt?: string) => void;
+  closeAxiom: () => void;
 }
 
 export const RouterContext = createContext<RouterContextValue | null>(null);

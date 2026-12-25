@@ -1,5 +1,6 @@
-import { Atom, BookOpenCheck, Link2 } from 'lucide-react';
+import { Atom, BookOpenCheck, Link2, Sparkles } from 'lucide-react';
 import { useState } from 'react';
+import { useRouter } from '../../../context/useRouter';
 import { getComponentById } from '../../data';
 import type {
   EducationLayer,
@@ -23,6 +24,7 @@ export function ComponentInspectorPanel({
   activeLayer,
   onChangeLayer,
 }: ComponentInspectorPanelProps) {
+  const { openAxiom } = useRouter();
   const [inspectScope, setInspectScope] = useState<'component' | 'module'>('component');
   const component = getComponentById(selectedComponentId);
 
@@ -84,6 +86,18 @@ export function ComponentInspectorPanel({
               <p className="mt-2 text-xs leading-relaxed text-[#A5B5AA]">
                 {component.summary}
               </p>
+              <button
+                type="button"
+                onClick={() =>
+                  openAxiom(
+                    `Explain ${component.name} (${component.chemicalFormula}) in DNA at ${activeLayer} level`,
+                  )
+                }
+                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#C5AA78]/40 bg-[#081A16] px-3 py-1.5 text-[11px] font-medium text-[#C5AA78] transition-colors hover:border-[#C5AA78] hover:text-[#F0F2E9]"
+              >
+                <Sparkles className="h-3 w-3" />
+                <span>Ask AXIOM about {component.shortCode}</span>
+              </button>
             </div>
 
             {/* Molecular Properties */}

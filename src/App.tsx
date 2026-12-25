@@ -1,3 +1,4 @@
+import { AxiomConsoleModal } from './components/axiom/AxiomConsoleModal';
 import { ProjectDetailModal } from './components/lab/ProjectDetailModal';
 import { CommandSearchModal } from './components/layout/CommandSearchModal';
 import { Footer } from './components/layout/Footer';
@@ -59,6 +60,7 @@ export function App() {
         <CommandSearchModal />
         <ProjectDetailModal />
         <ToolWorkbenchModal />
+        <AxiomConsoleModal />
       </div>
     </RouterProvider>
   );

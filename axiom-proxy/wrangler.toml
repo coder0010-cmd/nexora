@@ -1,0 +1,8 @@
+name = "axiom-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Do NOT put secrets here! Set your NEW Gemini key via:
+#   npx wrangler secret put GEMINI_API_KEY
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"

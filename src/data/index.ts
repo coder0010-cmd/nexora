@@ -120,6 +120,33 @@ export const searchPlatformContent = (query: string): SearchResultItem[] => {
 
   const rawBioEntries: SearchResultItem[] = [
     {
+      id: 'tokamak-fusion',
+      kind: 'Project',
+      title: 'ITER-Grade 3D Tokamak Nuclear Fusion Reactor',
+      subtitle: 'Interactive 9-subsystem WebGL/Three.js fusion reactor (Concept by Harsh · Built by Abhishek)',
+      category: 'Nuclear Fusion & 3D Physics',
+      code: 'TOKAMAK',
+      route: '/lab',
+    },
+    {
+      id: 'project-cosmos',
+      kind: 'Project',
+      title: 'PROJECT COSMOS — 3D N-Body Universe Simulator',
+      subtitle: 'Custom Float64 orbital physics engine with Verlet/Leapfrog/RK4 & Black Hole shaders',
+      category: 'Computational Physics',
+      code: 'COSMOS',
+      route: '/lab',
+    },
+    {
+      id: 'project-mirror',
+      kind: 'Project',
+      title: 'PROJECT MIRROR',
+      subtitle: 'Local-first Tauri 2 + Rust + SQLite AI analysis desktop app for 4 GB RAM Linux',
+      category: 'Systems & Local AI',
+      code: 'MIRROR',
+      route: '/lab',
+    },
+    {
       id: 'bio-ai-lab',
       kind: 'Project',
       title: 'HELIX — AI in Biology & 3D DNA Lab',
@@ -140,7 +167,7 @@ export const searchPlatformContent = (query: string): SearchResultItem[] => {
   ];
 
   const bioAiEntries = rawBioEntries.filter((item) =>
-    [item.title, item.subtitle, item.category, 'DNA', 'Biology', 'Helix', 'Genomics']
+    [item.title, item.subtitle, item.category, 'DNA', 'Biology', 'Helix', 'Tokamak', 'Fusion', 'Cosmos', 'Mirror', 'Harsh', 'Ved']
       .join(' ')
       .toLowerCase()
       .includes(q),

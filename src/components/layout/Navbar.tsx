@@ -1,4 +1,4 @@
-import { Menu, Search, X } from 'lucide-react';
+import { Menu, Search, Sparkles, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouter } from '../../context/useRouter';
 import { NAV_ITEMS } from '../../data';
@@ -9,6 +9,7 @@ export function Navbar() {
     route,
     navigate,
     setSearchOpen,
+    openAxiom,
     mobileMenuOpen,
     setMobileMenuOpen,
   } = useRouter();
@@ -73,6 +74,16 @@ export function Navbar() {
 
         {/* Right: Command Search + Mobile Drawer Trigger */}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => openAxiom()}
+            aria-label="Ask AXIOM AI"
+            className="hidden items-center gap-1.5 rounded-xl border border-[#C5AA78]/35 bg-[#112D25]/85 px-3 py-1.5 text-xs font-medium text-[#C5AA78] transition-all duration-200 hover:border-[#C5AA78] hover:bg-[#19382D] hover:text-[#F0F2E9] sm:inline-flex"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>AXIOM</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setSearchOpen(true)}

@@ -1,4 +1,4 @@
-import { ArrowRight, Dna, FlaskConical, GitBranch, Layers, Microscope } from 'lucide-react';
+import { ArrowRight, Dna, FlaskConical, GitBranch, Layers, Microscope, Sparkles } from 'lucide-react';
 import { useRouter } from '../../context/useRouter';
 import { MEDIA_ASSETS } from '../../data';
 import { MediaFrame } from '../ui/MediaFrame';
@@ -36,7 +36,7 @@ const BIO_AI_FRONTIERS = [
 ] as const;
 
 export function BioAISection() {
-  const { navigate } = useRouter();
+  const { navigate, openAxiom } = useRouter();
 
   return (
     <section className="relative py-20 sm:py-24">
@@ -104,7 +104,7 @@ export function BioAISection() {
                   className="group inline-flex items-center gap-2 rounded-full bg-[#368363] px-6 py-2.5 text-xs font-semibold text-[#F0F2E9] shadow-[0_12px_28px_-10px_rgba(54,131,99,0.7)] transition-all hover:bg-[#3f9672]"
                 >
                   <Dna className="h-3.5 w-3.5" />
-                  <span>Launch 3D DNA & Bio-AI Lab</span>
+                  <span>Launch 3D DNA &amp; Bio-AI Lab</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </button>
                 <button
@@ -113,6 +113,14 @@ export function BioAISection() {
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/35 bg-[#112D25]/80 px-5 py-2.5 text-xs font-medium text-[#F0F2E9] transition-colors hover:border-[#C5AA78]"
                 >
                   <span>Try Mutation Simulator</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAxiom('Explain DNA double helix & AI in Biology')}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#9BCBB0]/25 bg-[#081A16] px-4 py-2.5 text-xs font-medium text-[#C5AA78] transition-colors hover:border-[#C5AA78]"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Ask AXIOM</span>
                 </button>
               </div>
 

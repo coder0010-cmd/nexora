@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Eye, Layers, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { LiveGitHubProjectsRail } from '../components/lab/LiveGitHubProjectsRail';
 import { MediaFrame } from '../components/ui/MediaFrame';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { useRouter } from '../context/useRouter';
@@ -432,6 +433,9 @@ export function LabPage({ slug }: { slug: string | null }) {
             ))}
           </div>
         )}
+
+        {/* Auto-Synced Public GitHub Releases (Tokamak, HELIX, COSMOS, Mirror, future repos) */}
+        <LiveGitHubProjectsRail />
       </div>
     </div>
   );

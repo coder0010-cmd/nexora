@@ -65,6 +65,21 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeProjectModalSlug, setActiveProjectModalSlug] = useState<string | null>(null);
   const [activeToolModalSlug, setActiveToolModalSlug] = useState<string | null>(null);
+  const [axiomOpen, setAxiomOpen] = useState(false);
+  const [axiomInitialPrompt, setAxiomInitialPrompt] = useState('');
+
+  const openAxiom = useCallback((prompt = '') => {
+    setSearchOpen(false);
+    setMobileMenuOpen(false);
+    setActiveProjectModalSlug(null);
+    setActiveToolModalSlug(null);
+    setAxiomInitialPrompt(prompt);
+    setAxiomOpen(true);
+  }, []);
+
+  const closeAxiom = useCallback(() => {
+    setAxiomOpen(false);
+  }, []);
 
   const navigate = useCallback((to: string) => {
     const normalized = to.startsWith('/') ? to : `/${to}`;
@@ -73,6 +88,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     setSearchOpen(false);
     setActiveProjectModalSlug(null);
     setActiveToolModalSlug(null);
+    setAxiomOpen(false);
 
     if (typeof window !== 'undefined') {
       try {
@@ -98,6 +114,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
+        setAxiomOpen(false);
         setSearchOpen((prev) => !prev);
       } else if (
         event.key === '/' &&
@@ -106,12 +123,14 @@ export function RouterProvider({ children }: { children: ReactNode }) {
         )
       ) {
         event.preventDefault();
+        setAxiomOpen(false);
         setSearchOpen(true);
       } else if (event.key === 'Escape') {
         setSearchOpen(false);
         setMobileMenuOpen(false);
         setActiveProjectModalSlug(null);
         setActiveToolModalSlug(null);
+        setAxiomOpen(false);
       }
     };
 
@@ -161,6 +180,10 @@ export function RouterProvider({ children }: { children: ReactNode }) {
       openProjectModal: setActiveProjectModalSlug,
       activeToolModalSlug,
       openToolModal: setActiveToolModalSlug,
+      axiomOpen,
+      axiomInitialPrompt,
+      openAxiom,
+      closeAxiom,
     }),
     [
       route,
@@ -169,6 +192,10 @@ export function RouterProvider({ children }: { children: ReactNode }) {
       mobileMenuOpen,
       activeProjectModalSlug,
       activeToolModalSlug,
+      axiomOpen,
+      axiomInitialPrompt,
+      openAxiom,
+      closeAxiom,
     ],
   );
 
