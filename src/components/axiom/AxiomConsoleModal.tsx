@@ -31,6 +31,8 @@ interface ChatMessage {
   role: 'user' | 'axiom';
   text: string;
   mode?: 'local-engine' | 'gemini-proxy';
+  model?: string;
+  note?: string;
   actions?: AxiomActionLink[];
 }
 
@@ -96,10 +98,12 @@ export function AxiomConsoleModal() {
   ]);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [proxyInput, setProxyInput] = useState(() => getSavedProxyUrl());
   const [proxyStatus, setProxyStatus] = useState<string | null>(null);
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
   const handledPromptRef = useRef('');
+  const requestControllerRef = useRef<AbortController | null>(null);
 
   const runSync = async (force = false) => {
     setSyncing(true);
@@ -110,7 +114,10 @@ export function AxiomConsoleModal() {
   };
 
   useEffect(() => {
-    if (!axiomOpen) return;
+    if (!axiomOpen) {
+      requestControllerRef.current?.abort();
+      return;
+    }
     let active = true;
     syncPublicGitHubProjects(false).then((result) => {
       if (!active) return;
@@ -121,6 +128,14 @@ export function AxiomConsoleModal() {
       active = false;
     };
   }, [axiomOpen]);
+
+  useEffect(() => {
+    if (!sending) return;
+    const id = window.setInterval(() => {
+      setElapsedSeconds((prev) => prev + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [sending]);
 
   const sendMessage = async (rawPrompt: string) => {
     const prompt = rawPrompt.trim();
@@ -134,24 +149,37 @@ export function AxiomConsoleModal() {
 
     const historyTurns = messages
       .filter((m) => m.id !== 'welcome')
-      .slice(-8)
+      .slice(-6)
       .map((m) => ({
         role: (m.role === 'user' ? 'user' : 'model') as 'user' | 'model',
-        text: m.text,
+        text: m.text.slice(0, 600),
       }));
+
+    requestControllerRef.current?.abort();
+    const controller = new AbortController();
+    requestControllerRef.current = controller;
 
     setTab('chat');
     setMessages((prev) => [...prev, userMsg]);
     setInput('');
+    setElapsedSeconds(0);
     setSending(true);
 
-    const reply = await askAxiom(prompt, projects, historyTurns);
+    const reply = await askAxiom(prompt, projects, historyTurns, {
+      signal: controller.signal,
+    });
+
+    if (requestControllerRef.current === controller) {
+      requestControllerRef.current = null;
+    }
 
     const botMsg: ChatMessage = {
       id: `a-${Date.now()}`,
       role: 'axiom',
       text: reply.text,
       mode: reply.mode,
+      model: reply.model,
+      note: reply.note,
       actions: reply.actions,
     };
 
@@ -316,9 +344,16 @@ export function AxiomConsoleModal() {
                             <span>AXIOM</span>
                             <span className="text-[#9BCBB0]/80">
                               {msg.mode === 'gemini-proxy'
-                                ? 'GEMINI VIA SECURE PROXY'
+                                ? msg.model
+                                  ? `GEMINI · ${msg.model.replace(/^gemini-/, '').toUpperCase()}`
+                                  : 'GEMINI VIA SECURE PROXY'
                                 : 'LOCAL VERIFIED ENGINE'}
                             </span>
+                          </div>
+                        )}
+                        {msg.note && (
+                          <div className="mb-2 rounded-lg border border-[#C5AA78]/25 bg-[#112D25]/70 px-2.5 py-1 font-mono-tech text-[10px] text-[#C5AA78]">
+                            {msg.note}
                           </div>
                         )}
                         {renderFormattedText(msg.text)}
@@ -355,8 +390,24 @@ export function AxiomConsoleModal() {
                     </div>
                   ))}
                   {sending && (
-                    <div className="text-xs font-mono-tech text-[#9BCBB0]">
-                      AXIOM is thinking...
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#9BCBB0]/14 bg-[#081A16]/75 px-4 py-2.5 text-xs font-mono-tech text-[#9BCBB0]">
+                      <div className="flex items-center gap-2.5">
+                        <span className="inline-flex items-center gap-1">
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C5AA78]" />
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#9BCBB0] [animation-delay:150ms]" />
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#368363] [animation-delay:300ms]" />
+                        </span>
+                        <span>
+                          AXIOM is thinking{elapsedSeconds > 0 ? ` (${elapsedSeconds}s)` : '...'}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => requestControllerRef.current?.abort()}
+                        className="rounded-lg border border-[#9BCBB0]/20 bg-[#112D25] px-2 py-0.5 text-[10px] text-[#A5B5AA] hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
+                      >
+                        Instant Local
+                      </button>
                     </div>
                   )}
                   <div ref={scrollEndRef} />

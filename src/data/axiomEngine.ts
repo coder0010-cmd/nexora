@@ -9,6 +9,8 @@ export interface AxiomActionLink {
 export interface AxiomReply {
   text: string;
   mode: 'local-engine' | 'gemini-proxy';
+  model?: string;
+  note?: string;
   actions: AxiomActionLink[];
 }
 
@@ -63,14 +65,12 @@ export function saveProxyUrl(url: string): boolean {
 
 export function buildProjectContextSummary(projects: PublicGitHubProject[]): string {
   return JSON.stringify(
-    projects.slice(0, 15).map((p) => ({
+    projects.slice(0, 10).map((p) => ({
       name: p.name,
       title: p.title,
       language: p.language,
-      description: p.description,
+      desc: p.description.slice(0, 160),
       credits: p.credits,
-      liveUrl: p.liveUrl,
-      githubUrl: p.url,
     })),
   );
 }
@@ -291,44 +291,97 @@ export interface AxiomHistoryTurn {
   text: string;
 }
 
+const PROXY_TIMEOUT_MS = 10_000;
+
+export interface AxiomAskOptions {
+  signal?: AbortSignal;
+}
+
 /**
  * Primary AXIOM query entrypoint.
- * If the user has connected a secure HTTPS Cloudflare Worker Proxy URL,
- * requests route through the worker (where Gemini API key stays encrypted).
- * Otherwise responds immediately with local auto-synced intelligence.
+ * If a secure HTTPS Cloudflare Worker Proxy URL is configured,
+ * requests route through the worker (where Gemini API key stays encrypted)
+ * with a hard 10s timeout so the UI never stalls on "AXIOM is thinking...".
+ * Otherwise (or on timeout/failure) responds immediately with local intelligence.
  */
 export async function askAxiom(
   message: string,
   projects: PublicGitHubProject[],
   history: AxiomHistoryTurn[] = [],
+  options: AxiomAskOptions = {},
 ): Promise<AxiomReply> {
   const proxyUrl = getSavedProxyUrl();
   const localHints = answerLocally(message, projects);
 
   if (proxyUrl) {
+    const controller = new AbortController();
+    let timedOut = false;
+    const onExternalAbort = () => controller.abort();
+
+    if (options.signal) {
+      if (options.signal.aborted) {
+        return {
+          ...localHints,
+          note: 'Request cancelled — showing instant local response.',
+        };
+      }
+      options.signal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+
+    const timer = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, PROXY_TIMEOUT_MS);
+
     try {
+      const compactHistory = history.slice(-6).map((turn) => ({
+        role: turn.role,
+        text: turn.text.slice(0, 600),
+      }));
+
       const res = await fetch(proxyUrl, {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message,
-          history: history.slice(-8),
+          history: compactHistory,
           projectContext: buildProjectContextSummary(projects),
         }),
       });
 
       if (res.ok) {
-        const data = (await res.json()) as { reply?: string };
+        const data = (await res.json()) as { reply?: string; model?: string };
         if (data?.reply) {
           return {
             text: data.reply,
             mode: 'gemini-proxy',
+            model: data.model,
             actions: localHints.actions,
           };
         }
       }
+
+      return {
+        ...localHints,
+        note: `Proxy busy (HTTP ${res.status}) — showing instant verified local answer.`,
+      };
     } catch {
-      // Gracefully fall back to local engine without crashing UI
+      if (options.signal?.aborted) {
+        return {
+          ...localHints,
+          note: 'Request cancelled — showing instant local response.',
+        };
+      }
+      return {
+        ...localHints,
+        note: timedOut
+          ? 'Gemini took over 10s — switched to instant verified local answer.'
+          : 'Could not reach proxy — switched to instant verified local answer.',
+      };
+    } finally {
+      window.clearTimeout(timer);
+      options.signal?.removeEventListener('abort', onExternalAbort);
     }
   }
 

@@ -6,8 +6,8 @@ compatibility_date = "2026-12-01"
 #   npx wrangler secret put GEMINI_API_KEY
 #
 # Current Gemini API Free Tier models (Dec 2026):
-#   gemini-3.8-flash       (default - fast & smart)
-#   gemini-3.5-flash-lite  (automatic fallback if rate-limited)
+#   gemini-3.5-flash-lite  (default - ultra fast ~1-2s replies)
+#   gemini-3.8-flash       (automatic fallback if needed)
 [vars]
-GEMINI_MODEL = "gemini-3.8-flash"
-GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_FALLBACK_MODEL = "gemini-3.8-flash"

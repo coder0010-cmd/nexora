@@ -5,9 +5,10 @@
  * NEVER put your Gemini API key inside React code, .env VITE_*, or GitHub!
  *
  * Upgraded Features (Dec 2026):
- * - Uses current free-tier Gemini 3.8 Flash (`gemini-3.8-flash`) with
- *   automatic fallback to `gemini-3.5-flash-lite` on 404/429/503.
- * - Multi-turn conversation memory (last 8 messages).
+ * - Uses fast free-tier `gemini-3.5-flash-lite` first (replies in ~1–2s) with
+ *   automatic fallback to `gemini-3.8-flash` on 404/429/503.
+ * - Per-request AbortController timeout (9s) so responses never hang.
+ * - Multi-turn conversation memory (last 6 messages).
  * - Strict CORS origin allowlist, per-IP rate limiting & payload caps.
  * - Hardened prompt-injection delimiters (`<untrusted_context>`).
  */
@@ -19,8 +20,9 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const MAX_MESSAGE_CHARS = 1600;
-const MAX_CONTEXT_CHARS = 6000;
-const MAX_HISTORY_TURNS = 8;
+const MAX_CONTEXT_CHARS = 4500;
+const MAX_HISTORY_TURNS = 6;
+const UPSTREAM_TIMEOUT_MS = 9_000;
 const RATE_LIMIT_MAX_REQUESTS = 20;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 
@@ -55,7 +57,7 @@ function corsHeaders(origin) {
 function buildSystemPrompt(liveProjectsSummary) {
   return [
     'You are AXIOM, the calm, precise, scientifically grounded AI lab intelligence inside NEXORA (created and engineered by Abhishek).',
-    'Speak concisely, intelligently, and naturally in the language the user uses (English or Hinglish).',
+    'Speak concisely, intelligently, and naturally in the language the user uses (English or Hinglish). Keep replies tight and readable.',
     'Key verified credits:',
     '- NEXORA platform: Created & engineered by Abhishek (GitHub: coder0010-cmd).',
     '- HELIX 3D DNA / AI in Biology lab: Built by Abhishek, original concept & idea by Ved.',
@@ -85,33 +87,41 @@ function sanitizeHistory(rawHistory) {
     )
     .map((item) => ({
       role: item.role,
-      parts: [{ text: item.text.trim().slice(0, MAX_MESSAGE_CHARS) }],
+      parts: [{ text: item.text.trim().slice(0, 800) }],
     }));
 }
 
-async function callGemini(model, apiKey, systemPrompt, contents) {
+async function callGemini(model, apiKey, systemPrompt, contents, timeoutMs) {
   const upstreamUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-  return fetch(upstreamUrl, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-goog-api-key': apiKey,
-    },
-    body: JSON.stringify({
-      system_instruction: {
-        parts: [{ text: systemPrompt }],
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(upstreamUrl, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
       },
-      contents,
-      generationConfig: {
-        temperature: 0.45,
-        maxOutputTokens: 750,
-      },
-    }),
-  });
+      body: JSON.stringify({
+        system_instruction: {
+          parts: [{ text: systemPrompt }],
+        },
+        contents,
+        generationConfig: {
+          temperature: 0.45,
+          maxOutputTokens: 480,
+        },
+      }),
+    });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export default {
   async fetch(request, env) {
+    const startedAt = Date.now();
     const origin = request.headers.get('Origin') || '';
     const headers = corsHeaders(origin);
 
@@ -181,15 +191,24 @@ export default {
     ];
 
     const systemPrompt = buildSystemPrompt(projectContext);
-    const primaryModel = env.GEMINI_MODEL || 'gemini-3.8-flash';
-    const fallbackModel = env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite';
+    // Default to gemini-3.5-flash-lite first (~1-2s latency); avoid waiting on slow/hanging models.
+    const primaryModel = env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+    const fallbackModel = env.GEMINI_FALLBACK_MODEL || 'gemini-3.8-flash';
     const candidates =
       primaryModel === fallbackModel ? [primaryModel] : [primaryModel, fallbackModel];
 
-    try {
-      let lastStatus = 502;
-      for (const model of candidates) {
-        const geminiRes = await callGemini(model, env.GEMINI_API_KEY, systemPrompt, contents);
+    let lastStatus = 502;
+    let timedOut = false;
+
+    for (const model of candidates) {
+      try {
+        const geminiRes = await callGemini(
+          model,
+          env.GEMINI_API_KEY,
+          systemPrompt,
+          contents,
+          UPSTREAM_TIMEOUT_MS,
+        );
         if (geminiRes.ok) {
           const data = await geminiRes.json();
           const reply =
@@ -198,32 +217,38 @@ export default {
               .join('')
               .trim() || 'No response text generated.';
 
-          return new Response(JSON.stringify({ reply, model }), {
-            status: 200,
-            headers,
-          });
+          return new Response(
+            JSON.stringify({
+              reply,
+              model,
+              latencyMs: Date.now() - startedAt,
+            }),
+            { status: 200, headers },
+          );
         }
         lastStatus = geminiRes.status;
-        // Fallback only on model unavailable (404), rate-limit (429), or temporary outage (503)
         if (![404, 429, 503].includes(geminiRes.status)) {
           break;
         }
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          timedOut = true;
+          lastStatus = 504;
+          continue;
+        }
+        lastStatus = 502;
       }
-
-      return new Response(
-        JSON.stringify({
-          error:
-            lastStatus === 429
-              ? 'Free-tier rate limit hit. Please wait a moment and try again.'
-              : 'Upstream AI service returned an error. Try again shortly.',
-        }),
-        { status: lastStatus === 429 ? 429 : 502, headers },
-      );
-    } catch {
-      return new Response(
-        JSON.stringify({ error: 'Network error reaching upstream AI model.' }),
-        { status: 502, headers },
-      );
     }
+
+    return new Response(
+      JSON.stringify({
+        error: timedOut
+          ? 'Upstream AI model timed out. Try again shortly.'
+          : lastStatus === 429
+            ? 'Free-tier rate limit hit. Please wait a moment and try again.'
+            : 'Upstream AI service returned an error. Try again shortly.',
+      }),
+      { status: lastStatus === 429 ? 429 : timedOut ? 504 : 502, headers },
+    );
   },
 };
