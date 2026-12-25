@@ -13,6 +13,7 @@ export interface AxiomReply {
 }
 
 const PROXY_URL_STORAGE_KEY = 'nexora.axiom.proxy_url.v1';
+const DEFAULT_AXIOM_PROXY_URL = 'https://axiom-proxy.abhishekjdp2007.workers.dev';
 
 export function getSavedProxyUrl(): string {
   try {
@@ -22,7 +23,10 @@ export function getSavedProxyUrl(): string {
     // ignore storage errors
   }
   const envUrl = import.meta.env.VITE_AXIOM_PROXY_URL;
-  return typeof envUrl === 'string' ? envUrl.trim() : '';
+  if (typeof envUrl === 'string' && envUrl.trim()) {
+    return envUrl.trim();
+  }
+  return DEFAULT_AXIOM_PROXY_URL;
 }
 
 export function validateProxyUrl(raw: string): string | null {
