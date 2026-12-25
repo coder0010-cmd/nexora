@@ -266,7 +266,7 @@ export function AxiomConsoleModal() {
                       AXIOM
                     </h2>
                     <span className="rounded-full border border-[#368363]/45 bg-[#112D25] px-2 py-0.5 font-mono-tech text-[9px] text-[#9BCBB0]">
-                      {activeProxyUrl ? 'SECURE GEMINI PROXY' : 'ZERO-KEY LOCAL MODE'}
+                      {activeProxyUrl ? 'SCAR TERMINAL' : 'ZERO-KEY LOCAL MODE'}
                     </span>
                   </div>
                   <p className="text-[11px] text-[#A5B5AA]">
@@ -344,9 +344,7 @@ export function AxiomConsoleModal() {
                             <span>AXIOM</span>
                             <span className="text-[#9BCBB0]/80">
                               {msg.mode === 'gemini-proxy'
-                                ? msg.model
-                                  ? `GEMINI · ${msg.model.replace(/^gemini-/, '').toUpperCase()}`
-                                  : 'GEMINI VIA SECURE PROXY'
+                                ? 'SCAR TERMINAL'
                                 : 'LOCAL VERIFIED ENGINE'}
                             </span>
                           </div>
