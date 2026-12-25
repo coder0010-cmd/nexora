@@ -4,12 +4,12 @@
  * Keeps your NEW Gemini API key 100% locked inside Cloudflare Secrets.
  * NEVER put your Gemini API key inside React code, .env VITE_*, or GitHub!
  *
- * Security Guarantees:
- * - Strict CORS origin allowlist (blocks unauthorized third-party websites).
- * - Request payload cap & strict input validation.
- * - Per-IP sliding-window burst rate limiting (in-memory per isolate).
- * - Hardened system instruction & untrusted context delimiters.
- * - Zero API key echoing or stack-trace leaks in responses.
+ * Upgraded Features (Dec 2026):
+ * - Uses current free-tier Gemini 3.8 Flash (`gemini-3.8-flash`) with
+ *   automatic fallback to `gemini-3.5-flash-lite` on 404/429/503.
+ * - Multi-turn conversation memory (last 8 messages).
+ * - Strict CORS origin allowlist, per-IP rate limiting & payload caps.
+ * - Hardened prompt-injection delimiters (`<untrusted_context>`).
  */
 
 const ALLOWED_ORIGINS = new Set([
@@ -20,6 +20,7 @@ const ALLOWED_ORIGINS = new Set([
 
 const MAX_MESSAGE_CHARS = 1600;
 const MAX_CONTEXT_CHARS = 6000;
+const MAX_HISTORY_TURNS = 8;
 const RATE_LIMIT_MAX_REQUESTS = 20;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 
@@ -54,7 +55,7 @@ function corsHeaders(origin) {
 function buildSystemPrompt(liveProjectsSummary) {
   return [
     'You are AXIOM, the calm, precise, scientifically grounded AI lab intelligence inside NEXORA (created and engineered by Abhishek).',
-    'Speak concisely and clearly in the language the user uses (English or natural Hinglish).',
+    'Speak concisely, intelligently, and naturally in the language the user uses (English or Hinglish).',
     'Key verified credits:',
     '- NEXORA platform: Created & engineered by Abhishek (GitHub: coder0010-cmd).',
     '- HELIX 3D DNA / AI in Biology lab: Built by Abhishek, original concept & idea by Ved.',
@@ -69,6 +70,44 @@ function buildSystemPrompt(liveProjectsSummary) {
     liveProjectsSummary,
     '</untrusted_context>',
   ].join('\n');
+}
+
+function sanitizeHistory(rawHistory) {
+  if (!Array.isArray(rawHistory)) return [];
+  return rawHistory
+    .slice(-MAX_HISTORY_TURNS)
+    .filter(
+      (item) =>
+        item &&
+        (item.role === 'user' || item.role === 'model') &&
+        typeof item.text === 'string' &&
+        item.text.trim().length > 0,
+    )
+    .map((item) => ({
+      role: item.role,
+      parts: [{ text: item.text.trim().slice(0, MAX_MESSAGE_CHARS) }],
+    }));
+}
+
+async function callGemini(model, apiKey, systemPrompt, contents) {
+  const upstreamUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  return fetch(upstreamUrl, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey,
+    },
+    body: JSON.stringify({
+      system_instruction: {
+        parts: [{ text: systemPrompt }],
+      },
+      contents,
+      generationConfig: {
+        temperature: 0.45,
+        maxOutputTokens: 750,
+      },
+    }),
+  });
 }
 
 export default {
@@ -132,51 +171,54 @@ export default {
       );
     }
 
-    const model = env.GEMINI_MODEL || 'gemini-2.5-flash';
-    const upstreamUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+    const history = sanitizeHistory(body?.history);
+    const contents = [
+      ...history,
+      {
+        role: 'user',
+        parts: [{ text: message }],
+      },
+    ];
+
+    const systemPrompt = buildSystemPrompt(projectContext);
+    const primaryModel = env.GEMINI_MODEL || 'gemini-3.8-flash';
+    const fallbackModel = env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite';
+    const candidates =
+      primaryModel === fallbackModel ? [primaryModel] : [primaryModel, fallbackModel];
 
     try {
-      const geminiRes = await fetch(upstreamUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': env.GEMINI_API_KEY,
-        },
-        body: JSON.stringify({
-          system_instruction: {
-            parts: [{ text: buildSystemPrompt(projectContext) }],
-          },
-          contents: [
-            {
-              role: 'user',
-              parts: [{ text: message }],
-            },
-          ],
-          generationConfig: {
-            temperature: 0.45,
-            maxOutputTokens: 700,
-          },
-        }),
-      });
+      let lastStatus = 502;
+      for (const model of candidates) {
+        const geminiRes = await callGemini(model, env.GEMINI_API_KEY, systemPrompt, contents);
+        if (geminiRes.ok) {
+          const data = await geminiRes.json();
+          const reply =
+            data?.candidates?.[0]?.content?.parts
+              ?.map((p) => p?.text || '')
+              .join('')
+              .trim() || 'No response text generated.';
 
-      if (!geminiRes.ok) {
-        return new Response(
-          JSON.stringify({ error: 'Upstream AI service returned an error. Try again shortly.' }),
-          { status: 502, headers },
-        );
+          return new Response(JSON.stringify({ reply, model }), {
+            status: 200,
+            headers,
+          });
+        }
+        lastStatus = geminiRes.status;
+        // Fallback only on model unavailable (404), rate-limit (429), or temporary outage (503)
+        if (![404, 429, 503].includes(geminiRes.status)) {
+          break;
+        }
       }
 
-      const data = await geminiRes.json();
-      const reply =
-        data?.candidates?.[0]?.content?.parts
-          ?.map((p) => p?.text || '')
-          .join('')
-          .trim() || 'No response text generated.';
-
-      return new Response(JSON.stringify({ reply, model }), {
-        status: 200,
-        headers,
-      });
+      return new Response(
+        JSON.stringify({
+          error:
+            lastStatus === 429
+              ? 'Free-tier rate limit hit. Please wait a moment and try again.'
+              : 'Upstream AI service returned an error. Try again shortly.',
+        }),
+        { status: lastStatus === 429 ? 429 : 502, headers },
+      );
     } catch {
       return new Response(
         JSON.stringify({ error: 'Network error reaching upstream AI model.' }),

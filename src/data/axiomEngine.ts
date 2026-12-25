@@ -282,6 +282,11 @@ function answerLocally(
   };
 }
 
+export interface AxiomHistoryTurn {
+  role: 'user' | 'model';
+  text: string;
+}
+
 /**
  * Primary AXIOM query entrypoint.
  * If the user has connected a secure HTTPS Cloudflare Worker Proxy URL,
@@ -291,6 +296,7 @@ function answerLocally(
 export async function askAxiom(
   message: string,
   projects: PublicGitHubProject[],
+  history: AxiomHistoryTurn[] = [],
 ): Promise<AxiomReply> {
   const proxyUrl = getSavedProxyUrl();
   const localHints = answerLocally(message, projects);
@@ -302,6 +308,7 @@ export async function askAxiom(
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message,
+          history: history.slice(-8),
           projectContext: buildProjectContextSummary(projects),
         }),
       });

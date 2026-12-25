@@ -132,12 +132,20 @@ export function AxiomConsoleModal() {
       text: prompt,
     };
 
+    const historyTurns = messages
+      .filter((m) => m.id !== 'welcome')
+      .slice(-8)
+      .map((m) => ({
+        role: (m.role === 'user' ? 'user' : 'model') as 'user' | 'model',
+        text: m.text,
+      }));
+
     setTab('chat');
     setMessages((prev) => [...prev, userMsg]);
     setInput('');
     setSending(true);
 
-    const reply = await askAxiom(prompt, projects);
+    const reply = await askAxiom(prompt, projects, historyTurns);
 
     const botMsg: ChatMessage = {
       id: `a-${Date.now()}`,

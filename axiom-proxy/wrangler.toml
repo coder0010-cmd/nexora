@@ -4,5 +4,10 @@ compatibility_date = "2026-12-01"
 
 # Do NOT put secrets here! Set your NEW Gemini key via:
 #   npx wrangler secret put GEMINI_API_KEY
+#
+# Current Gemini API Free Tier models (Dec 2026):
+#   gemini-3.8-flash       (default - fast & smart)
+#   gemini-3.5-flash-lite  (automatic fallback if rate-limited)
 [vars]
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite"
