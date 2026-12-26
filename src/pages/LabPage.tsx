@@ -9,11 +9,12 @@ import type { LabCategory, LabProject } from '../types/content';
 
 const LAB_CATEGORIES: Array<'All' | LabCategory> = [
   'All',
+  'Aerospace & Physics',
   'Silicon & Hardware',
-  'Inference Engines',
-  'Photonic Computing',
-  'Autonomous Systems',
-  'Spatial Interfaces',
+  'AI in Biology',
+  'Fusion & Energy',
+  'Astrophysics & Sim',
+  'Local AI & Systems',
 ];
 
 function LabProjectDetailView({ project }: { project: LabProject }) {
@@ -59,6 +60,46 @@ function LabProjectDetailView({ project }: { project: LabProject }) {
           <p className="max-w-3xl text-base leading-relaxed text-[#A5B5AA] sm:text-lg">
             {project.subtitle}
           </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            {project.internalRoute && (
+              <button
+                type="button"
+                onClick={() => navigate(project.internalRoute!)}
+                className="inline-flex items-center gap-2 rounded-full bg-[#368363] px-5 py-2.5 text-xs font-semibold text-[#F0F2E9] hover:bg-[#3f9672]"
+              >
+                <span>Open Embedded Lab</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#C5AA78]/45 bg-[#112D25] px-5 py-2.5 text-xs font-medium text-[#F0F2E9] hover:border-[#C5AA78]"
+              >
+                <span>Launch Live Site</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#C5AA78]" />
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#9BCBB0]/25 bg-[#081A16] px-5 py-2.5 text-xs font-medium text-[#9BCBB0] hover:border-[#9BCBB0]/55 hover:text-[#F0F2E9]"
+              >
+                <span>GitHub Repo</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
+            {project.credits && (
+              <span className="font-mono-tech text-[11px] text-[#C5AA78]">
+                {project.credits}
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Visual Showcase Gallery */}
@@ -264,7 +305,7 @@ export function LabPage({ slug }: { slug: string | null }) {
             </span>
           </h1>
           <p className="text-base leading-relaxed text-[#A5B5AA]">
-            An archive of independent hardware-software experiments spanning deterministic edge inference, silicon photonics, chiplet architectures, and embodied actuator control.
+            Every flagship system built and deployed by Abhishek — spanning modular aerospace physics, AD102 GPU architecture, 3D molecular biology, nuclear fusion, N-body astrophysics, and local-first AI.
           </p>
         </div>
 
@@ -295,14 +336,26 @@ export function LabPage({ slug }: { slug: string | null }) {
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3 border-t border-[#9BCBB0]/12 pt-5">
-              <button
-                type="button"
-                onClick={() => openProjectModal(flagship.slug)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#368363] px-5 py-2.5 text-xs font-semibold text-[#F0F2E9] hover:bg-[#3f9672]"
-              >
-                <Eye className="h-3.5 w-3.5" />
-                <span>Quick Overlay</span>
-              </button>
+              {flagship.liveUrl ? (
+                <a
+                  href={flagship.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#368363] px-5 py-2.5 text-xs font-semibold text-[#F0F2E9] hover:bg-[#3f9672]"
+                >
+                  <span>Launch Live 3D</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openProjectModal(flagship.slug)}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#368363] px-5 py-2.5 text-xs font-semibold text-[#F0F2E9] hover:bg-[#3f9672]"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  <span>Quick Overlay</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => navigate(`/lab/${flagship.slug}`)}
@@ -411,14 +464,26 @@ export function LabPage({ slug }: { slug: string | null }) {
                     </div>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#9BCBB0]/12 pt-4">
-                    <button
-                      type="button"
-                      onClick={() => openProjectModal(project.slug)}
-                      className="text-xs font-medium text-[#9BCBB0] hover:text-[#F0F2E9]"
-                    >
-                      Quick Inspect
-                    </button>
+                  <div className="mt-6 flex items-center justify-between gap-2 border-t border-[#9BCBB0]/12 pt-4">
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => openProjectModal(project.slug)}
+                        className="text-xs font-medium text-[#9BCBB0] hover:text-[#F0F2E9]"
+                      >
+                        Inspect
+                      </button>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-xs font-medium text-[#C5AA78] hover:underline"
+                        >
+                          Live ↗
+                        </a>
+                      )}
+                    </div>
                     <button
                       type="button"
                       onClick={() => navigate(`/lab/${project.slug}`)}

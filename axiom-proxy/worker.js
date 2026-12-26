@@ -16,6 +16,10 @@
 const ALLOWED_ORIGINS = new Set([
   'https://coder0010-cmd.github.io',
   'http://localhost:4173',
+  'http://localhost:4174',
+  'http://localhost:4175',
+  'http://localhost:4176',
+  'http://localhost:4177',
   'http://localhost:5173',
 ]);
 

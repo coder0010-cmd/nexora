@@ -117,14 +117,14 @@ export const ARCHITECTURE_BUS_NODES: ArchitectureBusNode[] = [
   {
     id: 'node-lab',
     code: 'BUS-01',
-    label: 'AI Lab Prototypes',
+    label: 'AI Lab Projects',
     sector: 'left',
     slot: 0,
-    subtitle: 'Experimental Systems & Edge Compute',
+    subtitle: '7 Real Deployed Systems & Labs',
     detail:
-      'Houses personal hardware-software builds, optical computing concepts, and spatial laboratory prototypes.',
+      'Houses Abhishek’s real projects: AETHER-X, Silicon Universe, HELIX, Tokamak Reactor, COSMOS, Project Mirror & SCAR/AXIOM.',
     targetPath: '/lab',
-    specBadge: '6 ACTIVE SPECS',
+    specBadge: '7 REAL PROJECTS',
   },
   {
     id: 'node-bio-ai',

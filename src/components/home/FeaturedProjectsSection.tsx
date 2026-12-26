@@ -17,9 +17,9 @@ export function FeaturedProjectsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="02 // AI LAB SHOWCASE"
-          title="Featured experiments &"
-          italicAccent="engineered builds."
-          subtitle="Selected prototypes across low-wattage edge compute, silicon photonics, chiplet packaging, and closed-loop physical intelligence."
+          title="Real builds &"
+          italicAccent="live interactive labs."
+          subtitle="Explore every live platform built by Abhishek across modular aerospace physics, GPU microarchitecture, 3D molecular biology, nuclear fusion, and astrophysics."
           actionLabel="Explore Full AI Lab"
           onAction={() => navigate('/lab')}
         />

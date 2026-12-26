@@ -196,15 +196,28 @@ function ProjectDetailModalContent({
           </div>
 
           <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#C5AA78]/25 bg-[#081A16]/75 px-4 py-3 text-xs text-[#A5B5AA] sm:flex-row sm:items-center">
-            <span>{project.placeholderNotice}</span>
-            <button
-              type="button"
-              onClick={() => navigate(`/lab/${project.slug}`)}
-              className="inline-flex shrink-0 items-center gap-1.5 font-medium text-[#C5AA78] hover:underline"
-            >
-              <span>Open Full Project Page</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </button>
+            <span>{project.credits ?? project.placeholderNotice}</span>
+            <div className="flex flex-wrap items-center gap-4">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1.5 font-medium text-[#9BCBB0] hover:underline"
+                >
+                  <span>Live Site</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => navigate(`/lab/${project.slug}`)}
+                className="inline-flex shrink-0 items-center gap-1.5 font-medium text-[#C5AA78] hover:underline"
+              >
+                <span>Open Full Project Page</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

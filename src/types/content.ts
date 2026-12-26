@@ -34,11 +34,12 @@ export type ContentStatus =
   | 'Archived';
 
 export type LabCategory =
+  | 'Aerospace & Physics'
   | 'Silicon & Hardware'
-  | 'Inference Engines'
-  | 'Photonic Computing'
-  | 'Autonomous Systems'
-  | 'Spatial Interfaces';
+  | 'AI in Biology'
+  | 'Fusion & Energy'
+  | 'Astrophysics & Sim'
+  | 'Local AI & Systems';
 
 export interface ProjectSpecification {
   label: string;
@@ -59,6 +60,10 @@ export interface LabProject {
   year: string;
   featured: boolean;
   heroFlagship?: boolean;
+  credits?: string;
+  internalRoute?: string;
+  liveUrl?: string;
+  repoUrl?: string;
   media: MediaAsset;
   gallery: MediaAsset[];
   technologies: string[];
