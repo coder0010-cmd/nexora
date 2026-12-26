@@ -1,4 +1,5 @@
 import { AboutPreviewSection } from '../components/home/AboutPreviewSection';
+import { AetherSection } from '../components/home/AetherSection';
 import { ArchitectureSchematic } from '../components/home/ArchitectureSchematic';
 import { BioAISection } from '../components/home/BioAISection';
 import { FeaturedProjectsSection } from '../components/home/FeaturedProjectsSection';
@@ -17,6 +18,7 @@ export function HomePage() {
       <ToolsPreviewSection />
       <BioAISection />
       <SiliconSection />
+      <AetherSection />
       <TechDiscoveriesSection />
       <ResearchPreviewSection />
       <AboutPreviewSection />

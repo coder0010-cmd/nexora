@@ -22,6 +22,23 @@ const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes to respect GitHub public API 
  */
 export const CURATED_PUBLIC_PROJECTS: PublicGitHubProject[] = [
   {
+    name: 'aether-x',
+    title: 'AETHER-X — Modular Aerospace Design Studio',
+    description:
+      'Interactive conceptual 3D aerospace digital twin, 45-module catalog (9 slots), 12-material Ashby lab, live cost/mass engine, and pure-physics 24h solar-battery-thermal & drag-polar simulator.',
+    language: 'TypeScript',
+    url: 'https://github.com/coder0010-cmd/aether-x',
+    liveUrl: 'https://coder0010-cmd.github.io/aether-x/',
+    updatedAt: '2026-12-26T03:16:15Z',
+    credits: 'Created & Engineered by Abhishek',
+    highlights: [
+      '45 modular conceptual parts across 9 aerospace slots with dynamic Three.js CAD swapping',
+      '12-material Ashby chart (E/ρ vs σ/ρ, circularity, sourced typical ranges)',
+      'Pure-physics 24h Euler solar-battery SOC balance, lumped thermal node & L/D drag polar',
+    ],
+    source: 'curated-snapshot',
+  },
+  {
     name: 'silicon-universe',
     title: 'SILICON UNIVERSE — 3D GPU & Semiconductor Lab',
     description:

@@ -111,6 +111,33 @@ function answerLocally(
     };
   }
 
+  // 1a. AETHER-X / Aerospace / Solar Aircraft / Ashby queries
+  if (
+    q.includes('aether') ||
+    q.includes('aerospace') ||
+    q.includes('aircraft') ||
+    q.includes('ashby') ||
+    q.includes('drag polar') ||
+    q.includes('solar wing') ||
+    q.includes('glider')
+  ) {
+    return {
+      text: `**AETHER-X Modular Design Studio** (**Created by Abhishek**) is NEXORA’s educational **3D conceptual aerospace digital twin** and pure-physics simulator.\n\nIt unites **45 modular conceptual parts** across 9 slots, a **12-material Ashby database** (E/ρ vs σ/ρ & circularity), a **zero-hardcoded live cost/mass engine**, and a **24h Euler solar-battery-thermal & dimensionless L/D drag-polar simulator**.`,
+      mode: 'local-engine',
+      actions: [
+        { label: 'Launch Embedded AETHER-X Studio', route: '/aether-x' },
+        {
+          label: 'Standalone AETHER-X Site',
+          externalUrl: 'https://coder0010-cmd.github.io/aether-x/',
+        },
+        {
+          label: 'GitHub Repo',
+          externalUrl: 'https://github.com/coder0010-cmd/aether-x',
+        },
+      ],
+    };
+  }
+
   // 1b. Silicon Universe / GPU / Chip / MOSFET queries
   if (
     q.includes('silicon') ||

@@ -12,6 +12,7 @@ export type RoutePath =
   | '/tools'
   | '/silicon'
   | '/bio-ai'
+  | '/aether-x'
   | '/explorer'
   | '/research'
   | '/about';

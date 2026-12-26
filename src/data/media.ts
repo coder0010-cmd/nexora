@@ -91,4 +91,12 @@ export const MEDIA_ASSETS = {
     focalPoint: 'center center',
     caption: 'AI-assisted molecular biology and 3D structural DNA simulation integrated via HELIX.',
   },
+  aetherXStudio: {
+    id: 'media-aether-x-studio',
+    src: mediaUrl('aether-x-studio.jpg'),
+    alt: 'Sleek dark carbon-fiber solar-assisted conceptual aerospace shell over concentric obsidian turntable markings',
+    aspect: '16/9',
+    focalPoint: 'center center',
+    caption: 'AETHER-X conceptual modular aerospace digital twin and physics studio.',
+  },
 } as const satisfies Record<string, MediaAsset>;

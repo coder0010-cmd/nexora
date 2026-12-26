@@ -54,7 +54,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => navigate(item.path)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative rounded-xl px-3.5 py-2 text-[13px] font-medium tracking-[0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C5AA78]/70 ${
+                className={`relative whitespace-nowrap rounded-xl px-2.5 py-2 text-[12.5px] font-medium tracking-[0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C5AA78]/70 xl:px-3 xl:text-[13px] ${
                   isActive
                     ? 'text-[#F0F2E9]'
                     : 'text-[#A5B5AA] hover:bg-[#112D25]/60 hover:text-[#F0F2E9]'
@@ -64,7 +64,7 @@ export function Navbar() {
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-3.5 bottom-1 h-[1.5px] rounded-full bg-gradient-to-r from-[#368363] via-[#C5AA78] to-[#368363]"
+                    className="absolute inset-x-2.5 bottom-1 h-[1.5px] rounded-full bg-gradient-to-r from-[#368363] via-[#C5AA78] to-[#368363]"
                   />
                 )}
               </button>

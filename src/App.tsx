@@ -7,6 +7,7 @@ import { ToolWorkbenchModal } from './components/tools/ToolWorkbenchModal';
 import { RouterProvider } from './context/RouterContext';
 import { useRouter } from './context/useRouter';
 import { AboutPage } from './pages/AboutPage';
+import { AetherPage } from './pages/AetherPage';
 import { BioAIPage } from './pages/BioAIPage';
 import { ExplorerPage } from './pages/ExplorerPage';
 import { HomePage } from './pages/HomePage';
@@ -27,6 +28,8 @@ function PageSwitch() {
       return <SiliconPage slug={route.slug} />;
     case '/bio-ai':
       return <BioAIPage slug={route.slug} />;
+    case '/aether-x':
+      return <AetherPage slug={route.slug} />;
     case '/explorer':
       return <ExplorerPage slug={route.slug} />;
     case '/research':
