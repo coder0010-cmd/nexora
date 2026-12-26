@@ -232,7 +232,7 @@ function answerLocally(
   // 5. Security / API Key / SCAR queries
   if (q.includes('security') || q.includes('hack') || q.includes('api') || q.includes('key') || q.includes('gemini') || q.includes('scar')) {
     return {
-      text: `**Security-First Architecture:**\n• Your **Gemini API key is NEVER placed** in React code, browser storage, or GitHub.\n• Live AI mode connects only to your **Cloudflare Worker Proxy** (\`axiom-proxy/\`), where the key stays encrypted inside Cloudflare Secrets with strict CORS allowlisting and rate limiting.\n• Your personal **SCAR** system and laptop remain completely isolated.\n• NEXORA also enforces a strict **Content Security Policy (CSP)**, HTTPS on GitHub Pages, and **Dependabot** vulnerability alerts.`,
+      text: `**SCAR Terminal** keeps backend credentials and personal laptop systems completely private and separate from the public website. Public visitors only interact with the frontend guide interface.`,
       mode: 'local-engine',
       actions: [{ label: 'Inspect AI Tools', route: '/tools' }],
     };
@@ -312,7 +312,7 @@ function answerLocally(
 
   // Default intelligent overview
   return {
-    text: `I am **AXIOM**, the intelligence layer inside **NEXORA** (created by **Abhishek**).\n\nRight now I am running in **Zero-Key Local Mode** with **${projects.length} live-synced public GitHub projects** (including **AETHER-X**, **SILICON UNIVERSE**, **Tokamak Fusion Reactor**, **HELIX 3D DNA Lab**, and **PROJECT COSMOS**).\n\nTry asking:\n• "Tell me about AETHER-X"\n• "Open DNA mutation simulator"\n• "Show all GitHub projects"\n• "Who built NEXORA?"`,
+    text: `I am **AXIOM**, the intelligence layer inside **NEXORA** (created by **Abhishek**).\n\nI stay synced with **${projects.length} public GitHub projects** (including **AETHER-X**, **SILICON UNIVERSE**, **Tokamak Fusion Reactor**, **HELIX 3D DNA Lab**, and **PROJECT COSMOS**).\n\nTry asking:\n• "Tell me about AETHER-X"\n• "Open DNA mutation simulator"\n• "Show all GitHub projects"\n• "Who built NEXORA?"`,
     mode: 'local-engine',
     actions: [
       { label: 'Open AI in Biology (HELIX)', route: '/bio-ai' },

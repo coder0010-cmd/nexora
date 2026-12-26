@@ -1,12 +1,9 @@
 import {
   ArrowUpRight,
   Bot,
-  CheckCircle2,
   FolderGit2,
-  Lock,
   RefreshCw,
   Send,
-  ShieldCheck,
   Sparkles,
   X,
 } from 'lucide-react';
@@ -14,9 +11,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from '../../context/useRouter';
 import {
   askAxiom,
-  getSavedProxyUrl,
-  saveProxyUrl,
-  validateProxyUrl,
   type AxiomActionLink,
 } from '../../data/axiomEngine';
 import {
@@ -37,10 +31,10 @@ interface ChatMessage {
 }
 
 const SUGGESTED_PROMPTS = [
+  'Tell me about AETHER-X',
   'Tell me about Tokamak Fusion Reactor',
   'Open DNA mutation simulator',
   'Show all GitHub projects',
-  'How is AXIOM secured?',
   'Who built NEXORA & HELIX?',
 ];
 
@@ -77,7 +71,7 @@ function renderFormattedText(text: string) {
 
 export function AxiomConsoleModal() {
   const { axiomOpen, axiomInitialPrompt, openAxiom, closeAxiom, navigate } = useRouter();
-  const [tab, setTab] = useState<'chat' | 'github' | 'security'>('chat');
+  const [tab, setTab] = useState<'chat' | 'github'>('chat');
   const [projects, setProjects] = useState<PublicGitHubProject[]>(CURATED_PUBLIC_PROJECTS);
   const [isLiveSynced, setIsLiveSynced] = useState(false);
   const [syncing, setSyncing] = useState(false);
@@ -99,8 +93,6 @@ export function AxiomConsoleModal() {
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
-  const [proxyInput, setProxyInput] = useState(() => getSavedProxyUrl());
-  const [proxyStatus, setProxyStatus] = useState<string | null>(null);
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
   const handledPromptRef = useRef('');
   const requestControllerRef = useRef<AbortController | null>(null);
@@ -206,23 +198,6 @@ export function AxiomConsoleModal() {
     scrollEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, sending]);
 
-  const handleSaveProxy = () => {
-    const validated = validateProxyUrl(proxyInput);
-    if (validated === null) {
-      setProxyStatus('Only HTTPS Worker URLs (or localhost for dev) are allowed. Do NOT paste an API key.');
-      return;
-    }
-    saveProxyUrl(validated);
-    setProxyInput(validated);
-    setProxyStatus(
-      validated
-        ? 'Secure Worker URL saved locally in this browser. No API key is stored here.'
-        : 'Disconnected proxy. AXIOM is running in Zero-Key Local Mode.',
-    );
-  };
-
-  const activeProxyUrl = getSavedProxyUrl();
-
   return (
     <>
       {/* Persistent Sleek Floating Launcher Button */}
@@ -266,7 +241,7 @@ export function AxiomConsoleModal() {
                       AXIOM
                     </h2>
                     <span className="rounded-full border border-[#368363]/45 bg-[#112D25] px-2 py-0.5 font-mono-tech text-[9px] text-[#9BCBB0]">
-                      {activeProxyUrl ? 'SCAR TERMINAL' : 'ZERO-KEY LOCAL MODE'}
+                      SCAR TERMINAL
                     </span>
                   </div>
                   <p className="text-[11px] text-[#A5B5AA]">
@@ -304,7 +279,6 @@ export function AxiomConsoleModal() {
                 [
                   ['chat', 'Ask AXIOM', Sparkles],
                   ['github', `GitHub Projects (${projects.length})`, FolderGit2],
-                  ['security', 'Security & Endpoint', ShieldCheck],
                 ] as const
               ).map(([id, label, Icon]) => (
                 <button
@@ -518,71 +492,6 @@ export function AxiomConsoleModal() {
                           <ArrowUpRight className="h-3 w-3" />
                         </a>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {tab === 'security' && (
-              <div className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-6">
-                <div className="rounded-2xl border border-[#C5AA78]/35 bg-[#C5AA78]/8 p-4 text-xs leading-relaxed text-[#F0F2E9]">
-                  <div className="mb-1 flex items-center gap-2 font-mono-tech text-[11px] text-[#C5AA78] uppercase">
-                    <Lock className="h-3.5 w-3.5" />
-                    <span>Zero-Key Exposure Policy</span>
-                  </div>
-                  <p>
-                    <strong>NEVER paste your Gemini API key into this website, React code, or GitHub.</strong>{' '}
-                    Deploy the included <code className="rounded bg-[#081A16] px-1.5 py-0.5 text-[#9BCBB0]">axiom-proxy/</code> Cloudflare Worker, store your key inside Cloudflare Secrets, and connect only its public HTTPS URL below.
-                  </p>
-                </div>
-
-                {/* Worker Endpoint Input */}
-                <div className="space-y-2.5 rounded-2xl border border-[#9BCBB0]/16 bg-[#081A16]/85 p-4">
-                  <label
-                    htmlFor="axiom-proxy-url"
-                    className="block font-mono-tech text-[11px] tracking-[0.12em] text-[#9BCBB0] uppercase"
-                  >
-                    Optional Secure Cloudflare Worker Proxy URL
-                  </label>
-                  <div className="flex flex-col gap-2 sm:flex-row">
-                    <input
-                      id="axiom-proxy-url"
-                      type="url"
-                      value={proxyInput}
-                      onChange={(e) => setProxyInput(e.target.value)}
-                      placeholder="https://axiom-proxy.<your-subdomain>.workers.dev"
-                      className="flex-1 rounded-xl border border-[#9BCBB0]/20 bg-[#0D211B] px-3 py-2 text-xs text-[#F0F2E9] placeholder-[#A5B5AA]/55 focus:border-[#C5AA78] focus:outline-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleSaveProxy}
-                      className="rounded-xl bg-[#368363] px-4 py-2 text-xs font-semibold text-[#F0F2E9] hover:bg-[#3f9672]"
-                    >
-                      Save Endpoint
-                    </button>
-                  </div>
-                  {proxyStatus && (
-                    <p className="text-[11px] text-[#C5AA78]">{proxyStatus}</p>
-                  )}
-                </div>
-
-                {/* Active Security Posture Checklist */}
-                <div className="space-y-2 rounded-2xl border border-[#9BCBB0]/14 bg-[#081A16]/75 p-4">
-                  <div className="font-mono-tech text-[11px] tracking-[0.14em] text-[#C5AA78] uppercase">
-                    Active Hardening Checklist
-                  </div>
-                  {[
-                    'Strict Content Security Policy (CSP) & Referrer-Policy headers enabled in index.html',
-                    'Zero API keys or credentials committed in code, localStorage, or build bundle',
-                    'XSS-safe text rendering (no raw HTML injection in AXIOM responses)',
-                    'GitHub Pages HTTPS enforced & weekly Dependabot security config added',
-                    'Live GitHub sync strictly reads public non-fork repos only (private repos excluded)',
-                    'Cloudflare Worker proxy enforces CORS allowlist, 20 req/min rate limit & payload caps',
-                  ].map((item) => (
-                    <div key={item} className="flex items-start gap-2 text-xs text-[#A5B5AA]">
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#368363]" />
-                      <span>{item}</span>
                     </div>
                   ))}
                 </div>
