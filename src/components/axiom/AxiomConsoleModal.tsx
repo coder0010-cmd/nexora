@@ -24,7 +24,7 @@ interface ChatMessage {
   id: string;
   role: 'user' | 'axiom';
   text: string;
-  mode?: 'local-engine' | 'gemini-proxy';
+  mode?: 'local-engine' | 'scar-terminal';
   model?: string;
   note?: string;
   actions?: AxiomActionLink[];
@@ -317,7 +317,7 @@ export function AxiomConsoleModal() {
                           <div className="mb-1.5 flex items-center justify-between gap-2 font-mono-tech text-[9px] tracking-[0.14em] text-[#C5AA78] uppercase">
                             <span>AXIOM</span>
                             <span className="text-[#9BCBB0]/80">
-                              {msg.mode === 'gemini-proxy'
+                              {msg.mode === 'scar-terminal'
                                 ? 'SCAR TERMINAL'
                                 : 'LOCAL VERIFIED ENGINE'}
                             </span>

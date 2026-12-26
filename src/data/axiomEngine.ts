@@ -8,7 +8,7 @@ export interface AxiomActionLink {
 
 export interface AxiomReply {
   text: string;
-  mode: 'local-engine' | 'gemini-proxy';
+  mode: 'local-engine' | 'scar-terminal';
   model?: string;
   note?: string;
   actions: AxiomActionLink[];
@@ -76,9 +76,8 @@ export function buildProjectContextSummary(projects: PublicGitHubProject[]): str
 }
 
 /**
- * Local deterministic intelligence for AXIOM when no Cloudflare Worker
- * proxy is attached yet. Zero API keys required, zero secret exposure.
- * Also handles instant navigation actions and live-synced GitHub projects.
+ * Local deterministic intelligence for AXIOM inside NEXORA.
+ * Handles instant navigation actions and synced public GitHub projects.
  */
 function answerLocally(
   query: string,
@@ -338,10 +337,8 @@ export interface AxiomAskOptions {
 
 /**
  * Primary AXIOM query entrypoint.
- * If a secure HTTPS Cloudflare Worker Proxy URL is configured,
- * requests route through the worker (where Gemini API key stays encrypted)
- * with a hard 10s timeout so the UI never stalls on "AXIOM is thinking...".
- * Otherwise (or on timeout/failure) responds immediately with local intelligence.
+ * Routes through the configured SCAR Terminal backend endpoint
+ * with a hard 10s timeout and instant local fallback.
  */
 export async function askAxiom(
   message: string,
@@ -394,7 +391,7 @@ export async function askAxiom(
         if (data?.reply) {
           return {
             text: data.reply,
-            mode: 'gemini-proxy',
+            mode: 'scar-terminal',
             model: data.model,
             actions: localHints.actions,
           };
