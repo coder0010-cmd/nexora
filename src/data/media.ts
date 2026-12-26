@@ -113,12 +113,4 @@ export const MEDIA_ASSETS = {
     focalPoint: 'center center',
     caption: 'PROJECT COSMOS — Float64 N-body universe and Sgr A*-analog black hole simulator.',
   },
-  mirrorTerminal: {
-    id: 'media-mirror-terminal',
-    src: mediaUrl('mirror-terminal.webp'),
-    alt: 'Matte forest-green anodized local workstation enclosure beside a smoked glass prism with gold waveform lines',
-    aspect: '16/9',
-    focalPoint: 'center center',
-    caption: 'PROJECT MIRROR — Local-first Rust, Tauri 2 & SQLite desktop intelligence app.',
-  },
 } as const satisfies Record<string, MediaAsset>;

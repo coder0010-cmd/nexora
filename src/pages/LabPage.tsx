@@ -499,7 +499,7 @@ export function LabPage({ slug }: { slug: string | null }) {
           </div>
         )}
 
-        {/* Auto-Synced Public GitHub Releases (Tokamak, HELIX, COSMOS, Mirror, future repos) */}
+        {/* Auto-Synced Public GitHub Releases (AETHER-X, Silicon Universe, Tokamak, HELIX, COSMOS, future repos) */}
         <LiveGitHubProjectsRail />
       </div>
     </div>

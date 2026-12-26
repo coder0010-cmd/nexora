@@ -120,11 +120,11 @@ export const ARCHITECTURE_BUS_NODES: ArchitectureBusNode[] = [
     label: 'AI Lab Projects',
     sector: 'left',
     slot: 0,
-    subtitle: '7 Real Deployed Systems & Labs',
+    subtitle: '6 Real Deployed Systems & Labs',
     detail:
-      'Houses Abhishek’s real projects: AETHER-X, Silicon Universe, HELIX, Tokamak Reactor, COSMOS, Project Mirror & SCAR/AXIOM.',
+      'Houses Abhishek’s real projects: AETHER-X, Silicon Universe, HELIX, Tokamak Reactor, COSMOS & SCAR/AXIOM.',
     targetPath: '/lab',
-    specBadge: '7 REAL PROJECTS',
+    specBadge: '6 REAL PROJECTS',
   },
   {
     id: 'node-bio-ai',

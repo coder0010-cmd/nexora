@@ -86,7 +86,7 @@ export function AxiomConsoleModal() {
       id: 'welcome',
       role: 'axiom',
       mode: 'local-engine',
-      text: 'Welcome to **AXIOM**, the lab intelligence inside **NEXORA** (created by **Abhishek**).\n\nI stay synced with Abhishek’s public GitHub projects — including the **Tokamak Fusion Reactor** (Concept by Harsh), **HELIX 3D DNA Lab** (Idea by Ved), **PROJECT COSMOS**, and **PROJECT MIRROR**. Ask anything or jump directly to a module.',
+      text: 'Welcome to **AXIOM**, the lab intelligence inside **NEXORA** (created by **Abhishek**).\n\nI stay synced with Abhishek’s public GitHub projects — including **AETHER-X**, **SILICON UNIVERSE**, **Tokamak Fusion Reactor** (Concept by Harsh), **HELIX 3D DNA Lab** (Idea by Ved), and **PROJECT COSMOS**. Ask anything or jump directly to a module.',
       actions: [
         {
           label: 'Live Tokamak Reactor',

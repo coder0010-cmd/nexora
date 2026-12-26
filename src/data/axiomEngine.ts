@@ -229,22 +229,6 @@ function answerLocally(
     };
   }
 
-  // 4. PROJECT MIRROR queries
-  if (q.includes('mirror') || q.includes('tauri') || q.includes('rust') || q.includes('sqlite')) {
-    const mirror = projects.find((p) => p.name === 'project-mirror');
-    return {
-      text: `**PROJECT MIRROR** is Abhishek's lightweight, local-first AI-assisted personality and behavioural evidence desktop app engineered specifically for **4 GB RAM Linux systems** using **Tauri 2 + React + Rust + SQLite** (~4 MB page cache cap), offline PII redaction, pure-Rust PDF export, and OS Secret Service key storage.`,
-      mode: 'local-engine',
-      actions: [
-        {
-          label: 'View PROJECT MIRROR Repo',
-          externalUrl:
-            mirror?.url ?? 'https://github.com/coder0010-cmd/project-mirror',
-        },
-      ],
-    };
-  }
-
   // 5. Security / API Key / SCAR queries
   if (q.includes('security') || q.includes('hack') || q.includes('api') || q.includes('key') || q.includes('gemini') || q.includes('scar')) {
     return {
@@ -328,7 +312,7 @@ function answerLocally(
 
   // Default intelligent overview
   return {
-    text: `I am **AXIOM**, the intelligence layer inside **NEXORA** (created by **Abhishek**).\n\nRight now I am running in **Zero-Key Local Mode** with **${projects.length} live-synced public GitHub projects** (including **Tokamak Fusion Reactor**, **HELIX 3D DNA Lab**, **PROJECT COSMOS**, and **PROJECT MIRROR**).\n\nTry asking:\n• "Tell me about Tokamak Fusion Reactor"\n• "Open DNA mutation simulator"\n• "Show all GitHub projects"\n• "Who built NEXORA?"`,
+    text: `I am **AXIOM**, the intelligence layer inside **NEXORA** (created by **Abhishek**).\n\nRight now I am running in **Zero-Key Local Mode** with **${projects.length} live-synced public GitHub projects** (including **AETHER-X**, **SILICON UNIVERSE**, **Tokamak Fusion Reactor**, **HELIX 3D DNA Lab**, and **PROJECT COSMOS**).\n\nTry asking:\n• "Tell me about AETHER-X"\n• "Open DNA mutation simulator"\n• "Show all GitHub projects"\n• "Who built NEXORA?"`,
     mode: 'local-engine',
     actions: [
       { label: 'Open AI in Biology (HELIX)', route: '/bio-ai' },

@@ -12,8 +12,10 @@ export interface PublicGitHubProject {
 }
 
 export const GITHUB_OWNER = 'coder0010-cmd';
-const CACHE_KEY = 'nexora.axiom.github_projects.v1';
+const CACHE_KEY = 'nexora.axiom.github_projects.v2';
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes to respect GitHub public API limits
+
+const HIDDEN_PUBLIC_REPOS = new Set(['project-mirror', 'abhishek-jha-portfolio']);
 
 /**
  * Curated offline fallback snapshot of PUBLIC repositories only.
@@ -109,23 +111,6 @@ export const CURATED_PUBLIC_PROJECTS: PublicGitHubProject[] = [
     source: 'curated-snapshot',
   },
   {
-    name: 'project-mirror',
-    title: 'PROJECT MIRROR',
-    description:
-      'Lightweight local-first AI-assisted personality and behavioural evidence desktop app (Tauri 2 + React + Rust + SQLite) built for 4 GB RAM Linux systems.',
-    language: 'Rust',
-    url: 'https://github.com/coder0010-cmd/project-mirror',
-    liveUrl: null,
-    updatedAt: '2026-12-24T09:02:23Z',
-    credits: 'Built by Abhishek',
-    highlights: [
-      'Tauri 2 + Rust + SQLite (~4 MB page cache) with zero Electron overhead',
-      'Offline PII detection/redaction, PDF 1.4 export & Jaccard deduplicating merge engine',
-      'OS Secret Service credential storage — API keys never touch SQLite or localStorage',
-    ],
-    source: 'curated-snapshot',
-  },
-  {
     name: 'cosmos',
     title: 'PROJECT COSMOS — 3D N-Body Universe Simulator',
     description:
@@ -140,18 +125,6 @@ export const CURATED_PUBLIC_PROJECTS: PublicGitHubProject[] = [
       '8 scenarios: Solar System, Binary Stars, Three-Body Figure-8, Black Hole (Sgr A* analog)',
       'Custom GLSL shaders for accretion disk, lensing halo & planetary atmospheres',
     ],
-    source: 'curated-snapshot',
-  },
-  {
-    name: 'abhishek-jha-portfolio',
-    title: 'Abhishek Jha — Developer Portfolio',
-    description:
-      'Personal developer portfolio for Abhishek Jha built with React, Vite, and Vanilla CSS.',
-    language: 'JavaScript',
-    url: 'https://github.com/coder0010-cmd/abhishek-jha-portfolio',
-    liveUrl: null,
-    updatedAt: '2026-12-24T07:15:12Z',
-    credits: 'Built by Abhishek Jha',
     source: 'curated-snapshot',
   },
 ];
@@ -235,7 +208,7 @@ export async function syncPublicGitHubProjects(
     const curatedByName = new Map(CURATED_PUBLIC_PROJECTS.map((p) => [p.name, p]));
 
     const merged: PublicGitHubProject[] = apiRepos
-      .filter((r) => !r.private && !r.fork)
+      .filter((r) => !r.private && !r.fork && !HIDDEN_PUBLIC_REPOS.has(r.name))
       .map((repo) => {
         const curated = curatedByName.get(repo.name);
         const safeLiveUrl =

@@ -138,15 +138,6 @@ export const searchPlatformContent = (query: string): SearchResultItem[] => {
       route: '/lab',
     },
     {
-      id: 'project-mirror',
-      kind: 'Project',
-      title: 'PROJECT MIRROR',
-      subtitle: 'Local-first Tauri 2 + Rust + SQLite AI analysis desktop app for 4 GB RAM Linux',
-      category: 'Systems & Local AI',
-      code: 'MIRROR',
-      route: '/lab',
-    },
-    {
       id: 'bio-ai-lab',
       kind: 'Project',
       title: 'HELIX — AI in Biology & 3D DNA Lab',
@@ -167,7 +158,7 @@ export const searchPlatformContent = (query: string): SearchResultItem[] => {
   ];
 
   const bioAiEntries = rawBioEntries.filter((item) =>
-    [item.title, item.subtitle, item.category, 'DNA', 'Biology', 'Helix', 'Tokamak', 'Fusion', 'Cosmos', 'Mirror', 'Harsh', 'Ved']
+    [item.title, item.subtitle, item.category, 'DNA', 'Biology', 'Helix', 'Tokamak', 'Fusion', 'Cosmos', 'Aether', 'Silicon', 'Harsh', 'Ved']
       .join(' ')
       .toLowerCase()
       .includes(q),

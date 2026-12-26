@@ -50,7 +50,7 @@ export function LiveGitHubProjectsRail() {
           </h2>
           <p className="mt-1 text-sm text-[#A5B5AA]">
             Automatically synced from public repositories under{' '}
-            <code className="text-[#9BCBB0]">github.com/{GITHUB_OWNER}</code> — including Tokamak Fusion Reactor, HELIX, COSMOS, and PROJECT MIRROR.
+            <code className="text-[#9BCBB0]">github.com/{GITHUB_OWNER}</code> — including AETHER-X, Silicon Universe, Tokamak Fusion Reactor, HELIX &amp; COSMOS.
           </p>
         </div>
 
