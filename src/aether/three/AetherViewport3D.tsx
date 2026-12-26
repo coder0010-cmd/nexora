@@ -99,8 +99,8 @@ export function AetherViewport3D({
     const aspect = w / h;
 
     const camera = new THREE.PerspectiveCamera(38, aspect, 0.1, 100);
-    // Pull back on narrow mobile portrait viewports so full wingspan frames cleanly
-    const distScale = aspect < 1 ? 2.28 : 1.05;
+    // Pull back extra on embedded mobile portrait viewports so full wingspan frames cleanly
+    const distScale = aspect < 1 ? 2.75 : 1.05;
     camera.position.set(6.2 * distScale, 3.8 * distScale, -6.9 * distScale);
     cameraRef.current = camera;
 
@@ -352,7 +352,7 @@ export function AetherViewport3D({
     const container = containerRef.current;
     if (!camera || !controls || !container) return;
     const aspect = Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1);
-    const distScale = aspect < 1 ? 2.28 : 1.05;
+    const distScale = aspect < 1 ? 2.75 : 1.05;
     camera.position.set(6.2 * distScale, 3.8 * distScale, -6.9 * distScale);
     controls.target.set(0, 0.05, 0.15);
     controls.update();

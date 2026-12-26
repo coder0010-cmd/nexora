@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
     { label: 'MODE', value: 'OPEN EXPLORATION' },
   ],
   aboutShort: {
-    eyebrow: '07 // INDEPENDENT INITIATIVE',
+    eyebrow: '09 // INDEPENDENT INITIATIVE',
     headline: 'Built outside corporate velocity.',
     italicAccent: 'Designed for depth.',
     paragraphs: [
