@@ -7,14 +7,6 @@ export function HeroSection() {
   const { navigate } = useRouter();
   const [spotlight, setSpotlight] = useState({ x: 50, y: 45, active: false });
 
-  const handleHeroMouseMove = (e: MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    e.currentTarget.style.setProperty('--hx', `${x.toFixed(1)}%`);
-    e.currentTarget.style.setProperty('--hy', `${y.toFixed(1)}%`);
-  };
-
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -23,30 +15,17 @@ export function HeroSection() {
   };
 
   return (
-    <section
-      onMouseMove={handleHeroMouseMove}
-      className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
-    >
-      {/* Interactive cursor-reactive perspective grid */}
+    <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
+      {/* Subtle architectural perspective grid */}
       <div
         aria-hidden="true"
-        className="nx-hero-grid pointer-events-none absolute inset-0 opacity-85 transition-opacity duration-500"
+        className="nx-hero-grid pointer-events-none absolute inset-0 opacity-65"
       />
 
       {/* Subtle architectural radial glow behind hero */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-[520px] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(54,131,99,0.28)_0%,rgba(197,170,120,0.06)_38%,transparent_72%)] blur-2xl"
-      />
-
-      {/* Live cursor-following ambient aura */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(540px circle at var(--hx, 50%) var(--hy, 38%), rgba(54, 131, 99, 0.16), rgba(197, 170, 120, 0.05) 38%, transparent 72%)',
-        }}
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
