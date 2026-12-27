@@ -25,7 +25,10 @@ export function FeaturedProjectsSection() {
         />
 
         {/* Flagship Asymmetric Split Stage (inspired by atmospheric editorial split layout) */}
-        <div className="mt-12 grid overflow-hidden rounded-[28px] border border-[#9BCBB0]/18 bg-[#0D211B] shadow-[0_32px_80px_-24px_rgba(0,0,0,0.85)] lg:grid-cols-12">
+        <div
+          data-nx-spotlight
+          className="mt-12 grid overflow-hidden rounded-[28px] border border-[#9BCBB0]/18 bg-[#0D211B] shadow-[0_32px_80px_-24px_rgba(0,0,0,0.85)] lg:grid-cols-12"
+        >
           {/* Left Surface: Editorial manifesto + action chips */}
           <div className="relative flex flex-col justify-between overflow-hidden border-b border-[#9BCBB0]/12 p-6 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
             <div
@@ -69,6 +72,7 @@ export function FeaturedProjectsSection() {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
+                  data-nx-magnetic
                   onClick={() => openProjectModal(flagship.slug)}
                   className="inline-flex items-center gap-2 rounded-full bg-[#F0F2E9] px-5 py-2.5 text-xs font-semibold text-[#081A16] transition-transform hover:scale-[1.02]"
                 >
@@ -77,6 +81,7 @@ export function FeaturedProjectsSection() {
                 </button>
                 <button
                   type="button"
+                  data-nx-magnetic
                   onClick={() => navigate(`/lab/${flagship.slug}`)}
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/35 bg-[#112D25]/80 px-5 py-2.5 text-xs font-medium text-[#F0F2E9] transition-colors hover:border-[#C5AA78]"
                 >
@@ -134,6 +139,8 @@ export function FeaturedProjectsSection() {
             return (
               <article
                 key={project.id}
+                data-nx-tilt
+                data-nx-tilt-max="2"
                 className={`group nx-surface overflow-hidden rounded-[24px] transition-all duration-300 hover:border-[#C5AA78]/38 ${spanClass} ${
                   isWideRow ? 'grid lg:grid-cols-12' : 'flex flex-col'
                 }`}

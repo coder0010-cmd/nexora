@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { AxiomConsoleModal } from './components/axiom/AxiomConsoleModal';
 import { ProjectDetailModal } from './components/lab/ProjectDetailModal';
 import { CommandSearchModal } from './components/layout/CommandSearchModal';
@@ -6,6 +7,8 @@ import { Navbar } from './components/layout/Navbar';
 import { ToolWorkbenchModal } from './components/tools/ToolWorkbenchModal';
 import { RouterProvider } from './context/RouterContext';
 import { useRouter } from './context/useRouter';
+import { initInteractiveFx } from './lib/interactiveFx';
+import { initGlobalSoundEngine } from './lib/soundEngine';
 import { AboutPage } from './pages/AboutPage';
 import { AetherPage } from './pages/AetherPage';
 import { BioAIPage } from './pages/BioAIPage';
@@ -43,6 +46,15 @@ function PageSwitch() {
 }
 
 export function App() {
+  useEffect(() => {
+    const cleanupSound = initGlobalSoundEngine();
+    const cleanupFx = initInteractiveFx();
+    return () => {
+      cleanupSound();
+      cleanupFx();
+    };
+  }, []);
+
   return (
     <RouterProvider>
       <div className="relative min-h-screen bg-[#081A16] text-[#F0F2E9] nx-atmosphere">

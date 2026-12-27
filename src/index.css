@@ -163,6 +163,86 @@
   animation: nxTracePulse 3.6s linear infinite;
 }
 
+/* Mouse-tracking emerald/gold spotlight glow on architectural cards */
+.nx-surface,
+.nx-surface-elevated,
+[data-nx-spotlight] {
+  position: relative;
+  overflow: hidden;
+}
+
+.nx-surface::before,
+.nx-surface-elevated::before,
+[data-nx-spotlight]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--nx-spot-opacity, 0);
+  background: radial-gradient(
+    420px circle at var(--nx-mx, 50%) var(--nx-my, 50%),
+    rgba(197, 170, 120, 0.14),
+    rgba(54, 131, 99, 0.14) 34%,
+    transparent 72%
+  );
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle interactive border sheen on spotlight cards */
+.nx-surface::after,
+.nx-surface-elevated::after,
+[data-nx-spotlight]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--nx-spot-opacity, 0);
+  background: radial-gradient(
+    260px circle at var(--nx-mx, 50%) var(--nx-my, 50%),
+    rgba(197, 170, 120, 0.45),
+    rgba(155, 203, 176, 0.25) 45%,
+    transparent 75%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Magnetic primary CTA button transitions */
+[data-nx-magnetic] {
+  will-change: transform;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 300ms ease,
+    color 200ms ease;
+}
+
+/* Subtle physical 3D tilt depth */
+[data-nx-tilt] {
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease;
+}
+
+/* Interactive hero perspective grid */
+.nx-hero-grid {
+  background-image:
+    linear-gradient(rgba(155, 203, 176, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(155, 203, 176, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 68% 60% at var(--hx, 50%) var(--hy, 40%), #000 18%, transparent 74%);
+  mask-image: radial-gradient(ellipse 68% 60% at var(--hx, 50%) var(--hy, 40%), #000 18%, transparent 74%);
+}
+
 /* Custom sleek scrollbars */
 ::-webkit-scrollbar {
   width: 8px;

@@ -7,6 +7,14 @@ export function HeroSection() {
   const { navigate } = useRouter();
   const [spotlight, setSpotlight] = useState({ x: 50, y: 45, active: false });
 
+  const handleHeroMouseMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    e.currentTarget.style.setProperty('--hx', `${x.toFixed(1)}%`);
+    e.currentTarget.style.setProperty('--hy', `${y.toFixed(1)}%`);
+  };
+
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -15,11 +23,30 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
+    <section
+      onMouseMove={handleHeroMouseMove}
+      className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
+    >
+      {/* Interactive cursor-reactive perspective grid */}
+      <div
+        aria-hidden="true"
+        className="nx-hero-grid pointer-events-none absolute inset-0 opacity-85 transition-opacity duration-500"
+      />
+
       {/* Subtle architectural radial glow behind hero */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-[520px] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(54,131,99,0.28)_0%,rgba(197,170,120,0.06)_38%,transparent_72%)] blur-2xl"
+      />
+
+      {/* Live cursor-following ambient aura */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(540px circle at var(--hx, 50%) var(--hy, 38%), rgba(54, 131, 99, 0.16), rgba(197, 170, 120, 0.05) 38%, transparent 72%)',
+        }}
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -50,6 +77,7 @@ export function HeroSection() {
           <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
             <button
               type="button"
+              data-nx-magnetic
               onClick={() => navigate('/lab')}
               className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#368363] px-7 py-3.5 text-sm font-semibold text-[#F0F2E9] shadow-[0_14px_34px_-12px_rgba(54,131,99,0.75)] transition-all duration-300 hover:bg-[#3e9671] hover:shadow-[0_18px_40px_-10px_rgba(155,203,176,0.45)] sm:w-auto"
             >
@@ -60,6 +88,7 @@ export function HeroSection() {
 
             <button
               type="button"
+              data-nx-magnetic
               onClick={() => navigate('/explorer')}
               className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#C5AA78]/35 bg-[#112D25]/65 px-7 py-3.5 text-sm font-medium text-[#F0F2E9] backdrop-blur-md transition-all duration-300 hover:border-[#C5AA78]/70 hover:bg-[#19382D] sm:w-auto"
             >
@@ -71,6 +100,9 @@ export function HeroSection() {
 
         {/* Hero Signature Semiconductor Chip Frame */}
         <div
+          data-nx-tilt
+          data-nx-tilt-max="1.8"
+          data-nx-spotlight
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setSpotlight((s) => ({ ...s, active: false }))}
           className="relative mx-auto mt-12 max-w-6xl overflow-hidden rounded-[26px] border border-[#9BCBB0]/20 bg-[#0D211B] p-1.5 shadow-[0_40px_110px_-28px_rgba(0,0,0,0.95)] sm:mt-14 sm:p-2"

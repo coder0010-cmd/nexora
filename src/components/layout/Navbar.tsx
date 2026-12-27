@@ -1,7 +1,13 @@
-import { Menu, Search, Sparkles, X } from 'lucide-react';
+import { Menu, Search, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouter } from '../../context/useRouter';
 import { NAV_ITEMS } from '../../data';
+import {
+  isSoundEnabled,
+  playModalOpen,
+  subscribeSoundState,
+  toggleSound,
+} from '../../lib/soundEngine';
 import { NexoraLogo } from '../ui/NexoraLogo';
 
 export function Navbar() {
@@ -15,6 +21,7 @@ export function Navbar() {
   } = useRouter();
 
   const [scrolled, setScrolled] = useState(false);
+  const [soundOn, setSoundOn] = useState<boolean>(() => isSoundEnabled());
 
   useEffect(() => {
     const onScroll = () => {
@@ -24,6 +31,8 @@ export function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => subscribeSoundState(setSoundOn), []);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
@@ -72,11 +81,37 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Command Search + Mobile Drawer Trigger */}
+        {/* Right: Sound Toggle + AXIOM + Command Search + Mobile Drawer Trigger */}
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => openAxiom()}
+            data-nx-sound-toggle
+            onClick={() => toggleSound()}
+            aria-label={soundOn ? 'Mute interface audio' : 'Unmute interface audio'}
+            aria-pressed={soundOn}
+            title={soundOn ? 'Sci-Fi Audio: ON (click to mute)' : 'Sci-Fi Audio: OFF (click to enable)'}
+            className={`relative inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-all duration-200 ${
+              soundOn
+                ? 'border-[#368363]/55 bg-[#112D25]/85 text-[#9BCBB0] hover:border-[#C5AA78]/65 hover:text-[#F0F2E9]'
+                : 'border-[#9BCBB0]/14 bg-[#0D211B]/70 text-[#A5B5AA]/65 hover:border-[#9BCBB0]/35 hover:text-[#F0F2E9]'
+            }`}
+          >
+            {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+            {soundOn && (
+              <span
+                aria-hidden="true"
+                className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-[#C5AA78] shadow-[0_0_8px_rgba(197,170,120,0.9)]"
+              />
+            )}
+          </button>
+
+          <button
+            type="button"
+            data-nx-magnetic
+            onClick={() => {
+              playModalOpen();
+              openAxiom();
+            }}
             aria-label="Ask AXIOM AI"
             className="hidden items-center gap-1.5 rounded-xl border border-[#C5AA78]/35 bg-[#112D25]/85 px-3 py-1.5 text-xs font-medium text-[#C5AA78] transition-all duration-200 hover:border-[#C5AA78] hover:bg-[#19382D] hover:text-[#F0F2E9] sm:inline-flex"
           >
@@ -86,7 +121,10 @@ export function Navbar() {
 
           <button
             type="button"
-            onClick={() => setSearchOpen(true)}
+            onClick={() => {
+              playModalOpen();
+              setSearchOpen(true);
+            }}
             aria-label="Search NEXORA"
             className="group flex items-center gap-2.5 rounded-xl border border-[#9BCBB0]/16 bg-[#112D25]/70 px-3 py-1.5 text-xs text-[#A5B5AA] transition-all duration-200 hover:border-[#C5AA78]/45 hover:bg-[#19382D] hover:text-[#F0F2E9]"
           >
