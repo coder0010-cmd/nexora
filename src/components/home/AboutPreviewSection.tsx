@@ -20,7 +20,7 @@ export function AboutPreviewSection() {
     <section
       id="lab-index"
       data-nx-section="lab-index"
-      data-nx-module="MOD_04 // MODULE_INDEX"
+      data-nx-module="MOD_05 // MODULE_INDEX"
       className="nx-section-bp relative py-14 sm:py-18"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -29,7 +29,7 @@ export function AboutPreviewSection() {
             <div className="max-w-xl space-y-2.5">
               <div className="flex items-center gap-2.5 font-mono-tech text-[10.5px] tracking-[0.18em] text-[#C5AA78] uppercase">
                 <span className="h-px w-6 bg-[#C5AA78]/50" aria-hidden="true" />
-                <span>03 // LAB DIRECTORY &amp; PHILOSOPHY</span>
+                <span>04 // LAB DIRECTORY &amp; PHILOSOPHY</span>
               </div>
               <h2 className="font-display text-2xl font-semibold tracking-tight text-[#F0F2E9] sm:text-3xl">
                 {aboutShort.headline}{' '}

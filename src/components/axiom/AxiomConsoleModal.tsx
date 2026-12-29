@@ -79,6 +79,8 @@ function formatSectionLabel(sectionId: string): string {
       return 'Hero · N1 3D Processor';
     case 'platform-topology':
       return 'Platform Bus Topology';
+    case 'knowledge-constellation':
+      return '3D Knowledge Constellation';
     case 'featured-builds':
       return 'Live Lab Showcase';
     case 'lab-index':

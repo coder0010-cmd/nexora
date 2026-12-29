@@ -6,6 +6,7 @@ import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { TelemetryBar } from './components/layout/TelemetryBar';
 import { ToolWorkbenchModal } from './components/tools/ToolWorkbenchModal';
+import { ProjectEntryCurtain } from './components/ui/ProjectEntryCurtain';
 import { RouterProvider } from './context/RouterContext';
 import { WorkspaceProvider } from './context/WorkspaceContext';
 import { useRouter } from './context/useRouter';
@@ -95,6 +96,7 @@ export function App() {
           <ProjectDetailModal />
           <ToolWorkbenchModal />
           <AxiomConsoleModal />
+          <ProjectEntryCurtain />
         </div>
       </WorkspaceProvider>
     </RouterProvider>

@@ -748,6 +748,22 @@ export function ExplodedChip3D() {
         })}
       </div>
 
+      {/* Compact Mobile Layer Pills (<md screens) */}
+      {!selectedSpec && (
+        <div className="absolute bottom-4 left-3 z-10 flex items-center gap-1 md:hidden">
+          {CHIP_LAYERS.map((layer) => (
+            <button
+              key={layer.id}
+              type="button"
+              onClick={() => handleSelectLayer(layer.id)}
+              className="rounded-full border border-[#9BCBB0]/22 bg-[#081A16]/82 px-2 py-1 font-mono-tech text-[9px] text-[#9BCBB0] backdrop-blur-md active:border-[#C5AA78]"
+            >
+              {layer.code}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Inline Layer Spec Card (when a layer is clicked) */}
       {selectedSpec && (
         <div className="absolute bottom-14 left-4 z-20 w-[min(320px,calc(100%-2rem))] rounded-2xl border border-[#C5AA78]/45 bg-[#071813]/92 p-3.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.92)] backdrop-blur-xl sm:bottom-14 sm:left-6">

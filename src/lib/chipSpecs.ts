@@ -98,7 +98,7 @@ export interface GuidedTourStep {
 export const GUIDED_TOUR_STEPS: GuidedTourStep[] = [
   {
     id: 'tour-chip',
-    code: '01 / 04',
+    code: '01 / 05',
     title: 'N1 Core — Exploded Silicon',
     summary:
       'The hero houses a live Three.js exploded processor with 4 interactive layers. Click any layer badge to inspect its specs or drag directly to orbit.',
@@ -110,7 +110,7 @@ export const GUIDED_TOUR_STEPS: GuidedTourStep[] = [
   },
   {
     id: 'tour-xray',
-    code: '02 / 04',
+    code: '02 / 05',
     title: 'X-Ray Blueprint Mode',
     summary:
       'Press X anytime (or toggle in the navbar) to convert the entire platform into an engineering CAD blueprint with live 3D wireframe geometry.',
@@ -122,7 +122,7 @@ export const GUIDED_TOUR_STEPS: GuidedTourStep[] = [
   },
   {
     id: 'tour-topology',
-    code: '03 / 04',
+    code: '03 / 05',
     title: 'Platform Bus Topology',
     summary:
       'Every NEXORA module — AI Lab, Silicon Universe, HELIX Bio-AI, AETHER-X, Tools, and Research — interlocks cleanly through this central bus schematic.',
@@ -133,8 +133,20 @@ export const GUIDED_TOUR_STEPS: GuidedTourStep[] = [
     chipLayer: null,
   },
   {
+    id: 'tour-constellation',
+    code: '04 / 05',
+    title: '3D Knowledge Constellation',
+    summary:
+      'Click any orbiting node to illuminate connected projects, physics solvers, and engineering domains with live AXIOM context sync.',
+    sectionId: 'knowledge-constellation',
+    route: '/',
+    xray: false,
+    chipExplode: null,
+    chipLayer: null,
+  },
+  {
     id: 'tour-projects',
-    code: '04 / 04',
+    code: '05 / 05',
     title: 'Live Builds & Index',
     summary:
       'Only real, interactive builds live on the home stage. Ask AXIOM to compare projects or inspect whichever module or chip layer you select.',
@@ -146,4 +158,4 @@ export const GUIDED_TOUR_STEPS: GuidedTourStep[] = [
   },
 ];
 
-export const BUILD_HASH = 'NX-2.0';
+export const BUILD_HASH = 'NX-3.0';

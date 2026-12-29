@@ -77,6 +77,22 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     };
   }, [route.fullPath]);
 
+  // Reset stale focusedEntity when switching pages so Live Context stays accurate
+  const prevBasePathRef = useRef(route.basePath);
+  useEffect(() => {
+    if (prevBasePathRef.current !== route.basePath) {
+      prevBasePathRef.current = route.basePath;
+      if (!tourActive) {
+        const t = window.setTimeout(() => {
+          setFocusedEntity(null);
+          setActiveChipLayer(null);
+        }, 0);
+        return () => window.clearTimeout(t);
+      }
+    }
+    return undefined;
+  }, [route.basePath, tourActive]);
+
   // Observe visible sections on the page so AXIOM & ambient BG always know what's in view
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
