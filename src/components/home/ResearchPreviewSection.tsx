@@ -36,13 +36,13 @@ export function ResearchPreviewSection() {
                 <FlaskConical className="h-3.5 w-3.5" />
                 <span>Independent Methodology</span>
               </div>
-              <h3 className="font-display text-xl font-semibold text-[#F0F2E9] sm:text-2xl">
+              <h3 className="font-display text-xl font-semibold text-[#f1f5fb] sm:text-2xl">
                 Documenting hypotheses{' '}
-                <span className="font-editorial text-[1.12em] font-normal italic text-[#9BCBB0]">
+                <span className="font-editorial text-[1.12em] font-normal italic text-[#8fb8e8]">
                   before they harden into dogma.
                 </span>
               </h3>
-              <p className="text-sm leading-relaxed text-[#A5B5AA]">
+              <p className="text-sm leading-relaxed text-[#94a5bd]">
                 Each archive entry separates core physical questions, analytical methodology, observed trade-offs, and unanswered bottlenecks across silicon and AI systems.
               </p>
               <button
@@ -65,8 +65,8 @@ export function ResearchPreviewSection() {
                   key={entry.id}
                   className={`rounded-2xl border transition-all duration-300 ${
                     isOpen
-                      ? 'border-[#C5AA78]/40 bg-[#112D25]/90'
-                      : 'border-[#9BCBB0]/14 bg-[#0D211B]/75 hover:border-[#9BCBB0]/30'
+                      ? 'border-[#C5AA78]/40 bg-[#0f1a30]/90'
+                      : 'border-[#8fb8e8]/14 bg-[#0a1222]/75 hover:border-[#8fb8e8]/30'
                   }`}
                 >
                   <button
@@ -80,19 +80,19 @@ export function ResearchPreviewSection() {
                         <span className="font-mono-tech text-[11px] text-[#C5AA78]">
                           {entry.referenceCode}
                         </span>
-                        <span className="rounded border border-[#9BCBB0]/18 bg-[#081A16]/75 px-2 py-0.5 text-[10px] font-medium text-[#9BCBB0]">
+                        <span className="rounded border border-[#8fb8e8]/18 bg-[#060b16]/75 px-2 py-0.5 text-[10px] font-medium text-[#8fb8e8]">
                           {entry.type}
                         </span>
-                        <span className="text-xs text-[#A5B5AA]">
+                        <span className="text-xs text-[#94a5bd]">
                           {entry.category}
                         </span>
                       </div>
-                      <h4 className="font-display text-base font-semibold text-[#F0F2E9] sm:text-lg">
+                      <h4 className="font-display text-base font-semibold text-[#f1f5fb] sm:text-lg">
                         {entry.title}
                       </h4>
                     </div>
 
-                    <div className="mt-1 shrink-0 rounded-full border border-[#9BCBB0]/16 bg-[#081A16]/70 p-1.5 text-[#A5B5AA]">
+                    <div className="mt-1 shrink-0 rounded-full border border-[#8fb8e8]/16 bg-[#060b16]/70 p-1.5 text-[#94a5bd]">
                       {isOpen ? (
                         <ChevronUp className="h-4 w-4 text-[#C5AA78]" />
                       ) : (
@@ -102,17 +102,17 @@ export function ResearchPreviewSection() {
                   </button>
 
                   {isOpen && (
-                    <div className="space-y-4 border-t border-[#9BCBB0]/12 px-5 pt-4 pb-5">
-                      <p className="text-sm leading-relaxed text-[#A5B5AA]">
+                    <div className="space-y-4 border-t border-[#8fb8e8]/12 px-5 pt-4 pb-5">
+                      <p className="text-sm leading-relaxed text-[#94a5bd]">
                         {entry.abstract}
                       </p>
 
                       {entry.observations[0] && (
-                        <div className="rounded-xl border border-[#9BCBB0]/12 bg-[#081A16]/75 p-3.5 text-xs">
-                          <span className="font-mono-tech text-[10px] tracking-[0.12em] text-[#9BCBB0] uppercase">
+                        <div className="rounded-xl border border-[#8fb8e8]/12 bg-[#060b16]/75 p-3.5 text-xs">
+                          <span className="font-mono-tech text-[10px] tracking-[0.12em] text-[#8fb8e8] uppercase">
                             Key Observation · {entry.observations[0].parameter}
                           </span>
-                          <p className="mt-1 text-[#F0F2E9]">
+                          <p className="mt-1 text-[#f1f5fb]">
                             {entry.observations[0].observation}
                           </p>
                         </div>

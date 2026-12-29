@@ -31,15 +31,15 @@ export function AboutPreviewSection() {
                 <span className="h-px w-6 bg-[#C5AA78]/50" aria-hidden="true" />
                 <span>04 // LAB DIRECTORY &amp; PHILOSOPHY</span>
               </div>
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-[#F0F2E9] sm:text-3xl">
+              <h2 className="font-display text-2xl font-semibold tracking-tight text-[#f1f5fb] sm:text-3xl">
                 {aboutShort.headline}{' '}
-                <span className="font-editorial text-[1.12em] font-normal italic text-[#9BCBB0]">
+                <span className="font-editorial text-[1.12em] font-normal italic text-[#8fb8e8]">
                   {aboutShort.italicAccent}
                 </span>
               </h2>
-              <p className="text-sm leading-relaxed text-[#A5B5AA]">
+              <p className="text-sm leading-relaxed text-[#94a5bd]">
                 An independent engineering platform by{' '}
-                <span className="text-[#F0F2E9]">Abhishek</span>. New interactive modules
+                <span className="text-[#f1f5fb]">Abhishek</span>. New interactive modules
                 slot directly into this index as they are built.
               </p>
             </div>
@@ -48,7 +48,7 @@ export function AboutPreviewSection() {
               <button
                 type="button"
                 onClick={() => startTour()}
-                className="inline-flex items-center gap-2 rounded-full bg-[#368363] px-4 py-2 text-xs font-semibold text-[#F0F2E9] transition hover:bg-[#3e9671]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#2563eb] px-4 py-2 text-xs font-semibold text-[#f1f5fb] transition hover:bg-[#3b82f6]"
               >
                 <span>Start Guided Tour</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -56,21 +56,21 @@ export function AboutPreviewSection() {
               <button
                 type="button"
                 onClick={() => openAxiom()}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/35 bg-[#081A16]/75 px-4 py-2 text-xs font-medium text-[#C5AA78] transition hover:border-[#C5AA78] hover:text-[#F0F2E9]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/35 bg-[#060b16]/75 px-4 py-2 text-xs font-medium text-[#C5AA78] transition hover:border-[#C5AA78] hover:text-[#f1f5fb]"
               >
                 <span>Open AXIOM Inspector</span>
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/about')}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#9BCBB0]/18 bg-[#081A16]/55 px-4 py-2 text-xs font-medium text-[#A5B5AA] transition hover:border-[#9BCBB0]/40 hover:text-[#F0F2E9]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#8fb8e8]/18 bg-[#060b16]/55 px-4 py-2 text-xs font-medium text-[#94a5bd] transition hover:border-[#8fb8e8]/40 hover:text-[#f1f5fb]"
               >
                 <span>About</span>
               </button>
             </div>
           </div>
 
-          <div className="mt-7 grid gap-2.5 border-t border-[#9BCBB0]/12 pt-6 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-7 grid gap-2.5 border-t border-[#8fb8e8]/12 pt-6 sm:grid-cols-2 lg:grid-cols-5">
             {LAB_DIRECTORY.map((entry) => {
               const Icon = entry.icon;
               return (
@@ -78,20 +78,20 @@ export function AboutPreviewSection() {
                   key={entry.route}
                   type="button"
                   onClick={() => navigate(entry.route)}
-                  className="group flex items-center justify-between rounded-xl border border-[#9BCBB0]/12 bg-[#081A16]/65 px-3.5 py-3 text-left transition-all hover:border-[#C5AA78]/40 hover:bg-[#112D25]/80"
+                  className="group flex items-center justify-between rounded-xl border border-[#8fb8e8]/12 bg-[#060b16]/65 px-3.5 py-3 text-left transition-all hover:border-[#C5AA78]/40 hover:bg-[#0f1a30]/80"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <Icon className="h-3.5 w-3.5 shrink-0 text-[#9BCBB0] transition-colors group-hover:text-[#C5AA78]" />
+                    <Icon className="h-3.5 w-3.5 shrink-0 text-[#8fb8e8] transition-colors group-hover:text-[#C5AA78]" />
                     <div className="min-w-0">
-                      <div className="truncate text-xs font-medium text-[#F0F2E9]">
+                      <div className="truncate text-xs font-medium text-[#f1f5fb]">
                         {entry.label}
                       </div>
-                      <div className="font-mono-tech text-[9.5px] text-[#A5B5AA]/75">
+                      <div className="font-mono-tech text-[9.5px] text-[#94a5bd]/75">
                         {entry.code}
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#A5B5AA]/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C5AA78]" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#94a5bd]/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C5AA78]" />
                 </button>
               );
             })}

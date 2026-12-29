@@ -3,19 +3,19 @@
 
 @layer base {
   :root {
-    --nx-bg-primary: #081a16;
-    --nx-bg-secondary: #0d211b;
-    --nx-bg-card: #112d25;
-    --nx-bg-elevated: #19382d;
-    --nx-accent: #368363;
-    --nx-mint: #9bcbb0;
+    --nx-bg-primary: #060b16;
+    --nx-bg-secondary: #0a1222;
+    --nx-bg-card: #0f1a30;
+    --nx-bg-elevated: #162542;
+    --nx-accent: #2563eb;
+    --nx-mint: #8fb8e8;
     --nx-gold: #c5aa78;
-    --nx-text-primary: #f0f2e9;
-    --nx-text-secondary: #a5b5aa;
+    --nx-text-primary: #f1f5fb;
+    --nx-text-secondary: #94a5bd;
     --nx-scroll: 0;
 
-    --nx-border: rgba(155, 203, 176, 0.13);
-    --nx-border-strong: rgba(155, 203, 176, 0.26);
+    --nx-border: rgba(143, 184, 232, 0.13);
+    --nx-border-strong: rgba(143, 184, 232, 0.26);
     --nx-border-gold: rgba(197, 170, 120, 0.3);
 
     --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
@@ -75,27 +75,27 @@
 }
 
 .hlx-panel {
-  background-color: rgba(13, 33, 27, 0.94);
+  background-color: rgba(10, 18, 34, 0.94);
   border: 1px solid var(--nx-border);
 }
 
-/* Subtle obsidian texture + atmospheric light layers evolving with scroll */
+/* Void-black & midnight sapphire sci-fi atmospheric layers evolving with scroll */
 .nx-atmosphere {
-  background-color: #071713;
+  background-color: #04070d;
   background-image:
     radial-gradient(
-      ellipse 82% 52% at 50% calc(-6% + var(--nx-scroll, 0) * 18%),
-      rgba(54, 131, 99, 0.34),
+      ellipse 80% 48% at 50% calc(-6% + var(--nx-scroll, 0) * 16%),
+      rgba(29, 78, 216, 0.28),
       transparent 72%
     ),
     radial-gradient(
       circle at calc(82% - var(--nx-scroll, 0) * 32%) calc(22% + var(--nx-scroll, 0) * 34%),
-      rgba(197, 170, 120, 0.11),
+      rgba(197, 170, 120, 0.085),
       transparent 48%
     ),
     radial-gradient(
       circle at calc(16% + var(--nx-scroll, 0) * 28%) 64%,
-      rgba(54, 131, 99, 0.2),
+      rgba(30, 58, 138, 0.18),
       transparent 54%
     );
 }
@@ -103,8 +103,8 @@
 /* Visible A. Circuit atmosphere + C. Topographic contour backdrop */
 .nx-ambient-circuit {
   background-image:
-    linear-gradient(rgba(155, 203, 176, 0.085) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(155, 203, 176, 0.085) 1px, transparent 1px);
+    linear-gradient(rgba(143, 184, 232, 0.085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 184, 232, 0.085) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 92% 82% at 50% 28%, #000 18%, transparent 84%);
   mask-image: radial-gradient(ellipse 92% 82% at 50% 28%, #000 18%, transparent 84%);
@@ -113,7 +113,7 @@
 }
 
 .nx-ambient-topo {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' fill='none'%3E%3Cpath d='M-40 120C90 70 190 190 320 140C450 90 520 20 660 80' stroke='%239BCBB0' stroke-opacity='0.14' stroke-width='1.1'/%3E%3Cpath d='M-40 160C110 110 210 230 340 180C470 130 530 60 660 120' stroke='%239BCBB0' stroke-opacity='0.10' stroke-width='1'/%3E%3Cpath d='M-40 300C80 230 220 350 360 280C500 210 560 290 660 240' stroke='%23C5AA78' stroke-opacity='0.13' stroke-width='1.1'/%3E%3Cpath d='M-40 340C100 270 240 390 380 320C510 255 570 330 660 280' stroke='%239BCBB0' stroke-opacity='0.10' stroke-width='1'/%3E%3Cpath d='M-40 470C120 420 210 520 370 460C500 410 560 460 660 430' stroke='%239BCBB0' stroke-opacity='0.12' stroke-width='1'/%3E%3Ccircle cx='460' cy='190' r='54' stroke='%239BCBB0' stroke-opacity='0.10' stroke-width='1'/%3E%3Ccircle cx='460' cy='190' r='92' stroke='%239BCBB0' stroke-opacity='0.07' stroke-width='1'/%3E%3Ccircle cx='140' cy='410' r='68' stroke='%23C5AA78' stroke-opacity='0.11' stroke-width='1'/%3E%3Ccircle cx='140' cy='410' r='112' stroke='%239BCBB0' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' fill='none'%3E%3Cpath d='M-40 120C90 70 190 190 320 140C450 90 520 20 660 80' stroke='%238FB8E8' stroke-opacity='0.14' stroke-width='1.1'/%3E%3Cpath d='M-40 160C110 110 210 230 340 180C470 130 530 60 660 120' stroke='%238FB8E8' stroke-opacity='0.10' stroke-width='1'/%3E%3Cpath d='M-40 300C80 230 220 350 360 280C500 210 560 290 660 240' stroke='%23C5AA78' stroke-opacity='0.13' stroke-width='1.1'/%3E%3Cpath d='M-40 340C100 270 240 390 380 320C510 255 570 330 660 280' stroke='%238FB8E8' stroke-opacity='0.10' stroke-width='1'/%3E%3Cpath d='M-40 470C120 420 210 520 370 460C500 410 560 460 660 430' stroke='%238FB8E8' stroke-opacity='0.12' stroke-width='1'/%3E%3Ccircle cx='460' cy='190' r='54' stroke='%238FB8E8' stroke-opacity='0.10' stroke-width='1'/%3E%3Ccircle cx='460' cy='190' r='92' stroke='%238FB8E8' stroke-opacity='0.07' stroke-width='1'/%3E%3Ccircle cx='140' cy='410' r='68' stroke='%23C5AA78' stroke-opacity='0.11' stroke-width='1'/%3E%3Ccircle cx='140' cy='410' r='112' stroke='%238FB8E8' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
   background-size: 620px 620px;
   transform: translate3d(0, calc(var(--nx-scroll, 0) * -52px), 0);
   will-change: transform;
@@ -128,22 +128,22 @@
 .nx-surface {
   background: linear-gradient(
     180deg,
-    rgba(17, 45, 37, 0.64) 0%,
-    rgba(11, 28, 23, 0.84) 100%
+    rgba(15, 26, 48, 0.64) 0%,
+    rgba(8, 14, 26, 0.84) 100%
   );
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--nx-border);
   box-shadow:
-    inset 0 1px 0 0 rgba(240, 242, 233, 0.055),
+    inset 0 1px 0 0 rgba(241, 245, 251, 0.055),
     0 20px 50px -26px rgba(0, 0, 0, 0.78);
 }
 
 .nx-surface-elevated {
   background: linear-gradient(
     180deg,
-    rgba(22, 50, 41, 0.7) 0%,
-    rgba(13, 33, 27, 0.88) 100%
+    rgba(18, 30, 54, 0.7) 0%,
+    rgba(10, 18, 34, 0.88) 100%
   );
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -154,12 +154,12 @@
 }
 
 .nx-nav-glass {
-  background: rgba(7, 22, 18, 0.78);
+  background: rgba(4, 8, 18, 0.78);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid rgba(155, 203, 176, 0.16);
+  border: 1px solid rgba(143, 184, 232, 0.16);
   box-shadow:
-    inset 0 1px 0 rgba(240, 242, 233, 0.06),
+    inset 0 1px 0 rgba(241, 245, 251, 0.06),
     0 18px 45px -18px rgba(0, 0, 0, 0.82);
 }
 
@@ -253,7 +253,7 @@
   background: radial-gradient(
     420px circle at var(--nx-mx, 50%) var(--nx-my, 50%),
     rgba(197, 170, 120, 0.12),
-    rgba(54, 131, 99, 0.12) 34%,
+    rgba(37, 99, 235, 0.12) 34%,
     transparent 72%
   );
   transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -273,7 +273,7 @@
   background: radial-gradient(
     260px circle at var(--nx-mx, 50%) var(--nx-my, 50%),
     rgba(197, 170, 120, 0.42),
-    rgba(155, 203, 176, 0.24) 45%,
+    rgba(143, 184, 232, 0.24) 45%,
     transparent 75%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -286,8 +286,8 @@
 /* Interactive hero perspective grid */
 .nx-hero-grid {
   background-image:
-    linear-gradient(rgba(155, 203, 176, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(155, 203, 176, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(143, 184, 232, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 184, 232, 0.05) 1px, transparent 1px);
   background-size: 44px 44px;
   -webkit-mask-image: radial-gradient(ellipse 68% 60% at 50% 40%, #000 18%, transparent 74%);
   mask-image: radial-gradient(ellipse 68% 60% at 50% 40%, #000 18%, transparent 74%);
@@ -302,10 +302,10 @@
    X-RAY CAD BLUEPRINT MODE  (activated via html[data-xray="on"])
    ============================================================ */
 html[data-xray="on"] .nx-atmosphere {
-  background-color: #04100d;
+  background-color: #020408;
   background-image:
-    linear-gradient(rgba(155, 203, 176, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(155, 203, 176, 0.075) 1px, transparent 1px),
+    linear-gradient(rgba(143, 184, 232, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 184, 232, 0.075) 1px, transparent 1px),
     linear-gradient(rgba(197, 170, 120, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(197, 170, 120, 0.03) 1px, transparent 1px);
   background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
@@ -316,7 +316,7 @@ html[data-xray="on"] .nx-ambient-topo {
 }
 
 html[data-xray="on"] .nx-section-bp {
-  outline: 1px dashed rgba(155, 203, 176, 0.16);
+  outline: 1px dashed rgba(143, 184, 232, 0.16);
   outline-offset: -1px;
 }
 
@@ -329,7 +329,7 @@ html[data-xray="on"] .nx-section-bp::before {
   padding: 2px 8px;
   border: 1px solid rgba(197, 170, 120, 0.45);
   border-radius: 4px;
-  background: rgba(4, 16, 13, 0.92);
+  background: rgba(2, 4, 8, 0.92);
   color: #c5aa78;
   font-family: var(--font-mono);
   font-size: 9px;
@@ -344,7 +344,7 @@ html[data-xray="on"] .nx-section-bp::after {
   top: 8px;
   right: 14px;
   z-index: 25;
-  color: rgba(155, 203, 176, 0.6);
+  color: rgba(143, 184, 232, 0.6);
   font-family: var(--font-mono);
   font-size: 13px;
   pointer-events: none;
@@ -352,8 +352,8 @@ html[data-xray="on"] .nx-section-bp::after {
 
 html[data-xray="on"] .nx-surface,
 html[data-xray="on"] .nx-surface-elevated {
-  background: rgba(4, 16, 13, 0.56);
-  border-color: rgba(155, 203, 176, 0.34);
+  background: rgba(2, 4, 8, 0.56);
+  border-color: rgba(143, 184, 232, 0.34);
   box-shadow: inset 0 0 0 1px rgba(197, 170, 120, 0.08);
 }
 
@@ -368,17 +368,17 @@ html[data-xray="on"] img {
 }
 
 ::-webkit-scrollbar-track {
-  background: #081a16;
+  background: #060b16;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #19382d;
+  background: #162542;
   border-radius: 999px;
-  border: 2px solid #081a16;
+  border: 2px solid #060b16;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #368363;
+  background: #2563eb;
 }
 
 /* Respect reduced motion preferences */

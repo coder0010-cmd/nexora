@@ -9,8 +9,8 @@ import { SectionHeader } from '../ui/SectionHeader';
 
 const GROUP_COLOR: Record<ConstellationNode['group'], number> = {
   project: 0xc5aa78, // Champagne gold for real shipped builds
-  tech: 0x9bcbb0, // Sage mint for core engineering tech
-  domain: 0x368363, // Deep emerald for research domains & hub
+  tech: 0x8fb8e8, // Sage mint for core engineering tech
+  domain: 0x2563eb, // Deep emerald for research domains & hub
 };
 
 function hasWebGLSupport(): boolean {
@@ -109,7 +109,7 @@ export function KnowledgeConstellation() {
 
     // Subtle luxury orbital rings framing the constellation
     const ringMatA = new THREE.LineBasicMaterial({
-      color: 0x9bcbb0,
+      color: 0x8fb8e8,
       transparent: true,
       opacity: 0.16,
     });
@@ -147,7 +147,7 @@ export function KnowledgeConstellation() {
     const dustGeo = new THREE.BufferGeometry();
     dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
     const dustMat = new THREE.PointsMaterial({
-      color: 0x9bcbb0,
+      color: 0x8fb8e8,
       size: 0.045,
       transparent: true,
       opacity: 0.32,
@@ -179,7 +179,7 @@ export function KnowledgeConstellation() {
         const pA = new THREE.Vector3(...node.position);
         const pB = new THREE.Vector3(...target.position);
         const edgeMat = new THREE.LineBasicMaterial({
-          color: 0x9bcbb0,
+          color: 0x8fb8e8,
           transparent: true,
           opacity: 0.22,
         });
@@ -374,12 +374,12 @@ export function KnowledgeConstellation() {
 
         vis.coreMat.opacity = isSel ? 1 : isLinked ? 0.92 : 0.36;
         vis.haloMat.opacity = isSel ? 0.95 : isLinked ? 0.42 : 0.08;
-        vis.haloMat.color.setHex(isSel ? 0xc5aa78 : isLinked ? 0x9bcbb0 : 0x368363);
+        vis.haloMat.color.setHex(isSel ? 0xc5aa78 : isLinked ? 0x8fb8e8 : 0x2563eb);
       }
 
       for (const ed of edgeRecords) {
         const active = ed.a === selId || ed.b === selId;
-        ed.mat.color.setHex(active ? 0xc5aa78 : 0x9bcbb0);
+        ed.mat.color.setHex(active ? 0xc5aa78 : 0x8fb8e8);
         ed.mat.opacity = active ? (xrayOn ? 0.92 : 0.78) : xrayOn ? 0.2 : 0.11;
 
         ed.pulse.visible = active && !prefersReduced;
@@ -439,15 +439,15 @@ export function KnowledgeConstellation() {
           {/* Interactive 3D Constellation Viewport */}
           <div className="nx-surface-elevated relative overflow-hidden rounded-[26px] lg:col-span-8">
             <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-center justify-between sm:inset-x-6">
-              <span className="rounded-full border border-[#9BCBB0]/22 bg-[#071612]/80 px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[#9BCBB0] uppercase backdrop-blur-md">
+              <span className="rounded-full border border-[#8fb8e8]/22 bg-[#050914]/80 px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[#8fb8e8] uppercase backdrop-blur-md">
                 {CONSTELLATION_NODES.length} NODES · LIVE 3D GRAPH
               </span>
-              <span className="hidden rounded-full border border-[#C5AA78]/30 bg-[#071612]/80 px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[#C5AA78] uppercase backdrop-blur-md sm:inline-flex">
+              <span className="hidden rounded-full border border-[#C5AA78]/30 bg-[#050914]/80 px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[#C5AA78] uppercase backdrop-blur-md sm:inline-flex">
                 DRAG TO ORBIT · CLICK NODE
               </span>
             </div>
 
-            <div className="relative h-[360px] w-full bg-[radial-gradient(ellipse_at_50%_45%,rgba(54,131,99,0.22)_0%,rgba(7,22,18,0.96)_72%,#04100d_100%)] sm:h-[440px]">
+            <div className="relative h-[360px] w-full bg-[radial-gradient(ellipse_at_50%_45%,rgba(37,99,235,0.22)_0%,rgba(4,8,18,0.96)_72%,#020408_100%)] sm:h-[440px]">
               {!webglFailed ? (
                 <div
                   ref={hostRef}
@@ -455,7 +455,7 @@ export function KnowledgeConstellation() {
                   aria-label="Interactive 3D Knowledge Constellation connecting NEXORA projects and technologies"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center p-6 text-center text-sm text-[#A5B5AA]">
+                <div className="flex h-full items-center justify-center p-6 text-center text-sm text-[#94a5bd]">
                   WebGL unavailable — use the interactive node index beside this view.
                 </div>
               )}
@@ -463,28 +463,28 @@ export function KnowledgeConstellation() {
               <button
                 type="button"
                 onClick={() => resetViewRef.current()}
-                className="absolute right-4 bottom-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-[#9BCBB0]/22 bg-[#071612]/85 px-3 py-1.5 font-mono-tech text-[9.5px] tracking-[0.12em] text-[#A5B5AA] uppercase backdrop-blur-md transition hover:border-[#C5AA78]/50 hover:text-[#F0F2E9]"
+                className="absolute right-4 bottom-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-[#8fb8e8]/22 bg-[#050914]/85 px-3 py-1.5 font-mono-tech text-[9.5px] tracking-[0.12em] text-[#94a5bd] uppercase backdrop-blur-md transition hover:border-[#C5AA78]/50 hover:text-[#f1f5fb]"
               >
                 <RotateCcw className="h-3 w-3" />
                 <span>Reset Orbit</span>
               </button>
 
               {/* Legend */}
-              <div className="pointer-events-none absolute bottom-4 left-4 z-10 flex flex-wrap items-center gap-3 font-mono-tech text-[9.5px] text-[#A5B5AA] uppercase">
+              <div className="pointer-events-none absolute bottom-4 left-4 z-10 flex flex-wrap items-center gap-3 font-mono-tech text-[9.5px] text-[#94a5bd] uppercase">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-[#C5AA78]" /> Build
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#9BCBB0]" /> Tech
+                  <span className="h-2 w-2 rounded-full bg-[#8fb8e8]" /> Tech
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#368363]" /> Domain
+                  <span className="h-2 w-2 rounded-full bg-[#2563eb]" /> Domain
                 </span>
               </div>
             </div>
 
             {/* Fast Touch-Friendly Node Selector Chips (Mobile + Desktop) */}
-            <div className="flex gap-1.5 overflow-x-auto border-t border-[#9BCBB0]/12 bg-[#061511]/85 px-4 py-3 sm:flex-wrap sm:overflow-visible sm:px-5">
+            <div className="flex gap-1.5 overflow-x-auto border-t border-[#8fb8e8]/12 bg-[#040812]/85 px-4 py-3 sm:flex-wrap sm:overflow-visible sm:px-5">
               {CONSTELLATION_NODES.map((node) => {
                 const isSel = node.id === selectedNode.id;
                 const isLinked = selectedNode.connections.includes(node.id);
@@ -495,10 +495,10 @@ export function KnowledgeConstellation() {
                     onClick={() => selectNode(node, true)}
                     className={`shrink-0 rounded-full border px-2.5 py-1 font-mono-tech text-[9.5px] transition ${
                       isSel
-                        ? 'border-[#C5AA78] bg-[#C5AA78]/16 text-[#F0F2E9]'
+                        ? 'border-[#C5AA78] bg-[#C5AA78]/16 text-[#f1f5fb]'
                         : isLinked
-                          ? 'border-[#9BCBB0]/45 bg-[#112D25]/85 text-[#9BCBB0]'
-                          : 'border-[#9BCBB0]/14 bg-[#0B1E19]/70 text-[#A5B5AA]/80 hover:border-[#9BCBB0]/35 hover:text-[#F0F2E9]'
+                          ? 'border-[#8fb8e8]/45 bg-[#0f1a30]/85 text-[#8fb8e8]'
+                          : 'border-[#8fb8e8]/14 bg-[#091224]/70 text-[#94a5bd]/80 hover:border-[#8fb8e8]/35 hover:text-[#f1f5fb]'
                     }`}
                   >
                     {node.label}
@@ -511,20 +511,20 @@ export function KnowledgeConstellation() {
           {/* Selected Node Detail Inspector Card */}
           <div className="nx-surface flex flex-col justify-between rounded-[26px] p-5 sm:p-6 lg:col-span-4">
             <div>
-              <div className="flex items-center justify-between gap-2 border-b border-[#9BCBB0]/12 pb-3">
+              <div className="flex items-center justify-between gap-2 border-b border-[#8fb8e8]/12 pb-3">
                 <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#C5AA78] uppercase">
                   {selectedNode.code} · {selectedNode.group}
                 </span>
-                <span className="rounded-full border border-[#368363]/45 bg-[#112D25]/80 px-2 py-0.5 font-mono-tech text-[9px] text-[#9BCBB0] uppercase">
+                <span className="rounded-full border border-[#2563eb]/45 bg-[#0f1a30]/80 px-2 py-0.5 font-mono-tech text-[9px] text-[#8fb8e8] uppercase">
                   {connectedNodes.length} Linked
                 </span>
               </div>
 
-              <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#F0F2E9]">
+              <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-[#f1f5fb]">
                 {selectedNode.label}
               </h3>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-[#A5B5AA]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#94a5bd]">
                 {selectedNode.summary}
               </p>
 
@@ -532,12 +532,12 @@ export function KnowledgeConstellation() {
                 {selectedNode.specs.map((s) => (
                   <div
                     key={s.label}
-                    className="rounded-xl border border-[#9BCBB0]/14 bg-[#071612]/80 p-3"
+                    className="rounded-xl border border-[#8fb8e8]/14 bg-[#050914]/80 p-3"
                   >
-                    <div className="font-mono-tech text-[9px] tracking-[0.12em] text-[#A5B5AA] uppercase">
+                    <div className="font-mono-tech text-[9px] tracking-[0.12em] text-[#94a5bd] uppercase">
                       {s.label}
                     </div>
-                    <div className="mt-1 font-mono-tech text-[11px] font-medium text-[#F0F2E9]">
+                    <div className="mt-1 font-mono-tech text-[11px] font-medium text-[#f1f5fb]">
                       {s.value}
                     </div>
                   </div>
@@ -554,7 +554,7 @@ export function KnowledgeConstellation() {
                       key={cn.id}
                       type="button"
                       onClick={() => selectNode(cn, true)}
-                      className="rounded-full border border-[#9BCBB0]/20 bg-[#112D25]/70 px-2.5 py-1 text-[11px] text-[#9BCBB0] transition hover:border-[#C5AA78]/50 hover:text-[#F0F2E9]"
+                      className="rounded-full border border-[#8fb8e8]/20 bg-[#0f1a30]/70 px-2.5 py-1 text-[11px] text-[#8fb8e8] transition hover:border-[#C5AA78]/50 hover:text-[#f1f5fb]"
                     >
                       {cn.label}
                     </button>
@@ -563,12 +563,12 @@ export function KnowledgeConstellation() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#9BCBB0]/12 pt-4">
+            <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#8fb8e8]/12 pt-4">
               {selectedNode.route && (
                 <button
                   type="button"
                   onClick={() => navigate(selectedNode.route!)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#368363] px-4 py-2 text-xs font-semibold text-[#F0F2E9] transition hover:bg-[#3e9671]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#2563eb] px-4 py-2 text-xs font-semibold text-[#f1f5fb] transition hover:bg-[#3b82f6]"
                 >
                   <span>Open Module</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -579,7 +579,7 @@ export function KnowledgeConstellation() {
                   href={selectedNode.externalUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/40 bg-[#112D25]/80 px-4 py-2 text-xs font-medium text-[#F0F2E9] transition hover:border-[#C5AA78]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/40 bg-[#0f1a30]/80 px-4 py-2 text-xs font-medium text-[#f1f5fb] transition hover:border-[#C5AA78]"
                 >
                   <span>Live Demo</span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-[#C5AA78]" />
@@ -591,7 +591,7 @@ export function KnowledgeConstellation() {
                   selectNode(selectedNode, true);
                   openAxiom();
                 }}
-                className="inline-flex items-center gap-1 rounded-full border border-[#C5AA78]/32 px-3 py-2 text-xs font-medium text-[#C5AA78] transition hover:border-[#C5AA78] hover:text-[#F0F2E9]"
+                className="inline-flex items-center gap-1 rounded-full border border-[#C5AA78]/32 px-3 py-2 text-xs font-medium text-[#C5AA78] transition hover:border-[#C5AA78] hover:text-[#f1f5fb]"
               >
                 <Sparkles className="h-3 w-3" />
                 <span>AXIOM</span>

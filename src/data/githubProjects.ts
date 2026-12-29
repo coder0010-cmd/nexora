@@ -12,10 +12,17 @@ export interface PublicGitHubProject {
 }
 
 export const GITHUB_OWNER = 'coder0010-cmd';
-const CACHE_KEY = 'nexora.axiom.github_projects.v2';
+const CACHE_KEY = 'nexora.axiom.github_projects.v3';
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes to respect GitHub public API limits
 
-const HIDDEN_PUBLIC_REPOS = new Set(['project-mirror', 'abhishek-jha-portfolio']);
+const HIDDEN_PUBLIC_REPOS = new Set([
+  'project-mirror',
+  'abhishek-jha-portfolio',
+  'orion-brain',
+  'orion-security-subagents',
+  'orion-web',
+  'scar-ctf-lab',
+]);
 
 /**
  * Curated offline fallback snapshot of PUBLIC repositories only.
@@ -187,6 +194,14 @@ export async function syncPublicGitHubProjects(
   syncedAt: number | null;
   isLive: boolean;
 }> {
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.removeItem('nexora.axiom.github_projects.v2');
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+
   if (!force && typeof window !== 'undefined') {
     const cached = readCachedProjects();
     if (cached && Date.now() - cached.syncedAt < CACHE_TTL_MS) {
@@ -208,7 +223,16 @@ export async function syncPublicGitHubProjects(
     const curatedByName = new Map(CURATED_PUBLIC_PROJECTS.map((p) => [p.name, p]));
 
     const merged: PublicGitHubProject[] = apiRepos
-      .filter((r) => !r.private && !r.fork && !HIDDEN_PUBLIC_REPOS.has(r.name))
+      .filter((r) => {
+        const lower = r.name.toLowerCase();
+        return (
+          !r.private &&
+          !r.fork &&
+          !HIDDEN_PUBLIC_REPOS.has(lower) &&
+          !lower.startsWith('orion') &&
+          !lower.startsWith('scar')
+        );
+      })
       .map((repo) => {
         const curated = curatedByName.get(repo.name);
         const safeLiveUrl =

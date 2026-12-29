@@ -51,7 +51,7 @@ function renderFormattedText(text: string) {
         {parts.map((part, pIdx) => {
           if (part.startsWith('**') && part.endsWith('**')) {
             return (
-              <strong key={pIdx} className="font-semibold text-[#F0F2E9]">
+              <strong key={pIdx} className="font-semibold text-[#f1f5fb]">
                 {part.slice(2, -2)}
               </strong>
             );
@@ -60,7 +60,7 @@ function renderFormattedText(text: string) {
             return (
               <code
                 key={pIdx}
-                className="rounded bg-[#081A16] px-1.5 py-0.5 font-mono-tech text-[10.5px] text-[#9BCBB0]"
+                className="rounded bg-[#060b16] px-1.5 py-0.5 font-mono-tech text-[10.5px] text-[#8fb8e8]"
               >
                 {part.slice(1, -1)}
               </code>
@@ -437,10 +437,10 @@ export function AxiomConsoleModal() {
     <aside
       role="complementary"
       aria-label="AXIOM Live Engineering Inspector"
-      className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[430px] flex-col border-l border-[#9BCBB0]/20 bg-[#061512]/90 shadow-[-32px_0_90px_-20px_rgba(0,0,0,0.88)] backdrop-blur-2xl"
+      className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[430px] flex-col border-l border-[#8fb8e8]/20 bg-[#040812]/90 shadow-[-32px_0_90px_-20px_rgba(0,0,0,0.88)] backdrop-blur-2xl"
     >
       {/* Header with minimal Living Core Ring */}
-      <div className="flex items-center justify-between gap-3 border-b border-[#9BCBB0]/14 px-5 py-4">
+      <div className="flex items-center justify-between gap-3 border-b border-[#8fb8e8]/14 px-5 py-4">
         <div className="flex items-center gap-3">
           {/* Quiet precision Living Core Ring */}
           <div className="relative flex h-9 w-9 shrink-0 items-center justify-center">
@@ -449,18 +449,18 @@ export function AxiomConsoleModal() {
                 sending ? 'nx-core-spin-fast' : 'nx-core-spin'
               }`}
             />
-            <span className="nx-core-breath h-3.5 w-3.5 rounded-full bg-[radial-gradient(circle,#C5AA78_0%,#368363_62%,transparent_100%)] shadow-[0_0_14px_rgba(197,170,120,0.55)]" />
+            <span className="nx-core-breath h-3.5 w-3.5 rounded-full bg-[radial-gradient(circle,#C5AA78_0%,#2563eb_62%,transparent_100%)] shadow-[0_0_14px_rgba(197,170,120,0.55)]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-display text-sm font-semibold tracking-[0.06em] text-[#F0F2E9]">
+              <span className="font-display text-sm font-semibold tracking-[0.06em] text-[#f1f5fb]">
                 AXIOM
               </span>
-              <span className="rounded border border-[#C5AA78]/30 bg-[#112D25]/80 px-1.5 py-0.5 font-mono-tech text-[8.5px] tracking-[0.14em] text-[#C5AA78] uppercase">
+              <span className="rounded border border-[#C5AA78]/30 bg-[#0f1a30]/80 px-1.5 py-0.5 font-mono-tech text-[8.5px] tracking-[0.14em] text-[#C5AA78] uppercase">
                 Live Inspector
               </span>
             </div>
-            <p className="font-mono-tech text-[9.5px] text-[#9BCBB0]/80">
+            <p className="font-mono-tech text-[9.5px] text-[#8fb8e8]/80">
               {sending ? 'Analyzing context...' : 'Context-aware · Zero clutter'}
             </p>
           </div>
@@ -469,20 +469,20 @@ export function AxiomConsoleModal() {
           type="button"
           onClick={closeAxiom}
           aria-label="Close AXIOM Inspector"
-          className="rounded-lg border border-[#9BCBB0]/16 bg-[#0D211B]/70 p-1.5 text-[#A5B5AA] transition hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
+          className="rounded-lg border border-[#8fb8e8]/16 bg-[#0a1222]/70 p-1.5 text-[#94a5bd] transition hover:border-[#C5AA78]/45 hover:text-[#f1f5fb]"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
       {/* Live Context Strip */}
-      <div className="border-b border-[#9BCBB0]/12 bg-[#081A16]/72 px-5 py-2.5">
+      <div className="border-b border-[#8fb8e8]/12 bg-[#060b16]/72 px-5 py-2.5">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <div className="font-mono-tech text-[8.5px] tracking-[0.16em] text-[#C5AA78] uppercase">
               Live Context
             </div>
-            <div className="truncate text-xs font-medium text-[#F0F2E9]">
+            <div className="truncate text-xs font-medium text-[#f1f5fb]">
               {liveContextTitle}
             </div>
           </div>
@@ -494,7 +494,7 @@ export function AxiomConsoleModal() {
               className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono-tech text-[9px] uppercase transition ${
                 xrayMode
                   ? 'border-[#C5AA78]/65 bg-[#C5AA78]/15 text-[#C5AA78]'
-                  : 'border-[#9BCBB0]/16 text-[#A5B5AA] hover:border-[#C5AA78]/40 hover:text-[#F0F2E9]'
+                  : 'border-[#8fb8e8]/16 text-[#94a5bd] hover:border-[#C5AA78]/40 hover:text-[#f1f5fb]'
               }`}
             >
               <ScanLine className="h-3 w-3" />
@@ -503,7 +503,7 @@ export function AxiomConsoleModal() {
             <button
               type="button"
               onClick={() => handleSend("What's open right now?")}
-              className="rounded-md border border-[#9BCBB0]/18 bg-[#112D25]/70 px-2 py-1 font-mono-tech text-[9px] text-[#9BCBB0] uppercase transition hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
+              className="rounded-md border border-[#8fb8e8]/18 bg-[#0f1a30]/70 px-2 py-1 font-mono-tech text-[9px] text-[#8fb8e8] uppercase transition hover:border-[#C5AA78]/45 hover:text-[#f1f5fb]"
             >
               Inspect
             </button>
@@ -513,7 +513,7 @@ export function AxiomConsoleModal() {
 
       {/* Guided Tour Active Banner */}
       {tourActive && currentTour && (
-        <div className="border-b border-[#C5AA78]/30 bg-[#112D25]/85 px-5 py-3">
+        <div className="border-b border-[#C5AA78]/30 bg-[#0f1a30]/85 px-5 py-3">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[#C5AA78]">
               GUIDED TOUR · {currentTour.code}
@@ -521,15 +521,15 @@ export function AxiomConsoleModal() {
             <button
               type="button"
               onClick={stopTour}
-              className="font-mono-tech text-[9.5px] text-[#A5B5AA] hover:text-[#F0F2E9]"
+              className="font-mono-tech text-[9.5px] text-[#94a5bd] hover:text-[#f1f5fb]"
             >
               Exit
             </button>
           </div>
-          <div className="mt-1 font-display text-sm font-semibold text-[#F0F2E9]">
+          <div className="mt-1 font-display text-sm font-semibold text-[#f1f5fb]">
             {currentTour.title}
           </div>
-          <p className="mt-1 text-[11.5px] leading-relaxed text-[#A5B5AA]">
+          <p className="mt-1 text-[11.5px] leading-relaxed text-[#94a5bd]">
             {currentTour.summary}
           </p>
           <div className="mt-2.5 flex items-center justify-between gap-2">
@@ -541,7 +541,7 @@ export function AxiomConsoleModal() {
                   onClick={() => goToTourStep(idx)}
                   aria-label={`Tour step ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all ${
-                    idx === tourStep ? 'w-6 bg-[#C5AA78]' : 'w-2 bg-[#9BCBB0]/25'
+                    idx === tourStep ? 'w-6 bg-[#C5AA78]' : 'w-2 bg-[#8fb8e8]/25'
                   }`}
                 />
               ))}
@@ -551,7 +551,7 @@ export function AxiomConsoleModal() {
                 type="button"
                 disabled={tourStep === 0}
                 onClick={() => goToTourStep(tourStep - 1)}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#9BCBB0]/18 text-[#F0F2E9] disabled:opacity-35"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#8fb8e8]/18 text-[#f1f5fb] disabled:opacity-35"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
               </button>
@@ -562,7 +562,7 @@ export function AxiomConsoleModal() {
                     ? goToTourStep(tourStep + 1)
                     : stopTour()
                 }
-                className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#368363] px-2.5 text-[11px] font-medium text-[#F0F2E9] hover:bg-[#3e9671]"
+                className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#2563eb] px-2.5 text-[11px] font-medium text-[#f1f5fb] hover:bg-[#3b82f6]"
               >
                 <span>{tourStep < GUIDED_TOUR_STEPS.length - 1 ? 'Next' : 'Finish'}</span>
                 <ArrowRight className="h-3 w-3" />
@@ -573,7 +573,7 @@ export function AxiomConsoleModal() {
       )}
 
       {/* Segmented Tabs */}
-      <div className="grid grid-cols-3 gap-1 border-b border-[#9BCBB0]/12 px-5 py-2">
+      <div className="grid grid-cols-3 gap-1 border-b border-[#8fb8e8]/12 px-5 py-2">
         {(
           [
             { id: 'inspector', label: 'Inspector' },
@@ -587,8 +587,8 @@ export function AxiomConsoleModal() {
             onClick={() => setTab(t.id)}
             className={`rounded-lg py-1.5 font-mono-tech text-[10px] tracking-[0.12em] uppercase transition ${
               tab === t.id
-                ? 'border border-[#C5AA78]/35 bg-[#19382D]/85 text-[#F0F2E9]'
-                : 'border border-transparent text-[#A5B5AA] hover:text-[#F0F2E9]'
+                ? 'border border-[#C5AA78]/35 bg-[#162542]/85 text-[#f1f5fb]'
+                : 'border border-transparent text-[#94a5bd] hover:text-[#f1f5fb]'
             }`}
           >
             {t.label}
@@ -615,7 +615,7 @@ export function AxiomConsoleModal() {
                     key={chip.label}
                     type="button"
                     onClick={() => void handleSend(chip.q)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#9BCBB0]/18 bg-[#0D211B]/75 px-2.5 py-1 text-[10.5px] text-[#A5B5AA] transition hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#8fb8e8]/18 bg-[#0a1222]/75 px-2.5 py-1 text-[10.5px] text-[#94a5bd] transition hover:border-[#C5AA78]/45 hover:text-[#f1f5fb]"
                   >
                     <Icon className="h-3 w-3 text-[#C5AA78]" />
                     <span>{chip.label}</span>
@@ -629,29 +629,29 @@ export function AxiomConsoleModal() {
               {entries.map((entry) =>
                 entry.role === 'user' ? (
                   <div key={entry.id} className="flex justify-end">
-                    <div className="max-w-[85%] rounded-2xl border border-[#C5AA78]/28 bg-[#19382D]/78 px-3.5 py-2 text-[12.5px] text-[#F0F2E9]">
+                    <div className="max-w-[85%] rounded-2xl border border-[#C5AA78]/28 bg-[#162542]/78 px-3.5 py-2 text-[12.5px] text-[#f1f5fb]">
                       {entry.text}
                     </div>
                   </div>
                 ) : (
                   <div
                     key={entry.id}
-                    className="rounded-2xl border border-[#9BCBB0]/15 bg-[#0A1D18]/88 p-3.5 shadow-[0_14px_34px_-22px_rgba(0,0,0,0.85)]"
+                    className="rounded-2xl border border-[#8fb8e8]/15 bg-[#081020]/88 p-3.5 shadow-[0_14px_34px_-22px_rgba(0,0,0,0.85)]"
                   >
                     {(entry.title || entry.meta) && (
-                      <div className="mb-2 flex items-center justify-between gap-2 border-b border-[#9BCBB0]/10 pb-1.5">
+                      <div className="mb-2 flex items-center justify-between gap-2 border-b border-[#8fb8e8]/10 pb-1.5">
                         <span className="font-mono-tech text-[9.5px] tracking-[0.14em] text-[#C5AA78] uppercase">
                           {entry.title ?? 'AXIOM'}
                         </span>
                         {entry.meta && (
-                          <span className="font-mono-tech text-[9px] text-[#9BCBB0]/75">
+                          <span className="font-mono-tech text-[9px] text-[#8fb8e8]/75">
                             {entry.meta}
                           </span>
                         )}
                       </div>
                     )}
 
-                    <div className="text-[12.5px] leading-relaxed text-[#A5B5AA]">
+                    <div className="text-[12.5px] leading-relaxed text-[#94a5bd]">
                       {renderFormattedText(entry.text)}
                     </div>
 
@@ -661,7 +661,7 @@ export function AxiomConsoleModal() {
                         {entry.stateChanges.map((sc) => (
                           <span
                             key={sc}
-                            className="inline-flex items-center gap-1 rounded-md border border-[#368363]/45 bg-[#112D25]/85 px-2 py-0.5 font-mono-tech text-[9.5px] text-[#9BCBB0]"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#2563eb]/45 bg-[#0f1a30]/85 px-2 py-0.5 font-mono-tech text-[9.5px] text-[#8fb8e8]"
                           >
                             <span className="h-1.5 w-1.5 rounded-full bg-[#C5AA78]" />
                             {sc}
@@ -672,14 +672,14 @@ export function AxiomConsoleModal() {
 
                     {/* Structured Inspector Card */}
                     {entry.card && (
-                      <div className="mt-3 rounded-xl border border-[#C5AA78]/26 bg-[#071612]/90 p-3">
+                      <div className="mt-3 rounded-xl border border-[#C5AA78]/26 bg-[#050914]/90 p-3">
                         <div className="font-mono-tech text-[9px] tracking-[0.15em] text-[#C5AA78] uppercase">
                           {entry.card.eyebrow}
                         </div>
-                        <div className="mt-0.5 font-display text-sm font-semibold text-[#F0F2E9]">
+                        <div className="mt-0.5 font-display text-sm font-semibold text-[#f1f5fb]">
                           {entry.card.heading}
                         </div>
-                        <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#A5B5AA]">
+                        <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#94a5bd]">
                           {entry.card.summary}
                         </p>
                         {entry.card.specs && entry.card.specs.length > 0 && (
@@ -687,12 +687,12 @@ export function AxiomConsoleModal() {
                             {entry.card.specs.map((s) => (
                               <div
                                 key={s.label}
-                                className="rounded-lg border border-[#9BCBB0]/12 bg-[#0D211B]/70 px-2.5 py-1.5"
+                                className="rounded-lg border border-[#8fb8e8]/12 bg-[#0a1222]/70 px-2.5 py-1.5"
                               >
-                                <div className="font-mono-tech text-[8px] text-[#A5B5AA] uppercase">
+                                <div className="font-mono-tech text-[8px] text-[#94a5bd] uppercase">
                                   {s.label}
                                 </div>
-                                <div className="mt-0.5 truncate font-mono-tech text-[10px] text-[#F0F2E9]">
+                                <div className="mt-0.5 truncate font-mono-tech text-[10px] text-[#f1f5fb]">
                                   {s.value}
                                 </div>
                               </div>
@@ -708,20 +708,20 @@ export function AxiomConsoleModal() {
                         {entry.comparePair.map((proj) => (
                           <div
                             key={proj.name}
-                            className="flex flex-col justify-between rounded-xl border border-[#9BCBB0]/16 bg-[#071612]/90 p-2.5"
+                            className="flex flex-col justify-between rounded-xl border border-[#8fb8e8]/16 bg-[#050914]/90 p-2.5"
                           >
                             <div>
                               <div className="font-mono-tech text-[8.5px] text-[#C5AA78] uppercase">
                                 {proj.language ?? 'Project'}
                               </div>
-                              <div className="mt-0.5 truncate font-display text-xs font-semibold text-[#F0F2E9]">
+                              <div className="mt-0.5 truncate font-display text-xs font-semibold text-[#f1f5fb]">
                                 {proj.name}
                               </div>
-                              <p className="mt-1 line-clamp-3 text-[10.5px] leading-relaxed text-[#A5B5AA]">
+                              <p className="mt-1 line-clamp-3 text-[10.5px] leading-relaxed text-[#94a5bd]">
                                 {proj.description}
                               </p>
                             </div>
-                            <div className="mt-2 border-t border-[#9BCBB0]/10 pt-1.5 font-mono-tech text-[8.5px] text-[#9BCBB0]/80">
+                            <div className="mt-2 border-t border-[#8fb8e8]/10 pt-1.5 font-mono-tech text-[8.5px] text-[#8fb8e8]/80">
                               Updated {proj.updatedAt.slice(0, 10)}
                             </div>
                           </div>
@@ -739,7 +739,7 @@ export function AxiomConsoleModal() {
                               href={act.externalUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 rounded-full border border-[#C5AA78]/35 bg-[#112D25]/80 px-2.5 py-1 text-[10.5px] font-medium text-[#F0F2E9] transition hover:border-[#C5AA78]"
+                              className="inline-flex items-center gap-1 rounded-full border border-[#C5AA78]/35 bg-[#0f1a30]/80 px-2.5 py-1 text-[10.5px] font-medium text-[#f1f5fb] transition hover:border-[#C5AA78]"
                             >
                               <span>{act.label}</span>
                               <ArrowUpRight className="h-3 w-3 text-[#C5AA78]" />
@@ -749,7 +749,7 @@ export function AxiomConsoleModal() {
                               key={act.label}
                               type="button"
                               onClick={() => act.route && navigate(act.route)}
-                              className="inline-flex items-center gap-1 rounded-full border border-[#9BCBB0]/22 bg-[#112D25]/80 px-2.5 py-1 text-[10.5px] font-medium text-[#9BCBB0] transition hover:border-[#C5AA78]/50 hover:text-[#F0F2E9]"
+                              className="inline-flex items-center gap-1 rounded-full border border-[#8fb8e8]/22 bg-[#0f1a30]/80 px-2.5 py-1 text-[10.5px] font-medium text-[#8fb8e8] transition hover:border-[#C5AA78]/50 hover:text-[#f1f5fb]"
                             >
                               <span>{act.label}</span>
                               <ArrowUpRight className="h-3 w-3 text-[#C5AA78]" />
@@ -763,7 +763,7 @@ export function AxiomConsoleModal() {
               )}
 
               {sending && (
-                <div className="rounded-2xl border border-[#9BCBB0]/14 bg-[#0A1D18]/75 px-3.5 py-2.5 font-mono-tech text-[10.5px] text-[#9BCBB0]">
+                <div className="rounded-2xl border border-[#8fb8e8]/14 bg-[#081020]/75 px-3.5 py-2.5 font-mono-tech text-[10.5px] text-[#8fb8e8]">
                   Inspecting live index...
                 </div>
               )}
@@ -774,32 +774,32 @@ export function AxiomConsoleModal() {
 
         {tab === 'context' && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-[#C5AA78]/26 bg-[#0A1D18]/85 p-4">
+            <div className="rounded-2xl border border-[#C5AA78]/26 bg-[#081020]/85 p-4">
               <div className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[#C5AA78] uppercase">
                 Active Viewport State
               </div>
               <div className="mt-2.5 grid grid-cols-2 gap-2">
-                <div className="rounded-lg border border-[#9BCBB0]/12 bg-[#071612] px-3 py-2">
-                  <div className="font-mono-tech text-[8.5px] text-[#A5B5AA] uppercase">
+                <div className="rounded-lg border border-[#8fb8e8]/12 bg-[#050914] px-3 py-2">
+                  <div className="font-mono-tech text-[8.5px] text-[#94a5bd] uppercase">
                     Route
                   </div>
-                  <div className="mt-0.5 font-mono-tech text-xs text-[#F0F2E9]">
+                  <div className="mt-0.5 font-mono-tech text-xs text-[#f1f5fb]">
                     {route.fullPath}
                   </div>
                 </div>
-                <div className="rounded-lg border border-[#9BCBB0]/12 bg-[#071612] px-3 py-2">
-                  <div className="font-mono-tech text-[8.5px] text-[#A5B5AA] uppercase">
+                <div className="rounded-lg border border-[#8fb8e8]/12 bg-[#050914] px-3 py-2">
+                  <div className="font-mono-tech text-[8.5px] text-[#94a5bd] uppercase">
                     Blueprint
                   </div>
                   <div className="mt-0.5 font-mono-tech text-xs text-[#C5AA78]">
                     {xrayMode ? 'X-RAY ON' : 'OFF'}
                   </div>
                 </div>
-                <div className="col-span-2 rounded-lg border border-[#9BCBB0]/12 bg-[#071612] px-3 py-2">
-                  <div className="font-mono-tech text-[8.5px] text-[#A5B5AA] uppercase">
+                <div className="col-span-2 rounded-lg border border-[#8fb8e8]/12 bg-[#050914] px-3 py-2">
+                  <div className="font-mono-tech text-[8.5px] text-[#94a5bd] uppercase">
                     Section In View
                   </div>
-                  <div className="mt-0.5 text-xs text-[#F0F2E9]">
+                  <div className="mt-0.5 text-xs text-[#f1f5fb]">
                     {formatSectionLabel(activeSection)}
                   </div>
                 </div>
@@ -818,7 +818,7 @@ export function AxiomConsoleModal() {
                       setChipExplodeOverride(null);
                       selectChipLayer(null, false);
                     }}
-                    className="font-mono-tech text-[9.5px] text-[#9BCBB0] hover:text-[#F0F2E9]"
+                    className="font-mono-tech text-[9.5px] text-[#8fb8e8] hover:text-[#f1f5fb]"
                   >
                     Reset scroll sync
                   </button>
@@ -840,17 +840,17 @@ export function AxiomConsoleModal() {
                       }}
                       className={`w-full rounded-xl border p-3 text-left transition ${
                         active
-                          ? 'border-[#C5AA78]/55 bg-[#19382D]/85'
-                          : 'border-[#9BCBB0]/14 bg-[#0A1D18]/75 hover:border-[#C5AA78]/40'
+                          ? 'border-[#C5AA78]/55 bg-[#162542]/85'
+                          : 'border-[#8fb8e8]/14 bg-[#081020]/75 hover:border-[#C5AA78]/40'
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono-tech text-[10px] text-[#C5AA78]">
                           {layer.code} · {layer.name}
                         </span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#A5B5AA]" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#94a5bd]" />
                       </div>
-                      <div className="mt-0.5 text-xs font-medium text-[#F0F2E9]">
+                      <div className="mt-0.5 text-xs font-medium text-[#f1f5fb]">
                         {layer.role}
                       </div>
                     </button>
@@ -864,7 +864,7 @@ export function AxiomConsoleModal() {
         {tab === 'github' && (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.14em] text-[#9BCBB0] uppercase">
+              <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.14em] text-[#8fb8e8] uppercase">
                 <FolderGit2 className="h-3.5 w-3.5 text-[#C5AA78]" />
                 <span>
                   {GITHUB_OWNER} · {isLiveSynced ? 'Live Sync' : 'Snapshot'}
@@ -874,7 +874,7 @@ export function AxiomConsoleModal() {
                 type="button"
                 onClick={() => void runSync(true)}
                 disabled={syncing}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#9BCBB0]/18 px-2 py-1 font-mono-tech text-[9.5px] text-[#A5B5AA] hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#8fb8e8]/18 px-2 py-1 font-mono-tech text-[9.5px] text-[#94a5bd] hover:border-[#C5AA78]/45 hover:text-[#f1f5fb]"
               >
                 <RefreshCw className={`h-3 w-3 ${syncing ? 'animate-spin' : ''}`} />
                 Sync
@@ -884,21 +884,21 @@ export function AxiomConsoleModal() {
             {projects.map((p) => (
               <div
                 key={p.name}
-                className="rounded-xl border border-[#9BCBB0]/14 bg-[#0A1D18]/80 p-3"
+                className="rounded-xl border border-[#8fb8e8]/14 bg-[#081020]/80 p-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-xs font-semibold text-[#F0F2E9]">
+                  <span className="font-display text-xs font-semibold text-[#f1f5fb]">
                     {p.name}
                   </span>
                   <span className="font-mono-tech text-[9px] text-[#C5AA78]">
                     {p.language ?? 'Project'}
                   </span>
                 </div>
-                <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#A5B5AA]">
+                <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#94a5bd]">
                   {p.description}
                 </p>
-                <div className="mt-2 flex items-center justify-between border-t border-[#9BCBB0]/10 pt-2">
-                  <span className="font-mono-tech text-[9px] text-[#9BCBB0]/75">
+                <div className="mt-2 flex items-center justify-between border-t border-[#8fb8e8]/10 pt-2">
+                  <span className="font-mono-tech text-[9px] text-[#8fb8e8]/75">
                     {p.updatedAt.slice(0, 10)}
                   </span>
                   <div className="flex items-center gap-2">
@@ -916,7 +916,7 @@ export function AxiomConsoleModal() {
                       href={p.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-0.5 font-mono-tech text-[9.5px] text-[#9BCBB0] hover:underline"
+                      className="inline-flex items-center gap-0.5 font-mono-tech text-[9.5px] text-[#8fb8e8] hover:underline"
                     >
                       Repo <ArrowUpRight className="h-3 w-3" />
                     </a>
@@ -934,21 +934,21 @@ export function AxiomConsoleModal() {
           e.preventDefault();
           void handleSend(input);
         }}
-        className="border-t border-[#9BCBB0]/14 bg-[#061411]/92 p-4"
+        className="border-t border-[#8fb8e8]/14 bg-[#040812]/92 p-4"
       >
-        <div className="flex items-center gap-2 rounded-xl border border-[#9BCBB0]/20 bg-[#0B201A]/90 px-3 py-2 focus-within:border-[#C5AA78]/55">
+        <div className="flex items-center gap-2 rounded-xl border border-[#8fb8e8]/20 bg-[#091224]/90 px-3 py-2 focus-within:border-[#C5AA78]/55">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about what's open, toggle X-Ray, compare..."
-            className="w-full bg-transparent text-xs text-[#F0F2E9] placeholder-[#A5B5AA]/60 focus:outline-none sm:text-[13px]"
+            className="w-full bg-transparent text-xs text-[#f1f5fb] placeholder-[#94a5bd]/60 focus:outline-none sm:text-[13px]"
           />
           <button
             type="submit"
             disabled={!input.trim() || sending}
             aria-label="Send query to AXIOM"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#368363] text-[#F0F2E9] transition hover:bg-[#3e9671] disabled:opacity-40"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#2563eb] text-[#f1f5fb] transition hover:bg-[#3b82f6] disabled:opacity-40"
           >
             <Send className="h-3.5 w-3.5" />
           </button>

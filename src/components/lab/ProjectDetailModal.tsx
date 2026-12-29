@@ -42,21 +42,21 @@ function ProjectDetailModalContent({
       role="dialog"
       aria-modal="true"
       aria-label={`${project.name} details`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#040D0B]/82 p-3 backdrop-blur-md sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#020408]/82 p-3 backdrop-blur-md sm:p-6"
       onClick={() => openProjectModal(null)}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#9BCBB0]/22 bg-[#0D211B] shadow-[0_40px_110px_-20px_rgba(0,0,0,0.95)]"
+        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#8fb8e8]/22 bg-[#0a1222] shadow-[0_40px_110px_-20px_rgba(0,0,0,0.95)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#9BCBB0]/14 bg-[#0D211B]/90 px-5 py-4 backdrop-blur-xl sm:px-7">
+        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#8fb8e8]/14 bg-[#0a1222]/90 px-5 py-4 backdrop-blur-xl sm:px-7">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="font-mono-tech text-xs text-[#C5AA78]">
               {project.code}
             </span>
-            <span className="text-[#9BCBB0]/30">/</span>
-            <span className="text-xs text-[#A5B5AA]">{project.category}</span>
+            <span className="text-[#8fb8e8]/30">/</span>
+            <span className="text-xs text-[#94a5bd]">{project.category}</span>
             <StatusBadge label={project.status} tone="emerald" />
           </div>
 
@@ -64,7 +64,7 @@ function ProjectDetailModalContent({
             <button
               type="button"
               onClick={() => navigate(`/lab/${project.slug}`)}
-              className="hidden items-center gap-1.5 rounded-full border border-[#C5AA78]/35 bg-[#19382D]/70 px-3.5 py-1.5 text-xs font-medium text-[#F0F2E9] transition-colors hover:border-[#C5AA78] sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-[#C5AA78]/35 bg-[#162542]/70 px-3.5 py-1.5 text-xs font-medium text-[#f1f5fb] transition-colors hover:border-[#C5AA78] sm:inline-flex"
             >
               <span>Full Dossier</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#C5AA78]" />
@@ -73,7 +73,7 @@ function ProjectDetailModalContent({
               type="button"
               onClick={() => openProjectModal(null)}
               aria-label="Close project detail"
-              className="rounded-full border border-[#9BCBB0]/18 bg-[#112D25] p-2 text-[#A5B5AA] transition-colors hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
+              className="rounded-full border border-[#8fb8e8]/18 bg-[#0f1a30] p-2 text-[#94a5bd] transition-colors hover:border-[#C5AA78]/45 hover:text-[#f1f5fb]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -85,7 +85,7 @@ function ProjectDetailModalContent({
           <div className="space-y-3">
             <MediaFrame
               asset={activeMedia}
-              aspectClass="aspect-[16/9] rounded-2xl border border-[#9BCBB0]/16"
+              aspectClass="aspect-[16/9] rounded-2xl border border-[#8fb8e8]/16"
               hoverZoom={false}
               priority
               topRightTag={project.year}
@@ -100,7 +100,7 @@ function ProjectDetailModalContent({
                     className={`overflow-hidden rounded-xl border transition-all ${
                       idx === selectedImageIdx
                         ? 'border-[#C5AA78] ring-1 ring-[#C5AA78]/40'
-                        : 'border-[#9BCBB0]/15 opacity-70 hover:opacity-100'
+                        : 'border-[#8fb8e8]/15 opacity-70 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -118,10 +118,10 @@ function ProjectDetailModalContent({
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
               <div>
-                <h2 className="font-display text-2xl font-semibold tracking-tight text-[#F0F2E9] sm:text-3xl">
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-[#f1f5fb] sm:text-3xl">
                   {project.name}{' '}
                   {project.italicAccent && (
-                    <span className="font-editorial text-[1.12em] font-normal italic text-[#9BCBB0]">
+                    <span className="font-editorial text-[1.12em] font-normal italic text-[#8fb8e8]">
                       — {project.italicAccent}
                     </span>
                   )}
@@ -129,16 +129,16 @@ function ProjectDetailModalContent({
                 <p className="mt-1.5 text-sm text-[#C5AA78]">{project.subtitle}</p>
               </div>
 
-              <p className="text-sm leading-relaxed text-[#A5B5AA] sm:text-[15px]">
+              <p className="text-sm leading-relaxed text-[#94a5bd] sm:text-[15px]">
                 {project.description}
               </p>
 
-              <div className="rounded-2xl border border-[#9BCBB0]/14 bg-[#081A16]/70 p-4">
-                <div className="mb-2 flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.12em] text-[#9BCBB0] uppercase">
+              <div className="rounded-2xl border border-[#8fb8e8]/14 bg-[#060b16]/70 p-4">
+                <div className="mb-2 flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.12em] text-[#8fb8e8] uppercase">
                   <Layers className="h-3.5 w-3.5 text-[#C5AA78]" />
                   <span>Architecture Note</span>
                 </div>
-                <p className="text-xs leading-relaxed text-[#A5B5AA] sm:text-sm">
+                <p className="text-xs leading-relaxed text-[#94a5bd] sm:text-sm">
                   {project.architectureNotes}
                 </p>
               </div>
@@ -146,7 +146,7 @@ function ProjectDetailModalContent({
 
             {/* Specs & Features */}
             <div className="space-y-5 lg:col-span-5">
-              <div className="rounded-2xl border border-[#9BCBB0]/14 bg-[#112D25]/65 p-4">
+              <div className="rounded-2xl border border-[#8fb8e8]/14 bg-[#0f1a30]/65 p-4">
                 <h3 className="font-mono-tech text-[11px] tracking-[0.14em] text-[#C5AA78] uppercase">
                   Specifications
                 </h3>
@@ -154,10 +154,10 @@ function ProjectDetailModalContent({
                   {project.specifications.map((spec) => (
                     <div
                       key={spec.label}
-                      className="flex items-baseline justify-between gap-3 border-b border-[#9BCBB0]/10 pb-2 text-xs last:border-0 last:pb-0"
+                      className="flex items-baseline justify-between gap-3 border-b border-[#8fb8e8]/10 pb-2 text-xs last:border-0 last:pb-0"
                     >
-                      <dt className="text-[#A5B5AA]">{spec.label}</dt>
-                      <dd className="text-right font-medium text-[#F0F2E9]">
+                      <dt className="text-[#94a5bd]">{spec.label}</dt>
+                      <dd className="text-right font-medium text-[#f1f5fb]">
                         {spec.value}
                       </dd>
                     </div>
@@ -166,16 +166,16 @@ function ProjectDetailModalContent({
               </div>
 
               <div className="space-y-2.5">
-                <h3 className="font-mono-tech text-[11px] tracking-[0.14em] text-[#9BCBB0] uppercase">
+                <h3 className="font-mono-tech text-[11px] tracking-[0.14em] text-[#8fb8e8] uppercase">
                   Capabilities & Features
                 </h3>
                 <ul className="space-y-2">
                   {project.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-2 text-xs leading-relaxed text-[#A5B5AA]"
+                      className="flex items-start gap-2 text-xs leading-relaxed text-[#94a5bd]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#368363]" />
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2563eb]" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -186,7 +186,7 @@ function ProjectDetailModalContent({
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border border-[#9BCBB0]/18 bg-[#081A16]/75 px-2.5 py-1 font-mono-tech text-[11px] text-[#9BCBB0]"
+                    className="rounded-lg border border-[#8fb8e8]/18 bg-[#060b16]/75 px-2.5 py-1 font-mono-tech text-[11px] text-[#8fb8e8]"
                   >
                     {tech}
                   </span>
@@ -195,7 +195,7 @@ function ProjectDetailModalContent({
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#C5AA78]/25 bg-[#081A16]/75 px-4 py-3 text-xs text-[#A5B5AA] sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#C5AA78]/25 bg-[#060b16]/75 px-4 py-3 text-xs text-[#94a5bd] sm:flex-row sm:items-center">
             <span>{project.credits ?? project.placeholderNotice}</span>
             <div className="flex flex-wrap items-center gap-4">
               {project.liveUrl && (
@@ -203,7 +203,7 @@ function ProjectDetailModalContent({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1.5 font-medium text-[#9BCBB0] hover:underline"
+                  className="inline-flex shrink-0 items-center gap-1.5 font-medium text-[#8fb8e8] hover:underline"
                 >
                   <span>Live Site</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />

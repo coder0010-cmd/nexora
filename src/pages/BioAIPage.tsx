@@ -63,7 +63,7 @@ export function BioAIPage({ slug }: { slug: string | null }) {
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="inline-flex items-center gap-2 rounded-full border border-[#9BCBB0]/20 bg-[#112D25]/65 px-4 py-2 text-xs font-medium text-[#A5B5AA] transition-colors hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#8fb8e8]/20 bg-[#0f1a30]/65 px-4 py-2 text-xs font-medium text-[#94a5bd] transition-colors hover:border-[#C5AA78]/45 hover:text-[#f1f5fb]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to NEXORA Home</span>
@@ -76,28 +76,28 @@ export function BioAIPage({ slug }: { slug: string | null }) {
                 <span>NEXORA × HELIX // USE OF AI IN BIOLOGY</span>
               </div>
 
-              <h1 className="font-display text-4xl font-semibold tracking-tight text-[#F0F2E9] sm:text-5xl">
+              <h1 className="font-display text-4xl font-semibold tracking-tight text-[#f1f5fb] sm:text-5xl">
                 Artificial intelligence meets{' '}
-                <span className="font-editorial text-[1.12em] font-normal italic text-[#9BCBB0]">
+                <span className="font-editorial text-[1.12em] font-normal italic text-[#8fb8e8]">
                   molecular biology.
                 </span>
               </h1>
 
-              <p className="max-w-3xl text-base leading-relaxed text-[#A5B5AA]">
+              <p className="max-w-3xl text-base leading-relaxed text-[#94a5bd]">
                 An aesthetic convergence of computational intelligence and biological structure—exploring how AI models decode macromolecular folding, genomic variation, and chromatin regulation alongside the integrated HELIX 3D DNA workbench.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#C5AA78]/30 bg-[#0D211B]/90 p-4 text-xs lg:col-span-4">
+            <div className="rounded-2xl border border-[#C5AA78]/30 bg-[#0a1222]/90 p-4 text-xs lg:col-span-4">
               <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.14em] text-[#C5AA78] uppercase">
                 <Dna className="h-3.5 w-3.5" />
                 <span>Credits & Provenance</span>
               </div>
-              <p className="mt-1.5 leading-relaxed text-[#A5B5AA]">
+              <p className="mt-1.5 leading-relaxed text-[#94a5bd]">
                 NEXORA Platform created by{' '}
-                <strong className="font-medium text-[#F0F2E9]">Abhishek</strong>.
+                <strong className="font-medium text-[#f1f5fb]">Abhishek</strong>.
                 Integrated HELIX Bio-AI Lab built by{' '}
-                <strong className="font-medium text-[#F0F2E9]">Abhishek</strong>{' '}
+                <strong className="font-medium text-[#f1f5fb]">Abhishek</strong>{' '}
                 from an original concept &amp; idea by{' '}
                 <strong className="font-medium text-[#C5AA78]">Ved</strong>.
               </p>
@@ -113,13 +113,13 @@ export function BioAIPage({ slug }: { slug: string | null }) {
                   key={pillar.title}
                   className="nx-surface rounded-2xl p-5"
                 >
-                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#C5AA78]/25 bg-[#19382D] text-[#9BCBB0]">
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#C5AA78]/25 bg-[#162542] text-[#8fb8e8]">
                     <Icon className="h-4 w-4" />
                   </div>
-                  <h2 className="mt-3 font-display text-sm font-semibold text-[#F0F2E9]">
+                  <h2 className="mt-3 font-display text-sm font-semibold text-[#f1f5fb]">
                     {pillar.title}
                   </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#A5B5AA]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#94a5bd]">
                     {pillar.summary}
                   </p>
                 </div>
@@ -133,7 +133,7 @@ export function BioAIPage({ slug }: { slug: string | null }) {
           <LabErrorBoundary fallbackTitle="The embedded HELIX Bio-AI lab encountered a loading issue. Tap Retry to reload it cleanly.">
             <Suspense
               fallback={
-                <div className="flex min-h-[480px] items-center justify-center rounded-[28px] border border-[#9BCBB0]/20 bg-[#0D211B] p-8 text-sm text-[#A5B5AA]">
+                <div className="flex min-h-[480px] items-center justify-center rounded-[28px] border border-[#8fb8e8]/20 bg-[#0a1222] p-8 text-sm text-[#94a5bd]">
                   Loading Integrated 3D Bio-AI Molecular Lab...
                 </div>
               }

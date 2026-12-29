@@ -31,13 +31,13 @@ function ToolDetailView({ tool }: { tool: AITool }) {
         <button
           type="button"
           onClick={() => navigate('/tools')}
-          className="inline-flex items-center gap-2 rounded-full border border-[#9BCBB0]/20 bg-[#112D25]/65 px-4 py-2 text-xs font-medium text-[#A5B5AA] transition-colors hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#8fb8e8]/20 bg-[#0f1a30]/65 px-4 py-2 text-xs font-medium text-[#94a5bd] transition-colors hover:border-[#C5AA78]/45 hover:text-[#f1f5fb]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to AI Tools Directory</span>
         </button>
 
-        <div className="mt-8 flex flex-col justify-between gap-5 border-b border-[#9BCBB0]/14 pb-8 sm:flex-row sm:items-end">
+        <div className="mt-8 flex flex-col justify-between gap-5 border-b border-[#8fb8e8]/14 pb-8 sm:flex-row sm:items-end">
           <div className="flex items-start gap-4">
             <ToolIcon name={tool.iconName} size="lg" />
             <div>
@@ -45,19 +45,19 @@ function ToolDetailView({ tool }: { tool: AITool }) {
                 <span className="font-mono-tech text-xs text-[#C5AA78]">
                   {tool.code}
                 </span>
-                <span className="text-[#9BCBB0]/30">/</span>
-                <span className="text-xs text-[#9BCBB0]">{tool.category}</span>
+                <span className="text-[#8fb8e8]/30">/</span>
+                <span className="text-xs text-[#8fb8e8]">{tool.category}</span>
                 <StatusBadge label={tool.status} tone="gold" />
               </div>
-              <h1 className="mt-2 font-display text-3xl font-semibold text-[#F0F2E9] sm:text-4xl">
+              <h1 className="mt-2 font-display text-3xl font-semibold text-[#f1f5fb] sm:text-4xl">
                 {tool.name}
               </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A5B5AA] sm:text-base">
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#94a5bd] sm:text-base">
                 {tool.description}
               </p>
             </div>
           </div>
-          <span className="font-mono-tech text-xs text-[#A5B5AA]">
+          <span className="font-mono-tech text-xs text-[#94a5bd]">
             Added {tool.addedDate}
           </span>
         </div>
@@ -67,9 +67,9 @@ function ToolDetailView({ tool }: { tool: AITool }) {
         </div>
 
         {/* Other Tools */}
-        <div className="mt-16 border-t border-[#9BCBB0]/14 pt-10">
-          <h2 className="font-display text-xl font-semibold text-[#F0F2E9]">
-            Explore Other <span className="font-editorial italic text-[#9BCBB0]">Tool Interfaces</span>
+        <div className="mt-16 border-t border-[#8fb8e8]/14 pt-10">
+          <h2 className="font-display text-xl font-semibold text-[#f1f5fb]">
+            Explore Other <span className="font-editorial italic text-[#8fb8e8]">Tool Interfaces</span>
           </h2>
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             {siblingTools.map((other) => (
@@ -85,12 +85,12 @@ function ToolDetailView({ tool }: { tool: AITool }) {
                     <div className="font-mono-tech text-[10px] text-[#C5AA78]">
                       {other.code}
                     </div>
-                    <div className="font-display text-base font-semibold text-[#F0F2E9]">
+                    <div className="font-display text-base font-semibold text-[#f1f5fb]">
                       {other.name}
                     </div>
                   </div>
                 </div>
-                <p className="mt-3 line-clamp-2 text-xs text-[#A5B5AA]">
+                <p className="mt-3 line-clamp-2 text-xs text-[#94a5bd]">
                   {other.tagline}
                 </p>
               </button>
@@ -140,18 +140,18 @@ export function ToolsPage({ slug }: { slug: string | null }) {
               <span className="h-px w-6 bg-[#C5AA78]/50" />
               <span>NEXORA // AI TOOLS DIRECTORY</span>
             </div>
-            <h1 className="font-display text-4xl font-semibold tracking-tight text-[#F0F2E9] sm:text-5xl">
+            <h1 className="font-display text-4xl font-semibold tracking-tight text-[#f1f5fb] sm:text-5xl">
               Precision utility interfaces,{' '}
-              <span className="font-editorial text-[1.12em] font-normal italic text-[#9BCBB0]">
+              <span className="font-editorial text-[1.12em] font-normal italic text-[#8fb8e8]">
                 architected for integration.
               </span>
             </h1>
-            <p className="text-base leading-relaxed text-[#A5B5AA]">
+            <p className="text-base leading-relaxed text-[#94a5bd]">
               Explore frontend prototype interfaces designed for silicon budgeting, system specification drafting, paper distillation, and bottleneck exploration. Each module exposes a clean integration contract ready for live AI backends.
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 self-start rounded-2xl border border-[#C5AA78]/30 bg-[#0D211B]/85 px-4 py-3 text-xs text-[#F0F2E9]">
+          <div className="inline-flex items-center gap-2 self-start rounded-2xl border border-[#C5AA78]/30 bg-[#0a1222]/85 px-4 py-3 text-xs text-[#f1f5fb]">
             <Sparkles className="h-4 w-4 shrink-0 text-[#C5AA78]" />
             <span>Interactive UI Prototypes · Live AI APIs plug in later</span>
           </div>
@@ -172,7 +172,7 @@ export function ToolsPage({ slug }: { slug: string | null }) {
                       <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#C5AA78] uppercase">
                         FEATURED · {tool.category}
                       </span>
-                      <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#F0F2E9]">
+                      <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#f1f5fb]">
                         {tool.name}
                       </h2>
                     </div>
@@ -180,16 +180,16 @@ export function ToolsPage({ slug }: { slug: string | null }) {
                   <StatusBadge label={tool.status} tone="gold" />
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-[#A5B5AA]">
+                <p className="mt-4 text-sm leading-relaxed text-[#94a5bd]">
                   {tool.description}
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#9BCBB0]/14 pt-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#8fb8e8]/14 pt-4">
                 <button
                   type="button"
                   onClick={() => openToolModal(tool.slug)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#368363] px-5 py-2.5 text-xs font-semibold text-[#F0F2E9] hover:bg-[#3f9672]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#2563eb] px-5 py-2.5 text-xs font-semibold text-[#f1f5fb] hover:bg-[#3f9672]"
                 >
                   <span>Launch Interface Preview</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -207,7 +207,7 @@ export function ToolsPage({ slug }: { slug: string | null }) {
         </div>
 
         {/* Search + Category Filters */}
-        <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-[#9BCBB0]/14 bg-[#0D211B]/80 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-[#8fb8e8]/14 bg-[#0a1222]/80 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             {TOOL_CATEGORIES.map((category) => {
               const active = selectedCategory === category;
@@ -218,8 +218,8 @@ export function ToolsPage({ slug }: { slug: string | null }) {
                   onClick={() => setSelectedCategory(category)}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     active
-                      ? 'border-[#C5AA78]/60 bg-[#19382D] text-[#F0F2E9]'
-                      : 'border-[#9BCBB0]/15 bg-[#081A16]/70 text-[#A5B5AA] hover:text-[#F0F2E9]'
+                      ? 'border-[#C5AA78]/60 bg-[#162542] text-[#f1f5fb]'
+                      : 'border-[#8fb8e8]/15 bg-[#060b16]/70 text-[#94a5bd] hover:text-[#f1f5fb]'
                   }`}
                 >
                   {category}
@@ -229,14 +229,14 @@ export function ToolsPage({ slug }: { slug: string | null }) {
           </div>
 
           <div className="relative w-full lg:w-72">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#A5B5AA]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#94a5bd]" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search AI tools..."
               aria-label="Search AI tools"
-              className="w-full rounded-xl border border-[#9BCBB0]/18 bg-[#081A16] py-2 pr-3 pl-9 text-xs text-[#F0F2E9] placeholder-[#A5B5AA]/60 focus:border-[#C5AA78] focus:outline-none"
+              className="w-full rounded-xl border border-[#8fb8e8]/18 bg-[#060b16] py-2 pr-3 pl-9 text-xs text-[#f1f5fb] placeholder-[#94a5bd]/60 focus:border-[#C5AA78] focus:outline-none"
             />
           </div>
         </div>
@@ -261,20 +261,20 @@ export function ToolsPage({ slug }: { slug: string | null }) {
                   <span className="font-mono-tech text-[10px] tracking-[0.14em] text-[#C5AA78]">
                     {tool.code} · {tool.category}
                   </span>
-                  <h3 className="mt-1 font-display text-xl font-semibold text-[#F0F2E9]">
+                  <h3 className="mt-1 font-display text-xl font-semibold text-[#f1f5fb]">
                     {tool.name}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#A5B5AA] sm:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed text-[#94a5bd] sm:text-sm">
                     {tool.description}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-[#9BCBB0]/12 pt-4">
+              <div className="mt-6 flex items-center justify-between border-t border-[#8fb8e8]/12 pt-4">
                 <button
                   type="button"
                   onClick={() => openToolModal(tool.slug)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#9BCBB0]/22 bg-[#19382D]/70 px-3.5 py-1.5 text-xs font-medium text-[#F0F2E9] hover:border-[#C5AA78]/50"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#8fb8e8]/22 bg-[#162542]/70 px-3.5 py-1.5 text-xs font-medium text-[#f1f5fb] hover:border-[#C5AA78]/50"
                 >
                   <span>Open Tool Interface</span>
                 </button>
@@ -292,12 +292,12 @@ export function ToolsPage({ slug }: { slug: string | null }) {
         </div>
 
         {/* Recently Added Strip */}
-        <div className="mt-16 border-t border-[#9BCBB0]/14 pt-12">
+        <div className="mt-16 border-t border-[#8fb8e8]/14 pt-12">
           <div className="mb-6 flex items-center gap-2.5">
             <Clock className="h-4 w-4 text-[#C5AA78]" />
-            <h2 className="font-display text-2xl font-semibold text-[#F0F2E9]">
+            <h2 className="font-display text-2xl font-semibold text-[#f1f5fb]">
               Recently Added{' '}
-              <span className="font-editorial italic text-[#9BCBB0]">Workbenches</span>
+              <span className="font-editorial italic text-[#8fb8e8]">Workbenches</span>
             </h2>
           </div>
 
@@ -307,18 +307,18 @@ export function ToolsPage({ slug }: { slug: string | null }) {
                 key={tool.id}
                 type="button"
                 onClick={() => navigate(`/tools/${tool.slug}`)}
-                className="rounded-2xl border border-[#9BCBB0]/14 bg-[#0D211B]/85 p-4 text-left transition-all hover:border-[#C5AA78]/45 hover:bg-[#112D25]"
+                className="rounded-2xl border border-[#8fb8e8]/14 bg-[#0a1222]/85 p-4 text-left transition-all hover:border-[#C5AA78]/45 hover:bg-[#0f1a30]"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono-tech text-[10px] text-[#C5AA78]">
                     {tool.addedDate}
                   </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#9BCBB0]" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#8fb8e8]" />
                 </div>
-                <div className="mt-2 font-display text-sm font-semibold text-[#F0F2E9]">
+                <div className="mt-2 font-display text-sm font-semibold text-[#f1f5fb]">
                   {tool.name}
                 </div>
-                <div className="mt-1 line-clamp-2 text-xs text-[#A5B5AA]">
+                <div className="mt-1 line-clamp-2 text-xs text-[#94a5bd]">
                   {tool.tagline}
                 </div>
               </button>

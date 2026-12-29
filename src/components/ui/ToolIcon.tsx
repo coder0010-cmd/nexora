@@ -40,7 +40,7 @@ export function ToolIcon({ name, size = 'md', className = '' }: ToolIconProps) {
 
   return (
     <div
-      className={`inline-flex shrink-0 items-center justify-center border border-[#C5AA78]/25 bg-gradient-to-br from-[#19382D] to-[#0D211B] text-[#9BCBB0] shadow-[inset_0_1px_0_rgba(240,242,233,0.08)] ${boxSize} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center border border-[#C5AA78]/25 bg-gradient-to-br from-[#162542] to-[#0a1222] text-[#8fb8e8] shadow-[inset_0_1px_0_rgba(240,242,233,0.08)] ${boxSize} ${className}`}
     >
       <Icon className={iconSize} strokeWidth={1.65} />
     </div>

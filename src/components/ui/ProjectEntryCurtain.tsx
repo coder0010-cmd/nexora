@@ -13,7 +13,7 @@ const CHAPTER_MAP: Record<string, { code: string; title: string }> = {
 };
 
 /**
- * Fast (~520ms) luxury obsidian-emerald curtain transition when switching
+ * Fast (~520ms) luxury void-sapphire curtain transition when switching
  * between major platform modules — zero cheesy neon tunnels, zero lag.
  */
 export function ProjectEntryCurtain() {
@@ -56,7 +56,7 @@ export function ProjectEntryCurtain() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[70] flex items-center justify-center bg-[#04100D]/96 backdrop-blur-xl transition-opacity duration-300 ${
+      className={`pointer-events-none fixed inset-0 z-[70] flex items-center justify-center bg-[#020408]/96 backdrop-blur-xl transition-opacity duration-300 ${
         phase === 'enter' ? 'opacity-100' : 'opacity-0'
       }`}
     >
@@ -66,10 +66,10 @@ export function ProjectEntryCurtain() {
           <span>{chapter.code}</span>
           <span className="h-px w-8 bg-[#C5AA78]/50" />
         </div>
-        <div className="font-display text-3xl font-semibold tracking-tight text-[#F0F2E9] sm:text-5xl">
+        <div className="font-display text-3xl font-semibold tracking-tight text-[#f1f5fb] sm:text-5xl">
           {chapter.title}
         </div>
-        <span className="mt-2 h-px w-24 bg-gradient-to-r from-transparent via-[#9BCBB0]/70 to-transparent" />
+        <span className="mt-2 h-px w-24 bg-gradient-to-r from-transparent via-[#8fb8e8]/70 to-transparent" />
       </div>
     </div>
   );

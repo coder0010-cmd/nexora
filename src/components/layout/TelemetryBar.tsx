@@ -43,13 +43,13 @@ export function TelemetryBar() {
     : `${route.basePath === '/' ? 'Home' : route.basePath.slice(1).toUpperCase()} · ${activeSection}`;
 
   return (
-    <div className="border-t border-[#9BCBB0]/12 bg-[#04100D]/92 px-4 py-1.5 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono-tech text-[9.5px] tracking-[0.12em] text-[#A5B5AA]/80 uppercase">
+    <div className="border-t border-[#8fb8e8]/12 bg-[#020408]/92 px-4 py-1.5 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono-tech text-[9.5px] tracking-[0.12em] text-[#94a5bd]/80 uppercase">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="inline-flex items-center gap-1.5">
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                xrayMode ? 'bg-[#C5AA78]' : 'bg-[#368363]'
+                xrayMode ? 'bg-[#C5AA78]' : 'bg-[#2563eb]'
               }`}
             />
             <span>FPS {fps}</span>
@@ -62,7 +62,7 @@ export function TelemetryBar() {
             title="Toggle X-Ray Blueprint (X)"
           >
             MODE{' '}
-            <span className={xrayMode ? 'text-[#C5AA78]' : 'text-[#9BCBB0]'}>
+            <span className={xrayMode ? 'text-[#C5AA78]' : 'text-[#8fb8e8]'}>
               {xrayMode ? 'X-RAY CAD' : 'OBSIDIAN'}
             </span>
           </button>
@@ -75,10 +75,10 @@ export function TelemetryBar() {
           <button
             type="button"
             onClick={() => openAxiom()}
-            className="max-w-[200px] truncate text-left transition hover:text-[#F0F2E9] sm:max-w-[280px]"
+            className="max-w-[200px] truncate text-left transition hover:text-[#f1f5fb] sm:max-w-[280px]"
             title="Inspect current context in AXIOM"
           >
-            CTX: <span className="text-[#9BCBB0]">{contextLabel}</span>
+            CTX: <span className="text-[#8fb8e8]">{contextLabel}</span>
           </button>
           <span className="hidden text-[#C5AA78]/80 sm:inline">BUILD {BUILD_HASH}</span>
         </div>

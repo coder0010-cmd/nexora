@@ -13,18 +13,18 @@ function createHeatspreaderTexture(): THREE.CanvasTexture {
   c.height = 1024;
   const ctx = c.getContext('2d');
   if (ctx) {
-    // Brushed obsidian-emerald titanium surface
+    // Brushed void-sapphire titanium surface
     const g = ctx.createLinearGradient(0, 0, 1024, 1024);
-    g.addColorStop(0, '#132520');
-    g.addColorStop(0.5, '#0b1815');
-    g.addColorStop(1, '#10211c');
+    g.addColorStop(0, '#101b32');
+    g.addColorStop(0.5, '#081020');
+    g.addColorStop(1, '#0c162b');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 1024, 1024);
 
     // Subtle micro-brushed horizontal grain
     for (let y = 0; y < 1024; y += 2) {
       const a = 0.015 + Math.random() * 0.02;
-      ctx.fillStyle = `rgba(155,203,176,${a.toFixed(3)})`;
+      ctx.fillStyle = `rgba(143,184,232,${a.toFixed(3)})`;
       ctx.fillRect(0, y, 1024, 1);
     }
 
@@ -33,7 +33,7 @@ function createHeatspreaderTexture(): THREE.CanvasTexture {
     ctx.lineWidth = 4;
     ctx.strokeRect(56, 56, 912, 912);
 
-    ctx.strokeStyle = 'rgba(155, 203, 176, 0.25)';
+    ctx.strokeStyle = 'rgba(143, 184, 232, 0.25)';
     ctx.lineWidth = 2;
     ctx.strokeRect(84, 84, 856, 856);
 
@@ -58,11 +58,11 @@ function createHeatspreaderTexture(): THREE.CanvasTexture {
     ctx.font = '600 26px "JetBrains Mono", monospace';
     ctx.fillText('NEURAL ARCHITECTURE // REV 04', 512, 340);
 
-    ctx.fillStyle = 'rgba(240, 242, 233, 0.94)';
+    ctx.fillStyle = 'rgba(241, 245, 251, 0.94)';
     ctx.font = '700 108px "Manrope", system-ui, sans-serif';
     ctx.fillText('NEXORA', 512, 505);
 
-    ctx.fillStyle = 'rgba(155, 203, 176, 0.9)';
+    ctx.fillStyle = 'rgba(143, 184, 232, 0.9)';
     ctx.font = '500 54px "JetBrains Mono", monospace';
     ctx.fillText('CORE · N1', 512, 592);
 
@@ -90,11 +90,11 @@ function createSubstrateTexture(): THREE.CanvasTexture {
   c.height = 1024;
   const ctx = c.getContext('2d');
   if (ctx) {
-    ctx.fillStyle = '#071713';
+    ctx.fillStyle = '#050914';
     ctx.fillRect(0, 0, 1024, 1024);
 
     // Subtle dark solder-mask grid
-    ctx.strokeStyle = 'rgba(54, 131, 99, 0.16)';
+    ctx.strokeStyle = 'rgba(37, 99, 235, 0.16)';
     ctx.lineWidth = 1.5;
     for (let i = 0; i <= 1024; i += 32) {
       ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 1024); ctx.stroke();
@@ -110,7 +110,7 @@ function createSubstrateTexture(): THREE.CanvasTexture {
         const x0 = k * 14;
         const x1 = k * 34;
         const isGold = Math.abs(k) % 4 === 0;
-        ctx.strokeStyle = isGold ? 'rgba(197, 170, 120, 0.55)' : 'rgba(54, 131, 99, 0.58)';
+        ctx.strokeStyle = isGold ? 'rgba(197, 170, 120, 0.55)' : 'rgba(37, 99, 235, 0.58)';
         ctx.lineWidth = isGold ? 2.4 : 1.6;
         ctx.beginPath();
         ctx.moveTo(x0, -140);
@@ -120,7 +120,7 @@ function createSubstrateTexture(): THREE.CanvasTexture {
         ctx.stroke();
 
         // Via pad dot
-        ctx.fillStyle = isGold ? 'rgba(197, 170, 120, 0.85)' : 'rgba(155, 203, 176, 0.65)';
+        ctx.fillStyle = isGold ? 'rgba(197, 170, 120, 0.85)' : 'rgba(143, 184, 232, 0.65)';
         ctx.beginPath();
         ctx.arc(x1, -468, isGold ? 4.2 : 2.8, 0, Math.PI * 2);
         ctx.fill();
@@ -138,7 +138,7 @@ function createSubstrateTexture(): THREE.CanvasTexture {
     }
 
     // Center socket cutout
-    ctx.fillStyle = '#040e0b';
+    ctx.fillStyle = '#03060d';
     ctx.fillRect(332, 332, 360, 360);
     ctx.strokeStyle = 'rgba(197, 170, 120, 0.6)';
     ctx.lineWidth = 3;
@@ -157,28 +157,28 @@ function createSiliconDieTexture(): THREE.CanvasTexture {
   const ctx = c.getContext('2d');
   if (ctx) {
     const g = ctx.createLinearGradient(0, 0, 512, 512);
-    g.addColorStop(0, '#0a2b22');
-    g.addColorStop(0.5, '#123d32');
-    g.addColorStop(1, '#081e19');
+    g.addColorStop(0, '#09152d');
+    g.addColorStop(0.5, '#112954');
+    g.addColorStop(1, '#071022');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 512, 512);
 
     // 4 quad-core micro-chiplets etched cleanly
     const drawBlock = (x: number, y: number, w: number, h: number, accent: string) => {
-      ctx.fillStyle = 'rgba(5, 18, 14, 0.85)';
+      ctx.fillStyle = 'rgba(5, 10, 22, 0.88)';
       ctx.fillRect(x, y, w, h);
       ctx.strokeStyle = accent;
       ctx.lineWidth = 1.5;
       ctx.strokeRect(x, y, w, h);
       for (let rx = x + 10; rx < x + w - 8; rx += 12) {
-        ctx.fillStyle = 'rgba(155, 203, 176, 0.22)';
+        ctx.fillStyle = 'rgba(143, 184, 232, 0.22)';
         ctx.fillRect(rx, y + 10, 6, h - 20);
       }
     };
-    drawBlock(28, 28, 212, 160, 'rgba(155, 203, 176, 0.65)');
-    drawBlock(272, 28, 212, 160, 'rgba(155, 203, 176, 0.65)');
-    drawBlock(28, 324, 212, 160, 'rgba(155, 203, 176, 0.65)');
-    drawBlock(272, 324, 212, 160, 'rgba(155, 203, 176, 0.65)');
+    drawBlock(28, 28, 212, 160, 'rgba(143, 184, 232, 0.65)');
+    drawBlock(272, 28, 212, 160, 'rgba(143, 184, 232, 0.65)');
+    drawBlock(28, 324, 212, 160, 'rgba(143, 184, 232, 0.65)');
+    drawBlock(272, 324, 212, 160, 'rgba(143, 184, 232, 0.65)');
     // Central neural fabric crossbar in champagne gold
     drawBlock(64, 212, 384, 88, 'rgba(197, 170, 120, 0.85)');
   }
@@ -258,15 +258,15 @@ export function ExplodedChip3D() {
     camera.position.set(0, 3.6, 8.2);
     camera.lookAt(0, 0.15, 0);
 
-    // Calm luxury studio lighting (champagne key + emerald-mint rim)
-    scene.add(new THREE.HemisphereLight(0xd9e8df, 0x091814, 0.95));
+    // Calm luxury studio lighting (champagne key + ice-sapphire rim)
+    scene.add(new THREE.HemisphereLight(0xd8e6f8, 0x060b16, 0.95));
     const keyLight = new THREE.DirectionalLight(0xffe9c2, 2.35);
     keyLight.position.set(5.5, 8.0, 5.0);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x9bcbb0, 1.65);
+    const rimLight = new THREE.DirectionalLight(0x8fb8e8, 1.65);
     rimLight.position.set(-6.0, 4.0, -4.5);
     scene.add(rimLight);
-    const underLight = new THREE.PointLight(0x368363, 4.5, 11);
+    const underLight = new THREE.PointLight(0x2563eb, 4.5, 11);
     underLight.position.set(0, -1.5, 1.5);
     scene.add(underLight);
 
@@ -286,13 +286,13 @@ export function ExplodedChip3D() {
       roughness: 0.24,
     });
     const darkMetalMat = new THREE.MeshStandardMaterial({
-      color: 0x0f221d,
+      color: 0x0c162b,
       metalness: 0.85,
       roughness: 0.28,
     });
     const emeraldGlowMat = new THREE.MeshStandardMaterial({
-      color: 0x368363,
-      emissive: 0x2c9b72,
+      color: 0x2563eb,
+      emissive: 0x3b82f6,
       emissiveIntensity: 1.35,
       metalness: 0.4,
       roughness: 0.2,
@@ -301,7 +301,7 @@ export function ExplodedChip3D() {
     // === LAYER 0: PCB Interposer + Gold BGA Solder Ball Grid ===
     const layerSub = new THREE.Group();
     const pcbGeo = new THREE.BoxGeometry(4.2, 0.14, 4.2);
-    const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x091a16, metalness: 0.55, roughness: 0.45 });
+    const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x070d1a, metalness: 0.55, roughness: 0.45 });
     const pcbTopMat = new THREE.MeshStandardMaterial({ map: subTex, metalness: 0.42, roughness: 0.36 });
     const pcbMesh = new THREE.Mesh(pcbGeo, [pcbSideMat, pcbSideMat, pcbTopMat, pcbSideMat, pcbSideMat, pcbSideMat]);
     layerSub.add(pcbMesh);
@@ -339,7 +339,7 @@ export function ExplodedChip3D() {
     const busFrame = new THREE.Mesh(
       new THREE.BoxGeometry(3.45, 0.045, 3.45),
       new THREE.MeshStandardMaterial({
-        color: 0x0b221c,
+        color: 0x0a1730,
         metalness: 0.78,
         roughness: 0.25,
         transparent: true,
@@ -364,7 +364,7 @@ export function ExplodedChip3D() {
 
         const pMesh = new THREE.Mesh(
           pulseGeo,
-          new THREE.MeshBasicMaterial({ color: k % 2 === 0 ? 0x9bcbb0 : 0xc5aa78 }),
+          new THREE.MeshBasicMaterial({ color: k % 2 === 0 ? 0x8fb8e8 : 0xc5aa78 }),
         );
         if (!isX) pMesh.rotation.y = Math.PI / 2;
         layerBus.add(pMesh);
@@ -389,7 +389,7 @@ export function ExplodedChip3D() {
       map: dieTex,
       metalness: 0.72,
       roughness: 0.22,
-      emissive: 0x0e3d2d,
+      emissive: 0x0d2558,
       emissiveIntensity: 0.55,
     });
     const dieMesh = new THREE.Mesh(dieGeo, [darkMetalMat, darkMetalMat, dieTopMat, darkMetalMat, darkMetalMat, darkMetalMat]);
@@ -399,7 +399,7 @@ export function ExplodedChip3D() {
     // Subtle central champagne core frame
     const dieEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(dieGeo),
-      new THREE.LineBasicMaterial({ color: 0x9bcbb0, transparent: true, opacity: 0.75 }),
+      new THREE.LineBasicMaterial({ color: 0x8fb8e8, transparent: true, opacity: 0.75 }),
     );
     dieEdges.translateY(0.105);
     layerDie.add(dieEdges);
@@ -427,7 +427,7 @@ export function ExplodedChip3D() {
       roughness: 0.28,
     });
     const ihsSideMat = new THREE.MeshStandardMaterial({
-      color: 0x183029,
+      color: 0x13213c,
       metalness: 0.88,
       roughness: 0.26,
     });
@@ -443,7 +443,7 @@ export function ExplodedChip3D() {
     // Bus outline edge for X-Ray CAD highlight
     const busEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(busFrame.geometry),
-      new THREE.LineBasicMaterial({ color: 0x9bcbb0, transparent: true, opacity: 0.26 }),
+      new THREE.LineBasicMaterial({ color: 0x8fb8e8, transparent: true, opacity: 0.26 }),
     );
     layerBus.add(busEdges);
 
@@ -619,10 +619,10 @@ export function ExplodedChip3D() {
           em.color.setHex(0xc5aa78);
           em.opacity = 1;
         } else if (xrayOn) {
-          em.color.setHex(lid === 'ihs' ? 0xc5aa78 : 0x9bcbb0);
+          em.color.setHex(lid === 'ihs' ? 0xc5aa78 : 0x8fb8e8);
           em.opacity = sel ? 0.35 : 0.88;
         } else {
-          em.color.setHex(lid === 'die' || lid === 'bus' ? 0x9bcbb0 : 0xc5aa78);
+          em.color.setHex(lid === 'die' || lid === 'bus' ? 0x8fb8e8 : 0xc5aa78);
           em.opacity = sel ? 0.25 : lid === 'bus' ? 0.26 : 0.55;
         }
       });
@@ -707,8 +707,8 @@ export function ExplodedChip3D() {
     <div
       className={`relative h-full w-full transition-colors duration-300 ${
         xrayMode
-          ? 'bg-[radial-gradient(ellipse_at_50%_42%,rgba(197,170,120,0.09)_0%,rgba(6,24,19,0.96)_66%,#030d0a_100%)]'
-          : 'bg-[radial-gradient(ellipse_at_50%_42%,rgba(28,74,59,0.52)_0%,rgba(8,26,22,0.96)_68%,#05100d_100%)]'
+          ? 'bg-[radial-gradient(ellipse_at_50%_42%,rgba(197,170,120,0.08)_0%,rgba(4,10,24,0.96)_66%,#020408_100%)]'
+          : 'bg-[radial-gradient(ellipse_at_50%_42%,rgba(24,52,108,0.52)_0%,rgba(6,11,22,0.96)_68%,#03060c_100%)]'
       }`}
     >
       {/* Three.js mount container */}
@@ -730,10 +730,10 @@ export function ExplodedChip3D() {
               onClick={() => handleSelectLayer(layer.id)}
               className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left backdrop-blur-md transition-all duration-200 ${
                 isSelected
-                  ? 'border-[#C5AA78] bg-[#19382D]/90 text-[#F0F2E9] shadow-[0_8px_24px_-12px_rgba(197,170,120,0.55)]'
+                  ? 'border-[#C5AA78] bg-[#162542]/90 text-[#f1f5fb] shadow-[0_8px_24px_-12px_rgba(197,170,120,0.55)]'
                   : active
-                    ? 'border-[#C5AA78]/35 bg-[#081A16]/72 text-[#F0F2E9] hover:border-[#C5AA78]/70'
-                    : 'border-[#9BCBB0]/16 bg-[#081A16]/50 text-[#A5B5AA] hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]'
+                    ? 'border-[#C5AA78]/35 bg-[#060b16]/72 text-[#f1f5fb] hover:border-[#C5AA78]/70'
+                    : 'border-[#8fb8e8]/16 bg-[#060b16]/50 text-[#94a5bd] hover:border-[#C5AA78]/45 hover:text-[#f1f5fb]'
               }`}
             >
               <span className="font-mono-tech text-[9.5px] text-[#C5AA78]">{layer.code}</span>
@@ -741,7 +741,7 @@ export function ExplodedChip3D() {
                 <div className="font-mono-tech text-[9.5px] font-medium tracking-[0.12em]">
                   {layer.name}
                 </div>
-                <div className="text-[8.5px] text-[#A5B5AA]">{layer.role}</div>
+                <div className="text-[8.5px] text-[#94a5bd]">{layer.role}</div>
               </div>
             </button>
           );
@@ -756,7 +756,7 @@ export function ExplodedChip3D() {
               key={layer.id}
               type="button"
               onClick={() => handleSelectLayer(layer.id)}
-              className="rounded-full border border-[#9BCBB0]/22 bg-[#081A16]/82 px-2 py-1 font-mono-tech text-[9px] text-[#9BCBB0] backdrop-blur-md active:border-[#C5AA78]"
+              className="rounded-full border border-[#8fb8e8]/22 bg-[#060b16]/82 px-2 py-1 font-mono-tech text-[9px] text-[#8fb8e8] backdrop-blur-md active:border-[#C5AA78]"
             >
               {layer.code}
             </button>
@@ -766,39 +766,39 @@ export function ExplodedChip3D() {
 
       {/* Inline Layer Spec Card (when a layer is clicked) */}
       {selectedSpec && (
-        <div className="absolute bottom-14 left-4 z-20 w-[min(320px,calc(100%-2rem))] rounded-2xl border border-[#C5AA78]/45 bg-[#071813]/92 p-3.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.92)] backdrop-blur-xl sm:bottom-14 sm:left-6">
+        <div className="absolute bottom-14 left-4 z-20 w-[min(320px,calc(100%-2rem))] rounded-2xl border border-[#C5AA78]/45 bg-[#050914]/92 p-3.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.92)] backdrop-blur-xl sm:bottom-14 sm:left-6">
           <div className="flex items-start justify-between gap-2">
             <div>
               <div className="font-mono-tech text-[9.5px] tracking-[0.14em] text-[#C5AA78] uppercase">
                 N1 // LAYER {selectedSpec.code}
               </div>
-              <div className="font-display text-sm font-semibold text-[#F0F2E9]">
+              <div className="font-display text-sm font-semibold text-[#f1f5fb]">
                 {selectedSpec.name}{' '}
-                <span className="font-normal text-[#9BCBB0]">· {selectedSpec.role}</span>
+                <span className="font-normal text-[#8fb8e8]">· {selectedSpec.role}</span>
               </div>
             </div>
             <button
               type="button"
               onClick={() => selectChipLayer(null, false)}
               aria-label="Close layer spec"
-              className="rounded-md p-1 text-[#A5B5AA] hover:bg-[#19382D] hover:text-[#F0F2E9]"
+              className="rounded-md p-1 text-[#94a5bd] hover:bg-[#162542] hover:text-[#f1f5fb]"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
-          <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-[#A5B5AA]">
+          <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-[#94a5bd]">
             {selectedSpec.summary}
           </p>
           <div className="mt-2.5 grid grid-cols-2 gap-1.5">
             {selectedSpec.specs.slice(0, 2).map((s) => (
               <div
                 key={s.label}
-                className="rounded-lg border border-[#9BCBB0]/14 bg-[#0D211B]/75 px-2 py-1.5"
+                className="rounded-lg border border-[#8fb8e8]/14 bg-[#0a1222]/75 px-2 py-1.5"
               >
-                <div className="font-mono-tech text-[8.5px] text-[#A5B5AA] uppercase">
+                <div className="font-mono-tech text-[8.5px] text-[#94a5bd] uppercase">
                   {s.label}
                 </div>
-                <div className="truncate font-mono-tech text-[10px] text-[#F0F2E9]">
+                <div className="truncate font-mono-tech text-[10px] text-[#f1f5fb]">
                   {s.value}
                 </div>
               </div>
@@ -808,12 +808,12 @@ export function ExplodedChip3D() {
             <button
               type="button"
               onClick={() => openAxiom()}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/45 bg-[#19382D]/85 px-3 py-1 text-[10.5px] font-medium text-[#C5AA78] transition hover:border-[#C5AA78] hover:text-[#F0F2E9]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/45 bg-[#162542]/85 px-3 py-1 text-[10.5px] font-medium text-[#C5AA78] transition hover:border-[#C5AA78] hover:text-[#f1f5fb]"
             >
               <Sparkles className="h-3 w-3" />
               <span>Inspect in AXIOM</span>
             </button>
-            <span className="font-mono-tech text-[9px] text-[#9BCBB0]/80">LIVE SYNC</span>
+            <span className="font-mono-tech text-[9px] text-[#8fb8e8]/80">LIVE SYNC</span>
           </div>
         </div>
       )}
@@ -825,7 +825,7 @@ export function ExplodedChip3D() {
             type="button"
             onClick={resetScrollSync}
             title="Sync explosion with scroll"
-            className="inline-flex items-center gap-1 rounded-full border border-[#9BCBB0]/25 bg-[#081A16]/80 px-2.5 py-1.5 font-mono-tech text-[9.5px] tracking-[0.12em] text-[#A5B5AA] uppercase backdrop-blur-md transition hover:border-[#C5AA78]/50 hover:text-[#F0F2E9]"
+            className="inline-flex items-center gap-1 rounded-full border border-[#8fb8e8]/25 bg-[#060b16]/80 px-2.5 py-1.5 font-mono-tech text-[9.5px] tracking-[0.12em] text-[#94a5bd] uppercase backdrop-blur-md transition hover:border-[#C5AA78]/50 hover:text-[#f1f5fb]"
           >
             <RotateCcw className="h-3 w-3" />
             <span className="hidden sm:inline">Scroll Sync</span>
@@ -834,19 +834,19 @@ export function ExplodedChip3D() {
         <button
           type="button"
           onClick={toggleManualExplode}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/40 bg-[#081A16]/82 px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.14em] text-[#F0F2E9] uppercase backdrop-blur-md transition hover:border-[#C5AA78]/80 hover:bg-[#112D25]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/40 bg-[#060b16]/82 px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.14em] text-[#f1f5fb] uppercase backdrop-blur-md transition hover:border-[#C5AA78]/80 hover:bg-[#0f1a30]"
         >
           <Layers className="h-3.5 w-3.5 text-[#C5AA78]" />
           <span>{explodePct > 45 ? 'Assemble' : 'Explode'}</span>
-          <span className="text-[#9BCBB0]">{explodePct}%</span>
+          <span className="text-[#8fb8e8]">{explodePct}%</span>
         </button>
       </div>
 
       {/* Subtle Drag Hint */}
-      <div className="pointer-events-none absolute bottom-4 left-4 hidden items-center gap-2 font-mono-tech text-[9.5px] tracking-[0.16em] text-[#A5B5AA]/80 uppercase sm:bottom-5 sm:left-6 sm:flex">
+      <div className="pointer-events-none absolute bottom-4 left-4 hidden items-center gap-2 font-mono-tech text-[9.5px] tracking-[0.16em] text-[#94a5bd]/80 uppercase sm:bottom-5 sm:left-6 sm:flex">
         <span
           className={`h-1.5 w-1.5 rounded-full ${
-            xrayMode ? 'bg-[#C5AA78]' : 'bg-[#368363]'
+            xrayMode ? 'bg-[#C5AA78]' : 'bg-[#2563eb]'
           }`}
         />
         <span>

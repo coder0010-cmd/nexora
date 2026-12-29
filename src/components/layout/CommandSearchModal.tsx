@@ -226,24 +226,24 @@ function CommandSearchDialog({
         return <ScanLine className="h-4 w-4 text-[#C5AA78]" />;
       case 'explode':
       case 'layer':
-        return <Layers className="h-4 w-4 text-[#9BCBB0]" />;
+        return <Layers className="h-4 w-4 text-[#8fb8e8]" />;
       case 'tour':
         return <Play className="h-4 w-4 text-[#C5AA78]" />;
       case 'axiom':
         return <Sparkles className="h-4 w-4 text-[#C5AA78]" />;
       case 'sound':
-        return <Volume2 className="h-4 w-4 text-[#9BCBB0]" />;
+        return <Volume2 className="h-4 w-4 text-[#8fb8e8]" />;
     }
   };
 
   const getKindIcon = (kind: SearchResultItem['kind']) => {
     switch (kind) {
       case 'Project':
-        return <Cpu className="h-4 w-4 text-[#9BCBB0]" />;
+        return <Cpu className="h-4 w-4 text-[#8fb8e8]" />;
       case 'AI Tool':
         return <Wrench className="h-4 w-4 text-[#C5AA78]" />;
       case 'Tech Article':
-        return <Compass className="h-4 w-4 text-[#9BCBB0]" />;
+        return <Compass className="h-4 w-4 text-[#8fb8e8]" />;
       case 'Research':
         return <FlaskConical className="h-4 w-4 text-[#C5AA78]" />;
     }
@@ -278,16 +278,16 @@ function CommandSearchDialog({
       role="dialog"
       aria-modal="true"
       aria-label="NEXORA Command Palette"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#030B09]/78 px-4 pt-16 backdrop-blur-md sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#020408]/78 px-4 pt-16 backdrop-blur-md sm:pt-24"
       onClick={() => setSearchOpen(false)}
     >
       <div
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-[#9BCBB0]/25 bg-[#0A1E19]/96 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.94)] backdrop-blur-xl"
+        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-[#8fb8e8]/25 bg-[#081020]/96 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.94)] backdrop-blur-xl"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
         {/* Input */}
-        <div className="flex items-center gap-3 border-b border-[#9BCBB0]/14 px-4 py-3.5 sm:px-5">
+        <div className="flex items-center gap-3 border-b border-[#8fb8e8]/14 px-4 py-3.5 sm:px-5">
           <Search className="h-4 w-4 shrink-0 text-[#C5AA78]" />
           <input
             ref={inputRef}
@@ -298,7 +298,7 @@ function CommandSearchDialog({
               setSelectedIndex(0);
             }}
             placeholder="Jump to a project, inspect N1 layers, or run X-Ray / Tour..."
-            className="w-full bg-transparent text-sm text-[#F0F2E9] placeholder-[#A5B5AA]/65 focus:outline-none sm:text-[15px]"
+            className="w-full bg-transparent text-sm text-[#f1f5fb] placeholder-[#94a5bd]/65 focus:outline-none sm:text-[15px]"
           />
           {query && (
             <button
@@ -307,7 +307,7 @@ function CommandSearchDialog({
                 setQuery('');
                 setSelectedIndex(0);
               }}
-              className="rounded-lg px-2 py-1 text-xs text-[#A5B5AA] hover:bg-[#19382D] hover:text-[#F0F2E9]"
+              className="rounded-lg px-2 py-1 text-xs text-[#94a5bd] hover:bg-[#162542] hover:text-[#f1f5fb]"
             >
               Clear
             </button>
@@ -316,7 +316,7 @@ function CommandSearchDialog({
             type="button"
             onClick={() => setSearchOpen(false)}
             aria-label="Close command palette"
-            className="rounded-lg border border-[#9BCBB0]/15 p-1.5 text-[#A5B5AA] hover:border-[#C5AA78]/40 hover:text-[#F0F2E9]"
+            className="rounded-lg border border-[#8fb8e8]/15 p-1.5 text-[#94a5bd] hover:border-[#C5AA78]/40 hover:text-[#f1f5fb]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -340,24 +340,24 @@ function CommandSearchDialog({
                         onMouseEnter={() => setSelectedIndex(i)}
                         className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
                           active
-                            ? 'border-[#C5AA78]/45 bg-[#19382D]/85'
-                            : 'border-transparent hover:bg-[#112D25]/65'
+                            ? 'border-[#C5AA78]/45 bg-[#162542]/85'
+                            : 'border-transparent hover:bg-[#0f1a30]/65'
                         }`}
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#C5AA78]/25 bg-[#081A16]">
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#C5AA78]/25 bg-[#060b16]">
                             {getActionIcon(action.icon)}
                           </div>
                           <div className="min-w-0">
-                            <div className="truncate text-sm font-medium text-[#F0F2E9]">
+                            <div className="truncate text-sm font-medium text-[#f1f5fb]">
                               {action.label}
                             </div>
-                            <div className="truncate text-xs text-[#A5B5AA]">
+                            <div className="truncate text-xs text-[#94a5bd]">
                               {action.subtitle}
                             </div>
                           </div>
                         </div>
-                        <span className="shrink-0 rounded border border-[#9BCBB0]/20 bg-[#081A16]/85 px-2 py-0.5 font-mono-tech text-[9.5px] text-[#C5AA78]">
+                        <span className="shrink-0 rounded border border-[#8fb8e8]/20 bg-[#060b16]/85 px-2 py-0.5 font-mono-tech text-[9.5px] text-[#C5AA78]">
                           {action.badge}
                         </span>
                       </button>
@@ -369,7 +369,7 @@ function CommandSearchDialog({
           )}
 
           <div>
-            <div className="mb-1.5 px-2 font-mono-tech text-[10px] tracking-[0.16em] text-[#A5B5AA] uppercase">
+            <div className="mb-1.5 px-2 font-mono-tech text-[10px] tracking-[0.16em] text-[#94a5bd] uppercase">
               {query.trim()
                 ? `${contentResults.length} matching ${contentResults.length === 1 ? 'entry' : 'entries'}`
                 : 'Platform Index'}
@@ -377,11 +377,11 @@ function CommandSearchDialog({
 
             {combinedCount === 0 ? (
               <div className="flex flex-col items-center justify-center py-10 text-center">
-                <FileText className="mb-2.5 h-6 w-6 text-[#368363]" />
-                <p className="text-sm font-medium text-[#F0F2E9]">
+                <FileText className="mb-2.5 h-6 w-6 text-[#2563eb]" />
+                <p className="text-sm font-medium text-[#f1f5fb]">
                   No entries found for &ldquo;{query}&rdquo;
                 </p>
-                <p className="mt-1 text-xs text-[#A5B5AA]">
+                <p className="mt-1 text-xs text-[#94a5bd]">
                   Try X-Ray, Tour, N1 Die, Silicon, HELIX, Aether-X, or Tokamak.
                 </p>
               </div>
@@ -398,24 +398,24 @@ function CommandSearchDialog({
                         onMouseEnter={() => setSelectedIndex(globalIdx)}
                         className={`flex w-full items-start justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
                           active
-                            ? 'border-[#C5AA78]/40 bg-[#19382D]/85'
-                            : 'border-transparent hover:bg-[#112D25]/65'
+                            ? 'border-[#C5AA78]/40 bg-[#162542]/85'
+                            : 'border-transparent hover:bg-[#0f1a30]/65'
                         }`}
                       >
                         <div className="flex min-w-0 items-start gap-3">
-                          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#9BCBB0]/15 bg-[#081A16]">
+                          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#8fb8e8]/15 bg-[#060b16]">
                             {getKindIcon(item.kind)}
                           </div>
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="truncate text-sm font-medium text-[#F0F2E9]">
+                              <span className="truncate text-sm font-medium text-[#f1f5fb]">
                                 {item.title}
                               </span>
-                              <span className="rounded border border-[#9BCBB0]/18 bg-[#081A16]/75 px-1.5 py-0.5 font-mono-tech text-[10px] text-[#9BCBB0]">
+                              <span className="rounded border border-[#8fb8e8]/18 bg-[#060b16]/75 px-1.5 py-0.5 font-mono-tech text-[10px] text-[#8fb8e8]">
                                 {item.kind}
                               </span>
                             </div>
-                            <p className="mt-0.5 line-clamp-1 text-xs text-[#A5B5AA]">
+                            <p className="mt-0.5 line-clamp-1 text-xs text-[#94a5bd]">
                               {item.subtitle}
                             </p>
                           </div>
@@ -424,7 +424,7 @@ function CommandSearchDialog({
                           <span className="hidden font-mono-tech text-[10px] text-[#C5AA78] sm:inline">
                             {item.code}
                           </span>
-                          <ArrowUpRight className="h-4 w-4 text-[#A5B5AA]" />
+                          <ArrowUpRight className="h-4 w-4 text-[#94a5bd]" />
                         </div>
                       </button>
                     </li>
@@ -436,14 +436,14 @@ function CommandSearchDialog({
         </div>
 
         {/* Footer hints */}
-        <div className="flex items-center justify-between border-t border-[#9BCBB0]/12 bg-[#061411]/85 px-4 py-2 text-[10.5px] text-[#A5B5AA]">
+        <div className="flex items-center justify-between border-t border-[#8fb8e8]/12 bg-[#040812]/85 px-4 py-2 text-[10.5px] text-[#94a5bd]">
           <span className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
             <span>↵ Run</span>
             <span>X X-Ray</span>
             <span>Esc Close</span>
           </span>
-          <span className="font-mono-tech text-[9.5px] text-[#9BCBB0]">NEXORA COMMAND</span>
+          <span className="font-mono-tech text-[9.5px] text-[#8fb8e8]">NEXORA COMMAND</span>
         </div>
       </div>
     </div>

@@ -46,9 +46,9 @@ export function SiliconSection() {
           onAction={() => navigate('/silicon')}
         />
 
-        <div className="mt-12 grid overflow-hidden rounded-[28px] border border-[#9BCBB0]/20 bg-[#0D211B] shadow-[0_32px_90px_-26px_rgba(0,0,0,0.88)] lg:grid-cols-12">
+        <div className="mt-12 grid overflow-hidden rounded-[28px] border border-[#8fb8e8]/20 bg-[#0a1222] shadow-[0_32px_90px_-26px_rgba(0,0,0,0.88)] lg:grid-cols-12">
           {/* Left: Chip Visual */}
-          <div className="relative flex flex-col justify-between bg-[#081A16] lg:col-span-6">
+          <div className="relative flex flex-col justify-between bg-[#060b16] lg:col-span-6">
             <div className="group relative flex-1 overflow-hidden">
               <span
                 aria-hidden="true"
@@ -65,20 +65,20 @@ export function SiliconSection() {
               />
             </div>
 
-            <div className="grid gap-px bg-[#9BCBB0]/12 sm:grid-cols-2">
-              <div className="bg-[#0D211B]/95 px-5 py-4">
+            <div className="grid gap-px bg-[#8fb8e8]/12 sm:grid-cols-2">
+              <div className="bg-[#0a1222]/95 px-5 py-4">
                 <div className="font-mono-tech text-[10px] tracking-[0.14em] text-[#C5AA78] uppercase">
                   Reference Profile
                 </div>
-                <div className="mt-1 font-display text-sm font-semibold text-[#F0F2E9]">
+                <div className="mt-1 font-display text-sm font-semibold text-[#f1f5fb]">
                   12 GPC · 72 TPC · 144 SM · 96 MB L2
                 </div>
               </div>
-              <div className="bg-[#0D211B]/95 px-5 py-4">
+              <div className="bg-[#0a1222]/95 px-5 py-4">
                 <div className="font-mono-tech text-[10px] tracking-[0.14em] text-[#C5AA78] uppercase">
                   Interactive Labs
                 </div>
-                <div className="mt-1 font-display text-sm font-semibold text-[#F0F2E9]">
+                <div className="mt-1 font-display text-sm font-semibold text-[#f1f5fb]">
                   15 Chapters · 11 Physics Domains
                 </div>
               </div>
@@ -86,14 +86,14 @@ export function SiliconSection() {
           </div>
 
           {/* Right: Capabilities & Actions */}
-          <div className="relative flex flex-col justify-between border-t border-[#9BCBB0]/14 p-6 sm:p-9 lg:col-span-6 lg:border-t-0 lg:border-l">
+          <div className="relative flex flex-col justify-between border-t border-[#8fb8e8]/14 p-6 sm:p-9 lg:col-span-6 lg:border-t-0 lg:border-l">
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.16em] text-[#C5AA78] uppercase">
                   <Cpu className="h-3.5 w-3.5" />
                   <span>NEXORA × SILICON UNIVERSE</span>
                 </span>
-                <span className="rounded-full border border-[#368363]/45 bg-[#112D25] px-3 py-0.5 font-mono-tech text-[10px] text-[#9BCBB0]">
+                <span className="rounded-full border border-[#2563eb]/45 bg-[#0f1a30] px-3 py-0.5 font-mono-tech text-[10px] text-[#8fb8e8]">
                   3D GPU DIGITAL TWIN
                 </span>
               </div>
@@ -104,18 +104,18 @@ export function SiliconSection() {
                   return (
                     <div
                       key={item.code}
-                      className="rounded-2xl border border-[#9BCBB0]/14 bg-[#081A16]/75 p-4 transition-colors hover:border-[#C5AA78]/35"
+                      className="rounded-2xl border border-[#8fb8e8]/14 bg-[#060b16]/75 p-4 transition-colors hover:border-[#C5AA78]/35"
                     >
                       <div className="flex items-center justify-between">
-                        <Icon className="h-4 w-4 text-[#9BCBB0]" />
+                        <Icon className="h-4 w-4 text-[#8fb8e8]" />
                         <span className="font-mono-tech text-[10px] text-[#C5AA78]">
                           {item.code}
                         </span>
                       </div>
-                      <h3 className="mt-2.5 font-display text-sm font-semibold text-[#F0F2E9]">
+                      <h3 className="mt-2.5 font-display text-sm font-semibold text-[#f1f5fb]">
                         {item.title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#A5B5AA]">
+                      <p className="mt-1 text-xs leading-relaxed text-[#94a5bd]">
                         {item.detail}
                       </p>
                     </div>
@@ -124,12 +124,12 @@ export function SiliconSection() {
               </div>
             </div>
 
-            <div className="mt-7 space-y-4 border-t border-[#9BCBB0]/12 pt-5">
+            <div className="mt-7 space-y-4 border-t border-[#8fb8e8]/12 pt-5">
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => navigate('/silicon')}
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#368363] px-6 py-2.5 text-xs font-semibold text-[#F0F2E9] shadow-[0_12px_28px_-10px_rgba(54,131,99,0.7)] transition-all hover:bg-[#3f9672]"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#2563eb] px-6 py-2.5 text-xs font-semibold text-[#f1f5fb] shadow-[0_12px_28px_-10px_rgba(37,99,235,0.7)] transition-all hover:bg-[#3f9672]"
                 >
                   <Cpu className="h-3.5 w-3.5" />
                   <span>Launch 3D GPU Lab</span>
@@ -139,7 +139,7 @@ export function SiliconSection() {
                   href="https://coder0010-cmd.github.io/silicon-universe/"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/35 bg-[#112D25]/80 px-5 py-2.5 text-xs font-medium text-[#F0F2E9] transition-colors hover:border-[#C5AA78]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/35 bg-[#0f1a30]/80 px-5 py-2.5 text-xs font-medium text-[#f1f5fb] transition-colors hover:border-[#C5AA78]"
                 >
                   <span>Standalone Link</span>
                   <ExternalLink className="h-3.5 w-3.5 text-[#C5AA78]" />
@@ -147,14 +147,14 @@ export function SiliconSection() {
                 <button
                   type="button"
                   onClick={() => openAxiom('Explain NVIDIA AD102 SM and Silicon Universe')}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#9BCBB0]/25 bg-[#081A16] px-4 py-2.5 text-xs font-medium text-[#C5AA78] transition-colors hover:border-[#C5AA78]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#8fb8e8]/25 bg-[#060b16] px-4 py-2.5 text-xs font-medium text-[#C5AA78] transition-colors hover:border-[#C5AA78]"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Ask AXIOM</span>
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10px] text-[#A5B5AA]">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-[10px] text-[#94a5bd]">
                 <span>SILICON UNIVERSE · CREATED BY ABHISHEK</span>
                 <span className="text-[#C5AA78]">CC 8.9 · 76.3B TRANSISTORS</span>
               </div>
