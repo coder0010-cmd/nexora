@@ -1,45 +1,49 @@
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
-  Bot,
+  Compass,
   FolderGit2,
+  GitCompare,
+  Layers,
+  Play,
   RefreshCw,
+  ScanLine,
   Send,
-  Sparkles,
   X,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from '../../context/useRouter';
-import {
-  askAxiom,
-  type AxiomActionLink,
-} from '../../data/axiomEngine';
+import { useWorkspace, type FocusedEntity } from '../../context/useWorkspace';
+import { askAxiom, type AxiomActionLink } from '../../data/axiomEngine';
 import {
   CURATED_PUBLIC_PROJECTS,
   GITHUB_OWNER,
   syncPublicGitHubProjects,
   type PublicGitHubProject,
 } from '../../data/githubProjects';
+import { CHIP_LAYERS, GUIDED_TOUR_STEPS } from '../../lib/chipSpecs';
+import { playClick } from '../../lib/soundEngine';
 
-interface ChatMessage {
+interface InspectorEntry {
   id: string;
   role: 'user' | 'axiom';
   text: string;
-  mode?: 'local-engine' | 'scar-terminal';
-  model?: string;
-  note?: string;
+  title?: string;
+  meta?: string;
+  card?: {
+    eyebrow: string;
+    heading: string;
+    summary: string;
+    specs?: Array<{ label: string; value: string }>;
+    tags?: string[];
+  };
+  comparePair?: [PublicGitHubProject, PublicGitHubProject];
+  stateChanges?: string[];
   actions?: AxiomActionLink[];
 }
 
-const SUGGESTED_PROMPTS = [
-  'Tell me about AETHER-X',
-  'Tell me about Tokamak Fusion Reactor',
-  'Open DNA mutation simulator',
-  'Show all GitHub projects',
-  'Who built NEXORA & HELIX?',
-];
-
 function renderFormattedText(text: string) {
-  // Safe React JSX rendering (zero dangerouslySetInnerHTML to prevent XSS)
   return text.split('\n').map((line, lineIdx) => {
     const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
     return (
@@ -56,7 +60,7 @@ function renderFormattedText(text: string) {
             return (
               <code
                 key={pIdx}
-                className="rounded bg-[#081A16] px-1.5 py-0.5 font-mono-tech text-[11px] text-[#9BCBB0]"
+                className="rounded bg-[#081A16] px-1.5 py-0.5 font-mono-tech text-[10.5px] text-[#9BCBB0]"
               >
                 {part.slice(1, -1)}
               </code>
@@ -69,33 +73,73 @@ function renderFormattedText(text: string) {
   });
 }
 
+function formatSectionLabel(sectionId: string): string {
+  switch (sectionId) {
+    case 'hero-core':
+      return 'Hero · N1 3D Processor';
+    case 'platform-topology':
+      return 'Platform Bus Topology';
+    case 'featured-builds':
+      return 'Live Lab Showcase';
+    case 'lab-index':
+      return 'Lab Directory & Philosophy';
+    default:
+      return sectionId.replace(/-/g, ' ');
+  }
+}
+
 export function AxiomConsoleModal() {
-  const { axiomOpen, axiomInitialPrompt, openAxiom, closeAxiom, navigate } = useRouter();
-  const [tab, setTab] = useState<'chat' | 'github'>('chat');
+  const { axiomOpen, axiomInitialPrompt, closeAxiom, navigate, route } = useRouter();
+  const {
+    xrayMode,
+    setXrayMode,
+    toggleXrayMode,
+    chipExplodeOverride,
+    setChipExplodeOverride,
+    activeChipLayer,
+    selectChipLayer,
+    activeSection,
+    focusedEntity,
+    tourActive,
+    tourStep,
+    startTour,
+    stopTour,
+    goToTourStep,
+  } = useWorkspace();
+
+  const [tab, setTab] = useState<'inspector' | 'context' | 'github'>('inspector');
   const [projects, setProjects] = useState<PublicGitHubProject[]>(CURATED_PUBLIC_PROJECTS);
   const [isLiveSynced, setIsLiveSynced] = useState(false);
   const [syncing, setSyncing] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([
+  const [input, setInput] = useState('');
+  const [sending, setSending] = useState(false);
+  const [entries, setEntries] = useState<InspectorEntry[]>([
     {
       id: 'welcome',
       role: 'axiom',
-      mode: 'local-engine',
-      text: 'Welcome to **AXIOM**, the lab intelligence inside **NEXORA** (created by **Abhishek**).\n\nI stay synced with Abhishek’s public GitHub projects — including **AETHER-X**, **SILICON UNIVERSE**, **Tokamak Fusion Reactor** (Concept by Harsh), **HELIX 3D DNA Lab** (Idea by Ved), and **PROJECT COSMOS**. Ask anything or jump directly to a module.',
+      title: 'Live Engineering Inspector',
+      meta: 'Context-Synced',
+      text: 'I stay aware of the page, section, 3D chip layer, and project you have open. Ask **"What is open right now?"**, click any part on the page, or trigger a live mode below.',
       actions: [
-        {
-          label: 'Live Tokamak Reactor',
-          externalUrl: 'https://coder0010-cmd.github.io/tokamak-fusion-reactor/',
-        },
-        { label: 'AI in Biology (HELIX)', route: '/bio-ai' },
+        { label: 'Silicon Universe', route: '/silicon' },
+        { label: 'HELIX Bio-AI', route: '/bio-ai' },
+        { label: 'AETHER-X Studio', route: '/aether-x' },
       ],
     },
   ]);
-  const [input, setInput] = useState('');
-  const [sending, setSending] = useState(false);
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
   const handledPromptRef = useRef('');
   const requestControllerRef = useRef<AbortController | null>(null);
+
+  const liveContextTitle = useMemo(() => {
+    if (focusedEntity) return focusedEntity.label;
+    const pageName =
+      route.basePath === '/'
+        ? 'Home'
+        : route.basePath.slice(1).replace(/-/g, ' ').toUpperCase();
+    return `${pageName} · ${formatSectionLabel(activeSection)}`;
+  }, [activeSection, focusedEntity, route.basePath]);
 
   const runSync = async (force = false) => {
     setSyncing(true);
@@ -122,384 +166,792 @@ export function AxiomConsoleModal() {
   }, [axiomOpen]);
 
   useEffect(() => {
-    if (!sending) return;
-    const id = window.setInterval(() => {
-      setElapsedSeconds((prev) => prev + 1);
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [sending]);
+    scrollEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [entries, sending, tab]);
 
-  const sendMessage = async (rawPrompt: string) => {
-    const prompt = rawPrompt.trim();
-    if (!prompt || sending) return;
+  const buildCurrentEntityCard = (entity: FocusedEntity | null) => {
+    if (entity) {
+      return {
+        eyebrow: entity.code ?? entity.kind.toUpperCase(),
+        heading: entity.label,
+        summary: entity.summary,
+        specs: entity.specs,
+        tags: entity.tags,
+      };
+    }
+    const pageLabel =
+      route.basePath === '/' ? 'Home Stage' : route.basePath.slice(1).toUpperCase();
+    return {
+      eyebrow: `ACTIVE VIEW · ${xrayMode ? 'X-RAY CAD' : 'OBSIDIAN'}`,
+      heading: `${pageLabel} — ${formatSectionLabel(activeSection)}`,
+      summary:
+        activeSection === 'hero-core'
+          ? 'You are viewing the interactive Three.js exploded N1 processor. Drag to orbit, click any layer badge (IHS LID, N1 DIE, BUS, BGA), or switch to X-Ray Blueprint.'
+          : activeSection === 'platform-topology'
+            ? 'You are viewing the NEXORA Core Bus schematic linking AI Lab, Silicon Universe, HELIX Bio-AI, AETHER-X, Tools, and Research.'
+            : activeSection === 'featured-builds'
+              ? 'You are viewing the curated live interactive labs showcase. Click Ask AXIOM on any card to inspect its architecture.'
+              : 'You are viewing the compact Lab Directory & Philosophy strip.',
+      specs: [
+        { label: 'Route', value: route.fullPath },
+        { label: 'Render Mode', value: xrayMode ? 'X-Ray CAD' : 'Obsidian Glass' },
+        {
+          label: 'Chip Layer',
+          value: activeChipLayer ? activeChipLayer.toUpperCase() : 'None selected',
+        },
+        { label: 'Synced Repos', value: `${projects.length} public` },
+      ],
+    };
+  };
 
-    const userMsg: ChatMessage = {
+  const handleLocalControlOrContext = (raw: string): InspectorEntry | null => {
+    const q = raw.trim().toLowerCase();
+    const id = `ax-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+
+    // 1. Live Context Query ("what's open", "abhi maine kya khola hai", "explain this")
+    if (
+      q.includes('what is open') ||
+      q.includes("what's open") ||
+      q.includes('kya khola') ||
+      q.includes('abhi maine') ||
+      q.includes('this view') ||
+      q.includes('explain this') ||
+      q.includes('current view') ||
+      q.includes('where am i') ||
+      q.includes('selected')
+    ) {
+      const card = buildCurrentEntityCard(focusedEntity);
+      return {
+        id,
+        role: 'axiom',
+        title: 'Live Context Snapshot',
+        meta: 'Synced State',
+        text: focusedEntity
+          ? `Currently focused on **${focusedEntity.label}**. Here is its live engineering breakdown:`
+          : `You are on **${route.fullPath}** viewing **${formatSectionLabel(activeSection)}**.`,
+        card,
+        actions: focusedEntity?.route
+          ? [{ label: 'Open Module', route: focusedEntity.route }]
+          : [{ label: 'Start Guided Tour', route: '/' }],
+      };
+    }
+
+    // 2. X-Ray Blueprint toggle
+    if (q.includes('x-ray') || q.includes('xray') || q.includes('blueprint') || q.includes('wireframe')) {
+      const turnOff = q.includes('off') || q.includes('disable') || q.includes('band') || q.includes('exit');
+      const turnOn = q.includes('on') || q.includes('enable') || q.includes('chalu') || q.includes('activate');
+      const next = turnOff ? false : turnOn ? true : !xrayMode;
+      setXrayMode(next);
+      return {
+        id,
+        role: 'axiom',
+        title: next ? 'X-Ray CAD Blueprint Active' : 'Obsidian Render Restored',
+        meta: 'Live View Updated',
+        text: next
+          ? 'Switched the entire platform and the **3D N1 Processor** into CAD wireframe blueprint mode with live module tags.'
+          : 'Returned the platform and **3D N1 Processor** to the obsidian & champagne-gold finish.',
+        stateChanges: [`X-Ray Mode → ${next ? 'ON' : 'OFF'}`],
+      };
+    }
+
+    // 3. Chip Layer Inspection (IHS, Die, Bus, BGA)
+    const matchedLayer = CHIP_LAYERS.find(
+      (l) =>
+        q.includes(l.id) ||
+        q.includes(l.name.toLowerCase()) ||
+        (l.id === 'die' && (q.includes('hbm') || q.includes('chiplet'))) ||
+        (l.id === 'bga' && (q.includes('pin') || q.includes('substrate'))) ||
+        (l.id === 'ihs' && (q.includes('lid') || q.includes('heatspreader'))),
+    );
+    if (matchedLayer && (q.includes('inspect') || q.includes('show') || q.includes('layer') || q.includes('dikhao') || q.includes('explain') || q.length < 22)) {
+      if (route.basePath !== '/') navigate('/');
+      setChipExplodeOverride(matchedLayer.explodeTarget);
+      selectChipLayer(matchedLayer.id, true);
+      return {
+        id,
+        role: 'axiom',
+        title: `Layer ${matchedLayer.code} · ${matchedLayer.name}`,
+        meta: '3D Focus Synced',
+        text: `Separated the **N1 Core** and highlighted **${matchedLayer.name}**.`,
+        card: {
+          eyebrow: `N1 // LAYER ${matchedLayer.code}`,
+          heading: `${matchedLayer.name} — ${matchedLayer.role}`,
+          summary: matchedLayer.summary,
+          specs: matchedLayer.specs,
+          tags: ['3D Silicon', matchedLayer.name],
+        },
+        stateChanges: [
+          `N1 Explode → ${Math.round(matchedLayer.explodeTarget * 100)}%`,
+          `Active Layer → ${matchedLayer.name}`,
+        ],
+        actions: [{ label: matchedLayer.linkedLabel, route: matchedLayer.linkedRoute }],
+      };
+    }
+
+    // 4. Explode / Assemble Chip
+    if (q.includes('explode') || q.includes('assemble') || q.includes('open chip') || q.includes('separate layer')) {
+      const assemble = q.includes('assemble') || q.includes('close') || q.includes('band');
+      if (route.basePath !== '/') navigate('/');
+      setChipExplodeOverride(assemble ? 0 : 0.96);
+      return {
+        id,
+        role: 'axiom',
+        title: assemble ? 'N1 Core Assembled' : 'N1 Core Exploded',
+        meta: '3D Synced',
+        text: assemble
+          ? 'Collapsed all 4 physical layers back into the sealed **N1 Titanium Package**.'
+          : 'Separated **IHS Lid**, **N1 Die**, **RDL Bus**, and **BGA Substrate** for inspection.',
+        stateChanges: [`N1 Explode → ${assemble ? '0%' : '96%'}`],
+      };
+    }
+
+    // 5. Guided Tour
+    if (q.includes('tour') || q.includes('walkthrough') || q.includes('walk me through')) {
+      startTour();
+      return {
+        id,
+        role: 'axiom',
+        title: 'Guided Tour Started',
+        meta: '01 / 04',
+        text: 'Use the **Tour bar** above to step through the Exploded N1 Chip, X-Ray Blueprint, Bus Topology, and Live Builds.',
+        stateChanges: ['Tour → Step 01 / 04'],
+      };
+    }
+
+    // 6. Compare Projects (structured side-by-side card)
+    if (q.includes('compare')) {
+      const pick = (needle: string) =>
+        projects.find(
+          (p) =>
+            p.name.toLowerCase().includes(needle) ||
+            p.title.toLowerCase().includes(needle),
+        );
+      const first =
+        (q.includes('tokamak') && pick('tokamak')) ||
+        (q.includes('helix') && pick('helix')) ||
+        (q.includes('cosmos') && pick('cosmos')) ||
+        pick('aether') ||
+        projects[0];
+      const second =
+        (q.includes('silicon') && pick('silicon')) ||
+        (q.includes('cosmos') && first.name !== 'cosmos' && pick('cosmos')) ||
+        (q.includes('helix') && first.name !== 'helix' && pick('helix')) ||
+        (q.includes('tokamak') && first.name !== 'tokamak' && pick('tokamak')) ||
+        projects.find((p) => p.name !== first.name) ||
+        projects[1];
+
+      if (first && second) {
+        return {
+          id,
+          role: 'axiom',
+          title: 'Architecture Comparison',
+          meta: 'Public GitHub Index',
+          text: `Side-by-side comparison synced from \`${GITHUB_OWNER}\`:`,
+          comparePair: [first, second],
+          actions: [
+            ...(first.liveUrl ? [{ label: `Open ${first.name}`, externalUrl: first.liveUrl }] : []),
+            ...(second.liveUrl ? [{ label: `Open ${second.name}`, externalUrl: second.liveUrl }] : []),
+          ],
+        };
+      }
+    }
+
+    return null;
+  };
+
+  const handleSend = async (rawMessage: string) => {
+    const text = rawMessage.trim();
+    if (!text || sending) return;
+    playClick();
+
+    setTab('inspector');
+    setInput('');
+
+    const userEntry: InspectorEntry = {
       id: `u-${Date.now()}`,
       role: 'user',
-      text: prompt,
+      text,
     };
+    setEntries((prev) => [...prev, userEntry]);
 
-    const historyTurns = messages
-      .filter((m) => m.id !== 'welcome')
-      .slice(-6)
-      .map((m) => ({
-        role: (m.role === 'user' ? 'user' : 'model') as 'user' | 'model',
-        text: m.text.slice(0, 600),
-      }));
+    // First handle live site control / context inspection / comparison cards instantaneously
+    const instant = handleLocalControlOrContext(text);
+    if (instant) {
+      setEntries((prev) => [...prev, instant]);
+      return;
+    }
 
-    requestControllerRef.current?.abort();
+    setSending(true);
     const controller = new AbortController();
     requestControllerRef.current = controller;
 
-    setTab('chat');
-    setMessages((prev) => [...prev, userMsg]);
-    setInput('');
-    setElapsedSeconds(0);
-    setSending(true);
-
-    const reply = await askAxiom(prompt, projects, historyTurns, {
-      signal: controller.signal,
-    });
-
-    if (requestControllerRef.current === controller) {
-      requestControllerRef.current = null;
+    try {
+      const history = entries.slice(-6).map((e) => ({
+        role: e.role === 'user' ? ('user' as const) : ('model' as const),
+        text: e.text,
+      }));
+      const reply = await askAxiom(text, projects, history, {
+        signal: controller.signal,
+      });
+      setEntries((prev) => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: 'axiom',
+          title: reply.mode === 'scar-terminal' ? 'Verified Response' : 'Index Synthesis',
+          meta: reply.model ? reply.model : 'NEXORA Index',
+          text: reply.text,
+          actions: reply.actions,
+        },
+      ]);
+    } finally {
+      if (requestControllerRef.current === controller) {
+        requestControllerRef.current = null;
+      }
+      setSending(false);
     }
-
-    const botMsg: ChatMessage = {
-      id: `a-${Date.now()}`,
-      role: 'axiom',
-      text: reply.text,
-      mode: reply.mode,
-      model: reply.model,
-      note: reply.note,
-      actions: reply.actions,
-    };
-
-    setMessages((prev) => [...prev, botMsg]);
-    setSending(false);
   };
 
   useEffect(() => {
-    if (
-      axiomOpen &&
-      axiomInitialPrompt &&
-      axiomInitialPrompt !== handledPromptRef.current
-    ) {
-      handledPromptRef.current = axiomInitialPrompt;
-      void sendMessage(axiomInitialPrompt);
-    }
     if (!axiomOpen) {
       handledPromptRef.current = '';
+      return;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [axiomOpen, axiomInitialPrompt]);
+    const prompt = axiomInitialPrompt.trim();
+    if (prompt && handledPromptRef.current !== prompt) {
+      handledPromptRef.current = prompt;
+      const t = window.setTimeout(() => {
+        void handleSend(prompt);
+      }, 60);
+      return () => window.clearTimeout(t);
+    }
+  });
 
-  useEffect(() => {
-    scrollEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, sending]);
+  if (!axiomOpen) return null;
+
+  const currentTour = GUIDED_TOUR_STEPS[tourStep];
 
   return (
-    <>
-      {/* Persistent Sleek Floating Launcher Button */}
-      {!axiomOpen && (
+    <aside
+      role="complementary"
+      aria-label="AXIOM Live Engineering Inspector"
+      className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[430px] flex-col border-l border-[#9BCBB0]/20 bg-[#061512]/90 shadow-[-32px_0_90px_-20px_rgba(0,0,0,0.88)] backdrop-blur-2xl"
+    >
+      {/* Header with minimal Living Core Ring */}
+      <div className="flex items-center justify-between gap-3 border-b border-[#9BCBB0]/14 px-5 py-4">
+        <div className="flex items-center gap-3">
+          {/* Quiet precision Living Core Ring */}
+          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center">
+            <span
+              className={`absolute inset-0 rounded-full border border-[#C5AA78]/55 border-t-transparent ${
+                sending ? 'nx-core-spin-fast' : 'nx-core-spin'
+              }`}
+            />
+            <span className="nx-core-breath h-3.5 w-3.5 rounded-full bg-[radial-gradient(circle,#C5AA78_0%,#368363_62%,transparent_100%)] shadow-[0_0_14px_rgba(197,170,120,0.55)]" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-display text-sm font-semibold tracking-[0.06em] text-[#F0F2E9]">
+                AXIOM
+              </span>
+              <span className="rounded border border-[#C5AA78]/30 bg-[#112D25]/80 px-1.5 py-0.5 font-mono-tech text-[8.5px] tracking-[0.14em] text-[#C5AA78] uppercase">
+                Live Inspector
+              </span>
+            </div>
+            <p className="font-mono-tech text-[9.5px] text-[#9BCBB0]/80">
+              {sending ? 'Analyzing context...' : 'Context-aware · Zero clutter'}
+            </p>
+          </div>
+        </div>
         <button
           type="button"
-          onClick={() => openAxiom()}
-          aria-label="Open AXIOM AI Assistant"
-          className="group fixed right-4 bottom-4 z-40 inline-flex items-center gap-2.5 rounded-full border border-[#C5AA78]/50 bg-[#0D211B]/95 px-4 py-2.5 text-xs font-semibold text-[#F0F2E9] shadow-[0_18px_45px_-12px_rgba(0,0,0,0.9)] backdrop-blur-md transition-all hover:scale-[1.03] hover:border-[#C5AA78] hover:bg-[#19382D] sm:right-6 sm:bottom-6"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="h-2 w-2 rounded-full bg-[#9BCBB0]" />
-          </span>
-          <Sparkles className="h-3.5 w-3.5 text-[#C5AA78]" />
-          <span className="tracking-[0.06em]">ASK AXIOM</span>
-        </button>
-      )}
-
-      {/* Modal Console */}
-      {axiomOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="AXIOM AI Intelligence Console"
-          className="fixed inset-0 z-50 flex items-end justify-center bg-[#040D0B]/80 p-2 backdrop-blur-md sm:items-center sm:p-5"
           onClick={closeAxiom}
+          aria-label="Close AXIOM Inspector"
+          className="rounded-lg border border-[#9BCBB0]/16 bg-[#0D211B]/70 p-1.5 text-[#A5B5AA] transition hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
         >
-          <div
-            className="flex h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#9BCBB0]/25 bg-[#0D211B] shadow-[0_40px_110px_-20px_rgba(0,0,0,0.95)] sm:h-[82vh]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#9BCBB0]/14 bg-[#081A16]/90 px-4 py-3.5 sm:px-6">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#C5AA78]/45 bg-[#112D25]">
-                  <Bot className="h-4 w-4 text-[#C5AA78]" />
-                </div>
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-display text-sm font-bold tracking-[0.16em] text-[#F0F2E9] uppercase">
-                      AXIOM
-                    </h2>
-                    <span className="rounded-full border border-[#368363]/45 bg-[#112D25] px-2 py-0.5 font-mono-tech text-[9px] text-[#9BCBB0]">
-                      SCAR TERMINAL
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-[#A5B5AA]">
-                    NEXORA Lab Intelligence · Auto-synced with {projects.length} public GitHub repos
-                  </p>
-                </div>
-              </div>
+          <X className="h-4 w-4" />
+        </button>
+      </div>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => void runSync(true)}
-                  title="Sync public GitHub projects"
-                  className="inline-flex items-center gap-1 rounded-xl border border-[#9BCBB0]/18 bg-[#112D25] px-2.5 py-1.5 font-mono-tech text-[10px] text-[#9BCBB0] hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
-                >
-                  <RefreshCw className={`h-3 w-3 ${syncing ? 'animate-spin' : ''}`} />
-                  <span className="hidden sm:inline">
-                    {isLiveSynced ? 'Live' : 'Sync'}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={closeAxiom}
-                  aria-label="Close AXIOM console"
-                  className="rounded-xl border border-[#9BCBB0]/18 bg-[#112D25] p-1.5 text-[#A5B5AA] hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+      {/* Live Context Strip */}
+      <div className="border-b border-[#9BCBB0]/12 bg-[#081A16]/72 px-5 py-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="font-mono-tech text-[8.5px] tracking-[0.16em] text-[#C5AA78] uppercase">
+              Live Context
             </div>
+            <div className="truncate text-xs font-medium text-[#F0F2E9]">
+              {liveContextTitle}
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleXrayMode}
+              title="Toggle X-Ray CAD Blueprint"
+              className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono-tech text-[9px] uppercase transition ${
+                xrayMode
+                  ? 'border-[#C5AA78]/65 bg-[#C5AA78]/15 text-[#C5AA78]'
+                  : 'border-[#9BCBB0]/16 text-[#A5B5AA] hover:border-[#C5AA78]/40 hover:text-[#F0F2E9]'
+              }`}
+            >
+              <ScanLine className="h-3 w-3" />
+              CAD
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSend("What's open right now?")}
+              className="rounded-md border border-[#9BCBB0]/18 bg-[#112D25]/70 px-2 py-1 font-mono-tech text-[9px] text-[#9BCBB0] uppercase transition hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
+            >
+              Inspect
+            </button>
+          </div>
+        </div>
+      </div>
 
-            {/* Tab Bar */}
-            <div className="flex gap-1 border-b border-[#9BCBB0]/12 bg-[#081A16]/55 px-4 py-2 sm:px-6">
-              {(
-                [
-                  ['chat', 'Ask AXIOM', Sparkles],
-                  ['github', `GitHub Projects (${projects.length})`, FolderGit2],
-                ] as const
-              ).map(([id, label, Icon]) => (
+      {/* Guided Tour Active Banner */}
+      {tourActive && currentTour && (
+        <div className="border-b border-[#C5AA78]/30 bg-[#112D25]/85 px-5 py-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[#C5AA78]">
+              GUIDED TOUR · {currentTour.code}
+            </span>
+            <button
+              type="button"
+              onClick={stopTour}
+              className="font-mono-tech text-[9.5px] text-[#A5B5AA] hover:text-[#F0F2E9]"
+            >
+              Exit
+            </button>
+          </div>
+          <div className="mt-1 font-display text-sm font-semibold text-[#F0F2E9]">
+            {currentTour.title}
+          </div>
+          <p className="mt-1 text-[11.5px] leading-relaxed text-[#A5B5AA]">
+            {currentTour.summary}
+          </p>
+          <div className="mt-2.5 flex items-center justify-between gap-2">
+            <div className="flex gap-1">
+              {GUIDED_TOUR_STEPS.map((s, idx) => (
                 <button
-                  key={id}
+                  key={s.id}
                   type="button"
-                  onClick={() => setTab(id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
-                    tab === id
-                      ? 'bg-[#19382D] text-[#F0F2E9] border border-[#C5AA78]/40'
-                      : 'text-[#A5B5AA] hover:text-[#F0F2E9]'
+                  onClick={() => goToTourStep(idx)}
+                  aria-label={`Tour step ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all ${
+                    idx === tourStep ? 'w-6 bg-[#C5AA78]' : 'w-2 bg-[#9BCBB0]/25'
                   }`}
-                >
-                  <Icon className="h-3.5 w-3.5 text-[#C5AA78]" />
-                  <span>{label}</span>
-                </button>
+                />
               ))}
             </div>
-
-            {/* Tab Content */}
-            {tab === 'chat' && (
-              <>
-                <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-6">
-                  {messages.map((msg) => (
-                    <div
-                      key={msg.id}
-                      className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                    >
-                      <div
-                        className={`max-w-[90%] rounded-2xl border px-4 py-3 text-xs leading-relaxed sm:max-w-[82%] sm:text-[13px] ${
-                          msg.role === 'user'
-                            ? 'border-[#368363]/55 bg-[#19382D] text-[#F0F2E9]'
-                            : 'border-[#9BCBB0]/14 bg-[#081A16]/85 text-[#A5B5AA]'
-                        }`}
-                      >
-                        {msg.role === 'axiom' && (
-                          <div className="mb-1.5 flex items-center justify-between gap-2 font-mono-tech text-[9px] tracking-[0.14em] text-[#C5AA78] uppercase">
-                            <span>AXIOM</span>
-                            <span className="text-[#9BCBB0]/80">
-                              {msg.mode === 'scar-terminal'
-                                ? 'SCAR TERMINAL'
-                                : 'LOCAL VERIFIED ENGINE'}
-                            </span>
-                          </div>
-                        )}
-                        {msg.note && (
-                          <div className="mb-2 rounded-lg border border-[#C5AA78]/25 bg-[#112D25]/70 px-2.5 py-1 font-mono-tech text-[10px] text-[#C5AA78]">
-                            {msg.note}
-                          </div>
-                        )}
-                        {renderFormattedText(msg.text)}
-
-                        {msg.actions && msg.actions.length > 0 && (
-                          <div className="mt-3 flex flex-wrap gap-2 border-t border-[#9BCBB0]/12 pt-2.5">
-                            {msg.actions.map((act) =>
-                              act.externalUrl ? (
-                                <a
-                                  key={act.label}
-                                  href={act.externalUrl}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="inline-flex items-center gap-1 rounded-full border border-[#C5AA78]/40 bg-[#112D25] px-3 py-1 text-[11px] font-medium text-[#C5AA78] hover:border-[#C5AA78] hover:text-[#F0F2E9]"
-                                >
-                                  <span>{act.label}</span>
-                                  <ArrowUpRight className="h-3 w-3" />
-                                </a>
-                              ) : (
-                                <button
-                                  key={act.label}
-                                  type="button"
-                                  onClick={() => act.route && navigate(act.route)}
-                                  className="inline-flex items-center gap-1 rounded-full border border-[#368363]/50 bg-[#112D25] px-3 py-1 text-[11px] font-medium text-[#9BCBB0] hover:bg-[#19382D] hover:text-[#F0F2E9]"
-                                >
-                                  <span>{act.label}</span>
-                                  <ArrowUpRight className="h-3 w-3" />
-                                </button>
-                              ),
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                  {sending && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#9BCBB0]/14 bg-[#081A16]/75 px-4 py-2.5 text-xs font-mono-tech text-[#9BCBB0]">
-                      <div className="flex items-center gap-2.5">
-                        <span className="inline-flex items-center gap-1">
-                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C5AA78]" />
-                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#9BCBB0] [animation-delay:150ms]" />
-                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#368363] [animation-delay:300ms]" />
-                        </span>
-                        <span>
-                          AXIOM is thinking{elapsedSeconds > 0 ? ` (${elapsedSeconds}s)` : '...'}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => requestControllerRef.current?.abort()}
-                        className="rounded-lg border border-[#9BCBB0]/20 bg-[#112D25] px-2 py-0.5 text-[10px] text-[#A5B5AA] hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
-                      >
-                        Instant Local
-                      </button>
-                    </div>
-                  )}
-                  <div ref={scrollEndRef} />
-                </div>
-
-                {/* Suggested Quick Chips */}
-                <div className="flex gap-1.5 overflow-x-auto border-t border-[#9BCBB0]/10 bg-[#081A16]/55 px-4 py-2 sm:px-6">
-                  {SUGGESTED_PROMPTS.map((prompt) => (
-                    <button
-                      key={prompt}
-                      type="button"
-                      onClick={() => void sendMessage(prompt)}
-                      className="shrink-0 rounded-full border border-[#9BCBB0]/16 bg-[#112D25]/70 px-3 py-1 text-[11px] text-[#A5B5AA] transition-colors hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
-                    >
-                      {prompt}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Composer */}
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    void sendMessage(input);
-                  }}
-                  className="flex items-center gap-2 border-t border-[#9BCBB0]/14 bg-[#081A16]/90 px-4 py-3 sm:px-6"
-                >
-                  <input
-                    type="text"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask about Tokamak, DNA/HELIX, COSMOS, or navigate..."
-                    className="flex-1 rounded-xl border border-[#9BCBB0]/20 bg-[#0D211B] px-3.5 py-2.5 text-xs text-[#F0F2E9] placeholder-[#A5B5AA]/60 focus:border-[#C5AA78] focus:outline-none sm:text-sm"
-                  />
-                  <button
-                    type="submit"
-                    disabled={sending || !input.trim()}
-                    aria-label="Send message to AXIOM"
-                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#368363] px-4 text-xs font-semibold text-[#F0F2E9] transition-colors hover:bg-[#3f9672] disabled:opacity-45"
-                  >
-                    <Send className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">Send</span>
-                  </button>
-                </form>
-              </>
-            )}
-
-            {tab === 'github' && (
-              <div className="flex-1 space-y-3 overflow-y-auto p-4 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#368363]/35 bg-[#081A16]/80 px-3.5 py-2.5 text-xs">
-                  <span className="text-[#A5B5AA]">
-                    Source: <code className="text-[#9BCBB0]">github.com/{GITHUB_OWNER}</code> (public repositories only — private repos are never read).
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => void runSync(true)}
-                    className="font-mono-tech text-[11px] text-[#C5AA78] hover:underline"
-                  >
-                    {syncing ? 'Syncing...' : 'Refresh Now'}
-                  </button>
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {projects.map((proj) => (
-                    <div
-                      key={proj.name}
-                      className="flex flex-col justify-between rounded-2xl border border-[#9BCBB0]/14 bg-[#081A16]/85 p-4"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono-tech text-[10px] text-[#C5AA78]">
-                            {proj.language ?? 'Project'}
-                          </span>
-                          <span className="rounded border border-[#9BCBB0]/16 bg-[#112D25] px-1.5 py-0.5 font-mono-tech text-[9px] text-[#9BCBB0]">
-                            {proj.source === 'live-github-sync' ? 'LIVE SYNC' : 'INDEXED'}
-                          </span>
-                        </div>
-                        <h3 className="mt-1.5 font-display text-sm font-semibold text-[#F0F2E9]">
-                          {proj.title}
-                        </h3>
-                        <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-[#A5B5AA]">
-                          {proj.description}
-                        </p>
-                        {proj.credits && (
-                          <p className="mt-2 font-mono-tech text-[10px] text-[#9BCBB0]">
-                            {proj.credits}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="mt-4 flex flex-wrap gap-2 border-t border-[#9BCBB0]/10 pt-3">
-                        {proj.liveUrl && (
-                          <a
-                            href={proj.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 rounded-full bg-[#368363] px-3 py-1 text-[11px] font-semibold text-[#F0F2E9] hover:bg-[#3f9672]"
-                          >
-                            <span>Live Demo</span>
-                            <ArrowUpRight className="h-3 w-3" />
-                          </a>
-                        )}
-                        <a
-                          href={proj.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full border border-[#9BCBB0]/20 bg-[#112D25] px-3 py-1 text-[11px] text-[#F0F2E9] hover:border-[#C5AA78]"
-                        >
-                          <span>Repo</span>
-                          <ArrowUpRight className="h-3 w-3" />
-                        </a>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={tourStep === 0}
+                onClick={() => goToTourStep(tourStep - 1)}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#9BCBB0]/18 text-[#F0F2E9] disabled:opacity-35"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  tourStep < GUIDED_TOUR_STEPS.length - 1
+                    ? goToTourStep(tourStep + 1)
+                    : stopTour()
+                }
+                className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#368363] px-2.5 text-[11px] font-medium text-[#F0F2E9] hover:bg-[#3e9671]"
+              >
+                <span>{tourStep < GUIDED_TOUR_STEPS.length - 1 ? 'Next' : 'Finish'}</span>
+                <ArrowRight className="h-3 w-3" />
+              </button>
+            </div>
           </div>
         </div>
       )}
-    </>
+
+      {/* Segmented Tabs */}
+      <div className="grid grid-cols-3 gap-1 border-b border-[#9BCBB0]/12 px-5 py-2">
+        {(
+          [
+            { id: 'inspector', label: 'Inspector' },
+            { id: 'context', label: 'Layers' },
+            { id: 'github', label: 'GitHub' },
+          ] as const
+        ).map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setTab(t.id)}
+            className={`rounded-lg py-1.5 font-mono-tech text-[10px] tracking-[0.12em] uppercase transition ${
+              tab === t.id
+                ? 'border border-[#C5AA78]/35 bg-[#19382D]/85 text-[#F0F2E9]'
+                : 'border border-transparent text-[#A5B5AA] hover:text-[#F0F2E9]'
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Main Content Area */}
+      <div className="flex-1 overflow-y-auto px-5 py-4">
+        {tab === 'inspector' && (
+          <div className="space-y-4">
+            {/* Natural English Action Chips */}
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                { label: "What's open?", icon: Compass, q: "What's open right now?" },
+                { label: 'Explode N1', icon: Layers, q: 'Explode the N1 chip' },
+                { label: 'X-Ray CAD', icon: ScanLine, q: 'Toggle X-Ray Blueprint mode' },
+                { label: 'Compare builds', icon: GitCompare, q: 'Compare AETHER-X vs SILICON' },
+                { label: 'Guided tour', icon: Play, q: 'Start guided tour' },
+              ].map((chip) => {
+                const Icon = chip.icon;
+                return (
+                  <button
+                    key={chip.label}
+                    type="button"
+                    onClick={() => void handleSend(chip.q)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#9BCBB0]/18 bg-[#0D211B]/75 px-2.5 py-1 text-[10.5px] text-[#A5B5AA] transition hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
+                  >
+                    <Icon className="h-3 w-3 text-[#C5AA78]" />
+                    <span>{chip.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Structured Engineering Feed */}
+            <div className="space-y-3.5">
+              {entries.map((entry) =>
+                entry.role === 'user' ? (
+                  <div key={entry.id} className="flex justify-end">
+                    <div className="max-w-[85%] rounded-2xl border border-[#C5AA78]/28 bg-[#19382D]/78 px-3.5 py-2 text-[12.5px] text-[#F0F2E9]">
+                      {entry.text}
+                    </div>
+                  </div>
+                ) : (
+                  <div
+                    key={entry.id}
+                    className="rounded-2xl border border-[#9BCBB0]/15 bg-[#0A1D18]/88 p-3.5 shadow-[0_14px_34px_-22px_rgba(0,0,0,0.85)]"
+                  >
+                    {(entry.title || entry.meta) && (
+                      <div className="mb-2 flex items-center justify-between gap-2 border-b border-[#9BCBB0]/10 pb-1.5">
+                        <span className="font-mono-tech text-[9.5px] tracking-[0.14em] text-[#C5AA78] uppercase">
+                          {entry.title ?? 'AXIOM'}
+                        </span>
+                        {entry.meta && (
+                          <span className="font-mono-tech text-[9px] text-[#9BCBB0]/75">
+                            {entry.meta}
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="text-[12.5px] leading-relaxed text-[#A5B5AA]">
+                      {renderFormattedText(entry.text)}
+                    </div>
+
+                    {/* Live State Changes Pills */}
+                    {entry.stateChanges && entry.stateChanges.length > 0 && (
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        {entry.stateChanges.map((sc) => (
+                          <span
+                            key={sc}
+                            className="inline-flex items-center gap-1 rounded-md border border-[#368363]/45 bg-[#112D25]/85 px-2 py-0.5 font-mono-tech text-[9.5px] text-[#9BCBB0]"
+                          >
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#C5AA78]" />
+                            {sc}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Structured Inspector Card */}
+                    {entry.card && (
+                      <div className="mt-3 rounded-xl border border-[#C5AA78]/26 bg-[#071612]/90 p-3">
+                        <div className="font-mono-tech text-[9px] tracking-[0.15em] text-[#C5AA78] uppercase">
+                          {entry.card.eyebrow}
+                        </div>
+                        <div className="mt-0.5 font-display text-sm font-semibold text-[#F0F2E9]">
+                          {entry.card.heading}
+                        </div>
+                        <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#A5B5AA]">
+                          {entry.card.summary}
+                        </p>
+                        {entry.card.specs && entry.card.specs.length > 0 && (
+                          <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+                            {entry.card.specs.map((s) => (
+                              <div
+                                key={s.label}
+                                className="rounded-lg border border-[#9BCBB0]/12 bg-[#0D211B]/70 px-2.5 py-1.5"
+                              >
+                                <div className="font-mono-tech text-[8px] text-[#A5B5AA] uppercase">
+                                  {s.label}
+                                </div>
+                                <div className="mt-0.5 truncate font-mono-tech text-[10px] text-[#F0F2E9]">
+                                  {s.value}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Structured Side-by-Side Comparison Card */}
+                    {entry.comparePair && (
+                      <div className="mt-3 grid grid-cols-2 gap-2">
+                        {entry.comparePair.map((proj) => (
+                          <div
+                            key={proj.name}
+                            className="flex flex-col justify-between rounded-xl border border-[#9BCBB0]/16 bg-[#071612]/90 p-2.5"
+                          >
+                            <div>
+                              <div className="font-mono-tech text-[8.5px] text-[#C5AA78] uppercase">
+                                {proj.language ?? 'Project'}
+                              </div>
+                              <div className="mt-0.5 truncate font-display text-xs font-semibold text-[#F0F2E9]">
+                                {proj.name}
+                              </div>
+                              <p className="mt-1 line-clamp-3 text-[10.5px] leading-relaxed text-[#A5B5AA]">
+                                {proj.description}
+                              </p>
+                            </div>
+                            <div className="mt-2 border-t border-[#9BCBB0]/10 pt-1.5 font-mono-tech text-[8.5px] text-[#9BCBB0]/80">
+                              Updated {proj.updatedAt.slice(0, 10)}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Action Links */}
+                    {entry.actions && entry.actions.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {entry.actions.map((act) =>
+                          act.externalUrl ? (
+                            <a
+                              key={act.label}
+                              href={act.externalUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 rounded-full border border-[#C5AA78]/35 bg-[#112D25]/80 px-2.5 py-1 text-[10.5px] font-medium text-[#F0F2E9] transition hover:border-[#C5AA78]"
+                            >
+                              <span>{act.label}</span>
+                              <ArrowUpRight className="h-3 w-3 text-[#C5AA78]" />
+                            </a>
+                          ) : (
+                            <button
+                              key={act.label}
+                              type="button"
+                              onClick={() => act.route && navigate(act.route)}
+                              className="inline-flex items-center gap-1 rounded-full border border-[#9BCBB0]/22 bg-[#112D25]/80 px-2.5 py-1 text-[10.5px] font-medium text-[#9BCBB0] transition hover:border-[#C5AA78]/50 hover:text-[#F0F2E9]"
+                            >
+                              <span>{act.label}</span>
+                              <ArrowUpRight className="h-3 w-3 text-[#C5AA78]" />
+                            </button>
+                          ),
+                        )}
+                      </div>
+                    )}
+                  </div>
+                ),
+              )}
+
+              {sending && (
+                <div className="rounded-2xl border border-[#9BCBB0]/14 bg-[#0A1D18]/75 px-3.5 py-2.5 font-mono-tech text-[10.5px] text-[#9BCBB0]">
+                  Inspecting live index...
+                </div>
+              )}
+              <div ref={scrollEndRef} />
+            </div>
+          </div>
+        )}
+
+        {tab === 'context' && (
+          <div className="space-y-4">
+            <div className="rounded-2xl border border-[#C5AA78]/26 bg-[#0A1D18]/85 p-4">
+              <div className="font-mono-tech text-[9.5px] tracking-[0.16em] text-[#C5AA78] uppercase">
+                Active Viewport State
+              </div>
+              <div className="mt-2.5 grid grid-cols-2 gap-2">
+                <div className="rounded-lg border border-[#9BCBB0]/12 bg-[#071612] px-3 py-2">
+                  <div className="font-mono-tech text-[8.5px] text-[#A5B5AA] uppercase">
+                    Route
+                  </div>
+                  <div className="mt-0.5 font-mono-tech text-xs text-[#F0F2E9]">
+                    {route.fullPath}
+                  </div>
+                </div>
+                <div className="rounded-lg border border-[#9BCBB0]/12 bg-[#071612] px-3 py-2">
+                  <div className="font-mono-tech text-[8.5px] text-[#A5B5AA] uppercase">
+                    Blueprint
+                  </div>
+                  <div className="mt-0.5 font-mono-tech text-xs text-[#C5AA78]">
+                    {xrayMode ? 'X-RAY ON' : 'OFF'}
+                  </div>
+                </div>
+                <div className="col-span-2 rounded-lg border border-[#9BCBB0]/12 bg-[#071612] px-3 py-2">
+                  <div className="font-mono-tech text-[8.5px] text-[#A5B5AA] uppercase">
+                    Section In View
+                  </div>
+                  <div className="mt-0.5 text-xs text-[#F0F2E9]">
+                    {formatSectionLabel(activeSection)}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <span className="font-mono-tech text-[10px] tracking-[0.15em] text-[#C5AA78] uppercase">
+                  N1 Core Layers
+                </span>
+                {chipExplodeOverride !== null && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setChipExplodeOverride(null);
+                      selectChipLayer(null, false);
+                    }}
+                    className="font-mono-tech text-[9.5px] text-[#9BCBB0] hover:text-[#F0F2E9]"
+                  >
+                    Reset scroll sync
+                  </button>
+                )}
+              </div>
+              <div className="space-y-2">
+                {CHIP_LAYERS.map((layer) => {
+                  const active = activeChipLayer === layer.id;
+                  return (
+                    <button
+                      key={layer.id}
+                      type="button"
+                      onClick={() => {
+                        if (route.basePath !== '/') navigate('/');
+                        setChipExplodeOverride(layer.explodeTarget);
+                        selectChipLayer(layer.id, true);
+                        setTab('inspector');
+                        void handleSend(`Inspect ${layer.name} layer`);
+                      }}
+                      className={`w-full rounded-xl border p-3 text-left transition ${
+                        active
+                          ? 'border-[#C5AA78]/55 bg-[#19382D]/85'
+                          : 'border-[#9BCBB0]/14 bg-[#0A1D18]/75 hover:border-[#C5AA78]/40'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono-tech text-[10px] text-[#C5AA78]">
+                          {layer.code} · {layer.name}
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#A5B5AA]" />
+                      </div>
+                      <div className="mt-0.5 text-xs font-medium text-[#F0F2E9]">
+                        {layer.role}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {tab === 'github' && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.14em] text-[#9BCBB0] uppercase">
+                <FolderGit2 className="h-3.5 w-3.5 text-[#C5AA78]" />
+                <span>
+                  {GITHUB_OWNER} · {isLiveSynced ? 'Live Sync' : 'Snapshot'}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => void runSync(true)}
+                disabled={syncing}
+                className="inline-flex items-center gap-1 rounded-lg border border-[#9BCBB0]/18 px-2 py-1 font-mono-tech text-[9.5px] text-[#A5B5AA] hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]"
+              >
+                <RefreshCw className={`h-3 w-3 ${syncing ? 'animate-spin' : ''}`} />
+                Sync
+              </button>
+            </div>
+
+            {projects.map((p) => (
+              <div
+                key={p.name}
+                className="rounded-xl border border-[#9BCBB0]/14 bg-[#0A1D18]/80 p-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-xs font-semibold text-[#F0F2E9]">
+                    {p.name}
+                  </span>
+                  <span className="font-mono-tech text-[9px] text-[#C5AA78]">
+                    {p.language ?? 'Project'}
+                  </span>
+                </div>
+                <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#A5B5AA]">
+                  {p.description}
+                </p>
+                <div className="mt-2 flex items-center justify-between border-t border-[#9BCBB0]/10 pt-2">
+                  <span className="font-mono-tech text-[9px] text-[#9BCBB0]/75">
+                    {p.updatedAt.slice(0, 10)}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {p.liveUrl && (
+                      <a
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-0.5 font-mono-tech text-[9.5px] text-[#C5AA78] hover:underline"
+                      >
+                        Live <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    )}
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-0.5 font-mono-tech text-[9.5px] text-[#9BCBB0] hover:underline"
+                    >
+                      Repo <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Clean Input Footer */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void handleSend(input);
+        }}
+        className="border-t border-[#9BCBB0]/14 bg-[#061411]/92 p-4"
+      >
+        <div className="flex items-center gap-2 rounded-xl border border-[#9BCBB0]/20 bg-[#0B201A]/90 px-3 py-2 focus-within:border-[#C5AA78]/55">
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ask about what's open, toggle X-Ray, compare..."
+            className="w-full bg-transparent text-xs text-[#F0F2E9] placeholder-[#A5B5AA]/60 focus:outline-none sm:text-[13px]"
+          />
+          <button
+            type="submit"
+            disabled={!input.trim() || sending}
+            aria-label="Send query to AXIOM"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#368363] text-[#F0F2E9] transition hover:bg-[#3e9671] disabled:opacity-40"
+          >
+            <Send className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </form>
+    </aside>
   );
 }

@@ -1,7 +1,11 @@
-import { Layers, RotateCcw } from 'lucide-react';
+import { Layers, RotateCcw, Sparkles, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { useRouter } from '../../context/useRouter';
+import { useWorkspace } from '../../context/useWorkspace';
 import { MEDIA_ASSETS } from '../../data';
+import { CHIP_LAYERS, type ChipLayerId } from '../../lib/chipSpecs';
+import { playClick } from '../../lib/soundEngine';
 
 function createHeatspreaderTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas');
@@ -184,13 +188,6 @@ function createSiliconDieTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-const LAYER_META = [
-  { id: '01', name: 'IHS LID', role: 'Titanium Spreader' },
-  { id: '02', name: 'N1 DIE', role: '3nm Quad Chiplets' },
-  { id: '03', name: 'BUS', role: 'Power & Trace Plane' },
-  { id: '04', name: 'BGA', role: 'Gold Pin Substrate' },
-];
-
 function hasWebGLSupport(): boolean {
   if (typeof document === 'undefined') return true;
   try {
@@ -202,11 +199,33 @@ function hasWebGLSupport(): boolean {
 }
 
 export function ExplodedChip3D() {
+  const { openAxiom } = useRouter();
+  const {
+    xrayMode,
+    chipExplodeOverride,
+    setChipExplodeOverride,
+    activeChipLayer,
+    selectChipLayer,
+  } = useWorkspace();
+
   const hostRef = useRef<HTMLDivElement | null>(null);
   const manualExplodeRef = useRef<number | null>(null);
+  const xrayRef = useRef(xrayMode);
+  const activeLayerRef = useRef<ChipLayerId | null>(activeChipLayer);
   const [explodePct, setExplodePct] = useState(0);
-  const [isManual, setIsManual] = useState(false);
   const [webglFailed] = useState(() => !hasWebGLSupport());
+
+  useEffect(() => {
+    xrayRef.current = xrayMode;
+  }, [xrayMode]);
+
+  useEffect(() => {
+    activeLayerRef.current = activeChipLayer;
+  }, [activeChipLayer]);
+
+  useEffect(() => {
+    manualExplodeRef.current = chipExplodeOverride;
+  }, [chipExplodeOverride]);
 
   useEffect(() => {
     if (webglFailed) return;
@@ -378,12 +397,12 @@ export function ExplodedChip3D() {
     layerDie.add(dieMesh);
 
     // Subtle central champagne core frame
-    layerDie.add(
-      new THREE.LineSegments(
-        new THREE.EdgesGeometry(dieGeo),
-        new THREE.LineBasicMaterial({ color: 0x9bcbb0, transparent: true, opacity: 0.75 }),
-      ).translateY(0.105),
+    const dieEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(dieGeo),
+      new THREE.LineBasicMaterial({ color: 0x9bcbb0, transparent: true, opacity: 0.75 }),
     );
+    dieEdges.translateY(0.105);
+    layerDie.add(dieEdges);
 
     // Dual HBM3E memory stacks flanking the silicon die
     const hbmGeo = new THREE.BoxGeometry(0.4, 0.16, 0.62);
@@ -420,6 +439,33 @@ export function ExplodedChip3D() {
     );
     layerIhs.add(ihsEdges);
     root.add(layerIhs);
+
+    // Bus outline edge for X-Ray CAD highlight
+    const busEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(busFrame.geometry),
+      new THREE.LineBasicMaterial({ color: 0x9bcbb0, transparent: true, opacity: 0.26 }),
+    );
+    layerBus.add(busEdges);
+
+    // Collect standard materials for smooth X-Ray CAD wireframe toggle
+    const stdMaterials: THREE.MeshStandardMaterial[] = [];
+    root.traverse((obj) => {
+      const m = (obj as THREE.Mesh).material;
+      if (!m) return;
+      const list = Array.isArray(m) ? m : [m];
+      for (const item of list) {
+        if (item instanceof THREE.MeshStandardMaterial && !stdMaterials.includes(item)) {
+          stdMaterials.push(item);
+        }
+      }
+    });
+    const layerEdgeMap: Record<ChipLayerId, THREE.LineBasicMaterial> = {
+      ihs: ihsEdges.material as THREE.LineBasicMaterial,
+      die: dieEdges.material as THREE.LineBasicMaterial,
+      bus: busEdges.material as THREE.LineBasicMaterial,
+      bga: trimSub.material as THREE.LineBasicMaterial,
+    };
+    let lastXray = false;
 
     // Subtle floating ambient dust specks in emerald/champagne
     const starCount = 120;
@@ -555,8 +601,34 @@ export function ExplodedChip3D() {
       }
 
       // Gently boost emerald glow as chip separates
-      emeraldGlowMat.emissiveIntensity = 0.9 + curExplode * 1.1;
-      underLight.intensity = 3.2 + curExplode * 3.8;
+      const xrayOn = xrayRef.current;
+      if (xrayOn !== lastXray) {
+        lastXray = xrayOn;
+        for (const mat of stdMaterials) {
+          mat.wireframe = xrayOn;
+          mat.transparent = xrayOn || mat === busFrame.material;
+          mat.opacity = xrayOn ? 0.42 : mat === busFrame.material ? 0.9 : 1;
+          mat.needsUpdate = true;
+        }
+      }
+
+      const sel = activeLayerRef.current;
+      (Object.keys(layerEdgeMap) as ChipLayerId[]).forEach((lid) => {
+        const em = layerEdgeMap[lid];
+        if (sel === lid) {
+          em.color.setHex(0xc5aa78);
+          em.opacity = 1;
+        } else if (xrayOn) {
+          em.color.setHex(lid === 'ihs' ? 0xc5aa78 : 0x9bcbb0);
+          em.opacity = sel ? 0.35 : 0.88;
+        } else {
+          em.color.setHex(lid === 'die' || lid === 'bus' ? 0x9bcbb0 : 0xc5aa78);
+          em.opacity = sel ? 0.25 : lid === 'bus' ? 0.26 : 0.55;
+        }
+      });
+
+      emeraldGlowMat.emissiveIntensity = (xrayOn ? 1.8 : 0.9) + curExplode * 1.1;
+      underLight.intensity = (xrayOn ? 5.2 : 3.2) + curExplode * 3.8;
 
       renderer.render(scene, camera);
     };
@@ -596,56 +668,139 @@ export function ExplodedChip3D() {
     );
   }
 
+  const isManual = chipExplodeOverride !== null;
+  const selectedSpec = activeChipLayer
+    ? CHIP_LAYERS.find((l) => l.id === activeChipLayer) ?? null
+    : null;
+
   const toggleManualExplode = () => {
+    playClick();
     if (!isManual) {
-      const nextVal = explodePct > 45 ? 0 : 1;
-      manualExplodeRef.current = nextVal;
-      setIsManual(true);
-    } else if (manualExplodeRef.current !== null && manualExplodeRef.current > 0.5) {
-      manualExplodeRef.current = 0;
+      setChipExplodeOverride(explodePct > 45 ? 0 : 0.96);
+    } else if (chipExplodeOverride !== null && chipExplodeOverride > 0.5) {
+      setChipExplodeOverride(0);
     } else {
-      manualExplodeRef.current = 1;
+      setChipExplodeOverride(0.96);
     }
   };
 
   const resetScrollSync = () => {
-    manualExplodeRef.current = null;
-    setIsManual(false);
+    playClick();
+    setChipExplodeOverride(null);
+    selectChipLayer(null, false);
+  };
+
+  const handleSelectLayer = (id: ChipLayerId) => {
+    playClick();
+    if (activeChipLayer === id) {
+      selectChipLayer(null, false);
+      return;
+    }
+    const spec = CHIP_LAYERS.find((l) => l.id === id);
+    if (spec) {
+      setChipExplodeOverride(spec.explodeTarget);
+    }
+    selectChipLayer(id, true);
   };
 
   return (
-    <div className="relative h-full w-full bg-[radial-gradient(ellipse_at_50%_42%,rgba(28,74,59,0.52)_0%,rgba(8,26,22,0.96)_68%,#05100d_100%)]">
+    <div
+      className={`relative h-full w-full transition-colors duration-300 ${
+        xrayMode
+          ? 'bg-[radial-gradient(ellipse_at_50%_42%,rgba(197,170,120,0.09)_0%,rgba(6,24,19,0.96)_66%,#030d0a_100%)]'
+          : 'bg-[radial-gradient(ellipse_at_50%_42%,rgba(28,74,59,0.52)_0%,rgba(8,26,22,0.96)_68%,#05100d_100%)]'
+      }`}
+    >
       {/* Three.js mount container */}
       <div
         ref={hostRef}
         className="h-full w-full cursor-grab touch-none active:cursor-grabbing"
-        aria-label="Interactive 3D exploded NEXORA processor. Drag to orbit or scroll to separate layers."
+        aria-label="Interactive 3D exploded NEXORA processor. Drag to orbit, scroll to explode, or click a layer to inspect."
       />
 
-      {/* Minimal Right Layer Telemetry Stack (Desktop) */}
-      <div className="pointer-events-none absolute top-1/2 right-4 hidden -translate-y-1/2 flex-col gap-1.5 sm:right-6 md:flex">
-        {LAYER_META.map((layer) => {
-          const active = explodePct > 22;
+      {/* Interactive Right Layer Telemetry Stack (Desktop) */}
+      <div className="absolute top-1/2 right-4 z-10 hidden -translate-y-1/2 flex-col gap-1.5 sm:right-6 md:flex">
+        {CHIP_LAYERS.map((layer) => {
+          const isSelected = activeChipLayer === layer.id;
+          const active = isSelected || explodePct > 22;
           return (
-            <div
+            <button
               key={layer.id}
-              className={`flex items-center gap-2 rounded-lg border px-2.5 py-1 backdrop-blur-md transition-all duration-300 ${
-                active
-                  ? 'border-[#C5AA78]/40 bg-[#081A16]/72 text-[#F0F2E9]'
-                  : 'border-[#9BCBB0]/14 bg-[#081A16]/45 text-[#A5B5AA]'
+              type="button"
+              onClick={() => handleSelectLayer(layer.id)}
+              className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left backdrop-blur-md transition-all duration-200 ${
+                isSelected
+                  ? 'border-[#C5AA78] bg-[#19382D]/90 text-[#F0F2E9] shadow-[0_8px_24px_-12px_rgba(197,170,120,0.55)]'
+                  : active
+                    ? 'border-[#C5AA78]/35 bg-[#081A16]/72 text-[#F0F2E9] hover:border-[#C5AA78]/70'
+                    : 'border-[#9BCBB0]/16 bg-[#081A16]/50 text-[#A5B5AA] hover:border-[#C5AA78]/45 hover:text-[#F0F2E9]'
               }`}
             >
-              <span className="font-mono-tech text-[9.5px] text-[#C5AA78]">{layer.id}</span>
+              <span className="font-mono-tech text-[9.5px] text-[#C5AA78]">{layer.code}</span>
               <div className="leading-tight">
                 <div className="font-mono-tech text-[9.5px] font-medium tracking-[0.12em]">
                   {layer.name}
                 </div>
                 <div className="text-[8.5px] text-[#A5B5AA]">{layer.role}</div>
               </div>
-            </div>
+            </button>
           );
         })}
       </div>
+
+      {/* Inline Layer Spec Card (when a layer is clicked) */}
+      {selectedSpec && (
+        <div className="absolute bottom-14 left-4 z-20 w-[min(320px,calc(100%-2rem))] rounded-2xl border border-[#C5AA78]/45 bg-[#071813]/92 p-3.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.92)] backdrop-blur-xl sm:bottom-14 sm:left-6">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <div className="font-mono-tech text-[9.5px] tracking-[0.14em] text-[#C5AA78] uppercase">
+                N1 // LAYER {selectedSpec.code}
+              </div>
+              <div className="font-display text-sm font-semibold text-[#F0F2E9]">
+                {selectedSpec.name}{' '}
+                <span className="font-normal text-[#9BCBB0]">· {selectedSpec.role}</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => selectChipLayer(null, false)}
+              aria-label="Close layer spec"
+              className="rounded-md p-1 text-[#A5B5AA] hover:bg-[#19382D] hover:text-[#F0F2E9]"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-[#A5B5AA]">
+            {selectedSpec.summary}
+          </p>
+          <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+            {selectedSpec.specs.slice(0, 2).map((s) => (
+              <div
+                key={s.label}
+                className="rounded-lg border border-[#9BCBB0]/14 bg-[#0D211B]/75 px-2 py-1.5"
+              >
+                <div className="font-mono-tech text-[8.5px] text-[#A5B5AA] uppercase">
+                  {s.label}
+                </div>
+                <div className="truncate font-mono-tech text-[10px] text-[#F0F2E9]">
+                  {s.value}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-2.5 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => openAxiom()}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/45 bg-[#19382D]/85 px-3 py-1 text-[10.5px] font-medium text-[#C5AA78] transition hover:border-[#C5AA78] hover:text-[#F0F2E9]"
+            >
+              <Sparkles className="h-3 w-3" />
+              <span>Inspect in AXIOM</span>
+            </button>
+            <span className="font-mono-tech text-[9px] text-[#9BCBB0]/80">LIVE SYNC</span>
+          </div>
+        </div>
+      )}
 
       {/* Subtle Bottom-Right Interactive Control Chip */}
       <div className="absolute right-4 bottom-4 z-10 flex items-center gap-2 sm:right-6 sm:bottom-5">
@@ -673,8 +828,16 @@ export function ExplodedChip3D() {
 
       {/* Subtle Drag Hint */}
       <div className="pointer-events-none absolute bottom-4 left-4 hidden items-center gap-2 font-mono-tech text-[9.5px] tracking-[0.16em] text-[#A5B5AA]/80 uppercase sm:bottom-5 sm:left-6 sm:flex">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#368363]" />
-        <span>Drag to orbit · Scroll to explode</span>
+        <span
+          className={`h-1.5 w-1.5 rounded-full ${
+            xrayMode ? 'bg-[#C5AA78]' : 'bg-[#368363]'
+          }`}
+        />
+        <span>
+          {xrayMode
+            ? 'CAD Blueprint · Click any layer'
+            : 'Drag to orbit · Click layer to inspect'}
+        </span>
       </div>
     </div>
   );

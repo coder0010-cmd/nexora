@@ -4,8 +4,10 @@ import { ProjectDetailModal } from './components/lab/ProjectDetailModal';
 import { CommandSearchModal } from './components/layout/CommandSearchModal';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
+import { TelemetryBar } from './components/layout/TelemetryBar';
 import { ToolWorkbenchModal } from './components/tools/ToolWorkbenchModal';
 import { RouterProvider } from './context/RouterContext';
+import { WorkspaceProvider } from './context/WorkspaceContext';
 import { useRouter } from './context/useRouter';
 import { initInteractiveFx } from './lib/interactiveFx';
 import { initGlobalSoundEngine } from './lib/soundEngine';
@@ -57,29 +59,44 @@ export function App() {
 
   return (
     <RouterProvider>
-      <div className="relative min-h-screen bg-[#081A16] text-[#F0F2E9] nx-atmosphere">
-        {/* Subtle atmospheric film grain layer */}
-        <div
-          aria-hidden="true"
-          className="nx-grain pointer-events-none fixed inset-0 z-0"
-        />
+      <WorkspaceProvider>
+        <div className="relative min-h-screen bg-[#081A16] text-[#F0F2E9] nx-atmosphere">
+          {/* Evolving Ambient Environment: A. Circuit Grid + C. Topographic Contours + Film Grain */}
+          <div
+            aria-hidden="true"
+            className="nx-ambient-circuit pointer-events-none fixed inset-0 z-0"
+          />
+          <div
+            aria-hidden="true"
+            className="nx-ambient-topo pointer-events-none fixed inset-0 z-0"
+          />
+          <div
+            aria-hidden="true"
+            className="nx-grain pointer-events-none fixed inset-0 z-0"
+          />
 
-        <div className="relative z-10 flex min-h-screen flex-col">
-          <Navbar />
+          <div className="relative z-10 flex min-h-screen flex-col pb-7">
+            <Navbar />
 
-          <main className="flex-1">
-            <PageSwitch />
-          </main>
+            <main className="flex-1">
+              <PageSwitch />
+            </main>
 
-          <Footer />
+            <Footer />
+          </div>
+
+          {/* Persistent thin engineering telemetry status bar */}
+          <div className="fixed inset-x-0 bottom-0 z-40">
+            <TelemetryBar />
+          </div>
+
+          {/* Global Interactive Overlays & Side Inspector */}
+          <CommandSearchModal />
+          <ProjectDetailModal />
+          <ToolWorkbenchModal />
+          <AxiomConsoleModal />
         </div>
-
-        {/* Global Interactive Overlays */}
-        <CommandSearchModal />
-        <ProjectDetailModal />
-        <ToolWorkbenchModal />
-        <AxiomConsoleModal />
-      </div>
+      </WorkspaceProvider>
     </RouterProvider>
   );
 }

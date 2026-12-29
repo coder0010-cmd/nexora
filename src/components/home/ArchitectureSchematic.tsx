@@ -1,6 +1,7 @@
-import { ArrowUpRight, Cpu } from 'lucide-react';
+import { ArrowUpRight, Cpu, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { useRouter } from '../../context/useRouter';
+import { useWorkspace } from '../../context/useWorkspace';
 import { ARCHITECTURE_BUS_NODES } from '../../data';
 import type { ArchitectureBusNode } from '../../types/content';
 import { SectionHeader } from '../ui/SectionHeader';
@@ -18,7 +19,8 @@ const RIGHT_PATHS = [
 ];
 
 export function ArchitectureSchematic() {
-  const { navigate } = useRouter();
+  const { navigate, openAxiom } = useRouter();
+  const { setFocusedEntity } = useWorkspace();
   const [activeNodeId, setActiveNodeId] = useState<string>(ARCHITECTURE_BUS_NODES[0].id);
 
   const leftNodes = ARCHITECTURE_BUS_NODES.filter((n) => n.sector === 'left');
@@ -26,14 +28,28 @@ export function ArchitectureSchematic() {
   const activeNode =
     ARCHITECTURE_BUS_NODES.find((n) => n.id === activeNodeId) ?? ARCHITECTURE_BUS_NODES[0];
 
+  const activateNode = (node: ArchitectureBusNode) => {
+    setActiveNodeId(node.id);
+    setFocusedEntity({
+      kind: 'architecture-node',
+      id: node.id,
+      code: `${node.code} · ${node.specBadge}`,
+      label: node.label,
+      subtitle: 'Platform Topology Bus Node',
+      summary: node.detail,
+      tags: ['Architecture', node.specBadge, node.targetPath],
+      route: node.targetPath,
+    });
+  };
+
   const renderNodeButton = (node: ArchitectureBusNode) => {
     const isActive = node.id === activeNode.id;
     return (
       <button
         key={node.id}
         type="button"
-        onMouseEnter={() => setActiveNodeId(node.id)}
-        onFocus={() => setActiveNodeId(node.id)}
+        onMouseEnter={() => activateNode(node)}
+        onFocus={() => activateNode(node)}
         onClick={() => navigate(node.targetPath)}
         className={`group w-full rounded-2xl border p-4 text-left transition-all duration-300 ${
           isActive
@@ -62,13 +78,23 @@ export function ArchitectureSchematic() {
   };
 
   return (
-    <section className="relative py-20 sm:py-24">
+    <section
+      id="platform-topology"
+      data-nx-section="platform-topology"
+      data-nx-module="MOD_02 // CORE_BUS_TOPOLOGY"
+      className="nx-section-bp relative py-16 sm:py-22"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="01 // PLATFORM TOPOLOGY"
           title="One cohesive architecture,"
           italicAccent="connected at the core."
-          subtitle="Hover any architectural bus node to trace how NEXORA's lab prototypes, tool interfaces, editorial publications, and research archives interlock around modular schemas."
+          subtitle="Hover any architectural bus node to trace how NEXORA's lab modules interlock — or inspect any node directly inside AXIOM."
+          actionLabel="Inspect in AXIOM"
+          onAction={() => {
+            activateNode(activeNode);
+            openAxiom();
+          }}
         />
 
         <div className="mt-12 rounded-[28px] border border-[#9BCBB0]/16 bg-[#0D211B]/80 p-5 sm:p-8 lg:p-10">
@@ -228,14 +254,27 @@ export function ArchitectureSchematic() {
                       </div>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => navigate(activeNode.targetPath)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#9BCBB0]/22 bg-[#112D25] px-3.5 py-1.5 text-xs font-medium text-[#F0F2E9] transition-colors hover:border-[#C5AA78]/50"
-                  >
-                    <span>Open Module</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#C5AA78]" />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        activateNode(activeNode);
+                        openAxiom();
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/35 bg-[#112D25]/80 px-3 py-1.5 text-xs font-medium text-[#C5AA78] transition-colors hover:border-[#C5AA78] hover:text-[#F0F2E9]"
+                    >
+                      <Sparkles className="h-3 w-3" />
+                      <span>Ask AXIOM</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate(activeNode.targetPath)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#9BCBB0]/22 bg-[#112D25] px-3.5 py-1.5 text-xs font-medium text-[#F0F2E9] transition-colors hover:border-[#C5AA78]/50"
+                    >
+                      <span>Open</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#C5AA78]" />
+                    </button>
+                  </div>
                 </div>
                 <p className="mt-2.5 text-xs leading-relaxed text-[#A5B5AA] sm:text-sm">
                   {activeNode.detail}

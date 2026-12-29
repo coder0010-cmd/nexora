@@ -1,19 +1,46 @@
-import { ArrowUpRight, Eye } from 'lucide-react';
+import { ArrowUpRight, Eye, Sparkles } from 'lucide-react';
 import { useRouter } from '../../context/useRouter';
+import { useWorkspace } from '../../context/useWorkspace';
 import { getFeaturedProjects, getFlagshipProject } from '../../data';
+import type { LabProject } from '../../types/content';
 import { MediaFrame } from '../ui/MediaFrame';
 import { SectionHeader } from '../ui/SectionHeader';
 import { StatusBadge } from '../ui/StatusBadge';
 
 export function FeaturedProjectsSection() {
-  const { navigate, openProjectModal } = useRouter();
+  const { navigate, openProjectModal, openAxiom } = useRouter();
+  const { setFocusedEntity } = useWorkspace();
   const flagship = getFlagshipProject();
   const secondaryFeatured = getFeaturedProjects()
     .filter((p) => p.id !== flagship.id)
     .slice(0, 3);
 
+  const inspectInAxiom = (project: LabProject) => {
+    setFocusedEntity({
+      kind: 'project',
+      id: project.id,
+      code: `${project.code} · ${project.category.toUpperCase()}`,
+      label: project.name,
+      subtitle: project.italicAccent ?? project.status,
+      summary: project.summary,
+      specs: project.specifications.slice(0, 4).map((s) => ({
+        label: s.label,
+        value: s.value,
+      })),
+      tags: project.technologies.slice(0, 4),
+      route: `/lab/${project.slug}`,
+      externalUrl: project.liveUrl,
+    });
+    openAxiom();
+  };
+
   return (
-    <section className="relative py-20 sm:py-24">
+    <section
+      id="featured-builds"
+      data-nx-section="featured-builds"
+      data-nx-module="MOD_03 // LIVE_BUILDS"
+      className="nx-section-bp relative py-16 sm:py-22"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="02 // AI LAB SHOWCASE"
@@ -139,8 +166,6 @@ export function FeaturedProjectsSection() {
             return (
               <article
                 key={project.id}
-                data-nx-tilt
-                data-nx-tilt-max="2"
                 className={`group nx-surface overflow-hidden rounded-[24px] transition-all duration-300 hover:border-[#C5AA78]/38 ${spanClass} ${
                   isWideRow ? 'grid lg:grid-cols-12' : 'flex flex-col'
                 }`}
@@ -188,13 +213,23 @@ export function FeaturedProjectsSection() {
                   </div>
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#9BCBB0]/12 pt-4">
-                    <button
-                      type="button"
-                      onClick={() => openProjectModal(project.slug)}
-                      className="text-xs font-medium text-[#9BCBB0] transition-colors hover:text-[#F0F2E9]"
-                    >
-                      Quick Inspect Spec
-                    </button>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => openProjectModal(project.slug)}
+                        className="text-xs font-medium text-[#9BCBB0] transition-colors hover:text-[#F0F2E9]"
+                      >
+                        Quick Spec
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => inspectInAxiom(project)}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#C5AA78] transition-colors hover:text-[#F0F2E9]"
+                      >
+                        <Sparkles className="h-3 w-3" />
+                        <span>Ask AXIOM</span>
+                      </button>
+                    </div>
                     <button
                       type="button"
                       onClick={() => navigate(`/lab/${project.slug}`)}

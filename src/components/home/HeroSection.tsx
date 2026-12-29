@@ -7,7 +7,12 @@ export function HeroSection() {
   const { navigate } = useRouter();
 
   return (
-    <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
+    <section
+      id="hero-core"
+      data-nx-section="hero-core"
+      data-nx-module="MOD_01 // N1_CORE_STAGE"
+      className="nx-section-bp relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-38 lg:pb-24"
+    >
       {/* Subtle architectural perspective grid */}
       <div
         aria-hidden="true"
