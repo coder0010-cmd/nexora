@@ -33,7 +33,6 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [activeChipLayer, setActiveChipLayer] = useState<ChipLayerId | null>(null);
   const [activeSection, setActiveSection] = useState('hero-core');
   const [focusedEntity, setFocusedEntity] = useState<FocusedEntity | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [tourActive, setTourActive] = useState(false);
   const [tourStep, setTourStep] = useState(0);
 
@@ -51,31 +50,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     };
   }, [xrayMode]);
 
-  // Track smooth page scroll progress for evolving ambient environment
-  useEffect(() => {
-    let rafId = 0;
-    const update = () => {
-      rafId = 0;
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight,
-      );
-      const p = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-      setScrollProgress(p);
-      document.documentElement.style.setProperty('--nx-scroll', p.toFixed(4));
-    };
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [route.fullPath]);
+  // Scrolling stays 100% outside React state so fast flick scrolling never re-renders the tree.
 
   // Derive valid focusedEntity cleanly during render (zero cascading effect renders)
   const effectiveFocusedEntity = useMemo<FocusedEntity | null>(() => {
@@ -257,7 +232,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       setActiveSection,
       focusedEntity: effectiveFocusedEntity,
       setFocusedEntity,
-      scrollProgress,
+      scrollProgress: 0,
       tourActive,
       tourStep,
       startTour,
@@ -274,7 +249,6 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       selectChipLayer,
       activeSection,
       effectiveFocusedEntity,
-      scrollProgress,
       tourActive,
       tourStep,
       startTour,

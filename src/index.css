@@ -28,7 +28,7 @@
     background-color: var(--nx-bg-primary);
     color: var(--nx-text-primary);
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
     color-scheme: dark;
   }
 
@@ -37,7 +37,8 @@
     min-height: 100vh;
     background-color: var(--nx-bg-primary);
     color: var(--nx-text-primary);
-    overflow-x: hidden;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -79,50 +80,44 @@
   border: 1px solid var(--nx-border);
 }
 
-/* Stealth Matte Black × Brushed Graphite × Platinum Atmosphere */
+/* Stealth Matte Black × Brushed Graphite × Platinum Atmosphere (GPU-cached static layer — zero repaint on scroll) */
 .nx-atmosphere {
   background-color: #020203;
   background-image:
-    radial-gradient(
-      ellipse 78% 44% at 50% calc(-8% + var(--nx-scroll, 0) * 14%),
-      rgba(255, 255, 255, 0.085),
-      transparent 68%
-    ),
-    radial-gradient(
-      circle at calc(82% - var(--nx-scroll, 0) * 32%) calc(22% + var(--nx-scroll, 0) * 34%),
-      rgba(216, 220, 227, 0.055),
-      transparent 44%
-    ),
-    radial-gradient(
-      circle at calc(16% + var(--nx-scroll, 0) * 28%) 64%,
-      rgba(165, 172, 184, 0.05),
-      transparent 50%
-    );
+    radial-gradient(ellipse 78% 44% at 50% -4%, rgba(255, 255, 255, 0.085), transparent 68%),
+    radial-gradient(circle at 82% 24%, rgba(216, 220, 227, 0.05), transparent 44%),
+    radial-gradient(circle at 16% 64%, rgba(165, 172, 184, 0.045), transparent 50%);
+  background-attachment: scroll;
 }
 
-/* Precision CNC Drafting Grid + Fine Dot Matrix */
+/* Precision CNC Drafting Grid + Fine Dot Matrix (locked on dedicated compositor layer) */
 .nx-ambient-circuit {
   background-image:
     radial-gradient(rgba(220, 224, 232, 0.14) 0.9px, transparent 0.9px),
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.042) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.042) 1px, transparent 1px);
   background-size: 28px 28px, 84px 84px, 84px 84px;
   -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 28%, #000 18%, transparent 84%);
   mask-image: radial-gradient(ellipse 90% 80% at 50% 28%, #000 18%, transparent 84%);
-  transform: translate3d(0, calc(var(--nx-scroll, 0) * -28px), 0);
-  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  contain: strict;
 }
 
 .nx-ambient-topo {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' fill='none'%3E%3Cpath d='M-40 120C90 70 190 190 320 140C450 90 520 20 660 80' stroke='%23E4E8EE' stroke-opacity='0.095' stroke-width='1'/%3E%3Cpath d='M-40 160C110 110 210 230 340 180C470 130 530 60 660 120' stroke='%23A3A8B2' stroke-opacity='0.07' stroke-width='1'/%3E%3Cpath d='M-40 300C80 230 220 350 360 280C500 210 560 290 660 240' stroke='%23FFFFFF' stroke-opacity='0.085' stroke-width='1'/%3E%3Cpath d='M-40 340C100 270 240 390 380 320C510 255 570 330 660 280' stroke='%23A3A8B2' stroke-opacity='0.065' stroke-width='1'/%3E%3Cpath d='M-40 470C120 420 210 520 370 460C500 410 560 460 660 430' stroke='%23E4E8EE' stroke-opacity='0.08' stroke-width='1'/%3E%3Ccircle cx='460' cy='190' r='54' stroke='%23E4E8EE' stroke-opacity='0.06' stroke-width='1'/%3E%3Ccircle cx='460' cy='190' r='92' stroke='%23A3A8B2' stroke-opacity='0.045' stroke-width='1'/%3E%3Ccircle cx='140' cy='410' r='68' stroke='%23FFFFFF' stroke-opacity='0.065' stroke-width='1'/%3E%3Ccircle cx='140' cy='410' r='112' stroke='%23A3A8B2' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
   background-size: 620px 620px;
-  transform: translate3d(0, calc(var(--nx-scroll, 0) * -52px), 0);
-  will-change: transform;
-  opacity: calc(0.68 + var(--nx-scroll, 0) * 0.28);
+  opacity: 0.72;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  contain: strict;
 }
 
 .nx-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.042'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.036'/%3E%3C/svg%3E");
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  contain: strict;
 }
 
 /* Monochrome brushed-platinum treatment for all photography inside cards */
@@ -135,43 +130,46 @@
   filter: grayscale(0.62) contrast(1.18) brightness(0.98);
 }
 
-/* Matte graphite & titanium translucent surfaces */
+/* Matte graphite & titanium translucent surfaces (lightweight GPU blur prevents scroll tearing) */
 .nx-surface {
   background: linear-gradient(
     180deg,
-    rgba(20, 22, 26, 0.72) 0%,
-    rgba(9, 10, 13, 0.9) 100%
+    rgba(20, 22, 26, 0.84) 0%,
+    rgba(9, 10, 13, 0.94) 100%
   );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    0 22px 54px -26px rgba(0, 0, 0, 0.9);
+    0 20px 46px -26px rgba(0, 0, 0, 0.88);
+  transform: translateZ(0);
 }
 
 .nx-surface-elevated {
   background: linear-gradient(
     180deg,
-    rgba(26, 28, 34, 0.78) 0%,
-    rgba(11, 12, 16, 0.92) 100%
+    rgba(25, 27, 33, 0.88) 0%,
+    rgba(11, 12, 16, 0.95) 100%
   );
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
-    0 28px 70px -24px rgba(0, 0, 0, 0.92);
+    0 24px 60px -24px rgba(0, 0, 0, 0.9);
+  transform: translateZ(0);
 }
 
 .nx-nav-glass {
-  background: rgba(6, 6, 8, 0.82);
-  backdrop-filter: blur(22px) saturate(110%);
-  -webkit-backdrop-filter: blur(22px) saturate(110%);
+  background: rgba(6, 6, 8, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.09),
     0 18px 45px -18px rgba(0, 0, 0, 0.92);
+  transform: translateZ(0);
 }
 
 .nx-hairline-gold {

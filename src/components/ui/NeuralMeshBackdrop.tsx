@@ -74,14 +74,21 @@ export function NeuralMeshBackdrop() {
     window.addEventListener('resize', resize, { passive: true });
 
     let rafId = 0;
+    let targetScroll = 0;
+    let curScroll = 0;
+    const onScroll = () => {
+      const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      targetScroll = Math.max(0, Math.min(1, window.scrollY / maxS));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
     const start = performance.now();
 
     const draw = (now: number) => {
       const t = prefersReduced ? 0 : (now - start) * 0.001;
-      const scrollRatio = Number.parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue('--nx-scroll') || '0',
-      );
-      const centerShift = 0.56 - (Number.isFinite(scrollRatio) ? scrollRatio : 0) * 0.14;
+      curScroll += (targetScroll - curScroll) * 0.08;
+      const centerShift = 0.56 - curScroll * 0.1;
 
       ctx.clearRect(0, 0, width, height);
 
@@ -97,7 +104,7 @@ export function NeuralMeshBackdrop() {
         return { x, y, size: n.size, glow: n.glow };
       });
 
-      const maxDist = Math.min(200, Math.max(115, width * 0.135));
+      const maxDist = Math.min(195, Math.max(110, width * 0.13));
       const maxDistSq = maxDist * maxDist;
 
       // Delicate platinum triangular wireframe filaments
@@ -119,16 +126,12 @@ export function NeuralMeshBackdrop() {
         }
       }
 
-      // Luminous platinum-white diamond/round nodes with gentle halo bloom
+      // Luminous platinum-white diamond/round nodes with lightweight halo rings
       for (const p of pts) {
         if (p.glow > 0.8) {
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 5.2);
-          g.addColorStop(0, 'rgba(245, 248, 255, 0.42)');
-          g.addColorStop(0.35, 'rgba(200, 210, 226, 0.14)');
-          g.addColorStop(1, 'rgba(200, 210, 226, 0)');
-          ctx.fillStyle = g;
+          ctx.fillStyle = 'rgba(220, 228, 240, 0.11)';
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * 5.2, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.size * 3.8, 0, Math.PI * 2);
           ctx.fill();
         }
 
@@ -158,6 +161,7 @@ export function NeuralMeshBackdrop() {
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVisibility);
     };
@@ -168,6 +172,11 @@ export function NeuralMeshBackdrop() {
       ref={canvasRef}
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 opacity-85"
+      style={{
+        transform: 'translate3d(0,0,0)',
+        backfaceVisibility: 'hidden',
+        contain: 'strict',
+      }}
     />
   );
 }

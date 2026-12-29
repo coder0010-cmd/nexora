@@ -587,6 +587,15 @@ export function ExplodedChip3D() {
 
     let rafId = 0;
     let lastPctUpdate = 0;
+    let cachedScrollExplode = 0;
+    const readScrollExplode = () => {
+      const rect = container.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      cachedScrollExplode = Math.max(0, Math.min(1, (vh * 0.38 - rect.top) / (vh * 0.72)));
+    };
+    readScrollExplode();
+    window.addEventListener('scroll', readScrollExplode, { passive: true });
+    window.addEventListener('resize', readScrollExplode, { passive: true });
     const clock = new THREE.Clock();
 
     const tick = () => {
@@ -595,23 +604,16 @@ export function ExplodedChip3D() {
 
       const t = clock.getElapsedTime();
 
-      // Compute explosion progress: manual override OR smooth scroll progress
-      let goalExplode = 0.18;
-      if (manualExplodeRef.current !== null) {
-        goalExplode = manualExplodeRef.current;
-      } else {
-        const rect = container.getBoundingClientRect();
-        const vh = window.innerHeight || 900;
-        // Start slightly assembled at top, smoothly explode as visitor scrolls hero upward
-        const scrolled = Math.max(0, Math.min(1, (vh * 0.38 - rect.top) / (vh * 0.72)));
-        goalExplode = scrolled;
-      }
+      // Zero DOM layout read inside RAF — uses cached passive scroll ratio
+      const goalExplode =
+        manualExplodeRef.current !== null ? manualExplodeRef.current : cachedScrollExplode;
 
-      curExplode += (goalExplode - curExplode) * (prefersReduced ? 1 : 0.075);
+      curExplode += (goalExplode - curExplode) * (prefersReduced ? 1 : 0.085);
 
-      if (Math.abs(curExplode * 100 - lastPctUpdate) > 1.5) {
-        lastPctUpdate = curExplode * 100;
-        setExplodePct(Math.round(lastPctUpdate));
+      const nextPct = Math.round(curExplode * 100);
+      if (Math.abs(nextPct - lastPctUpdate) >= 4 || (nextPct === 0 && lastPctUpdate !== 0) || (nextPct === 100 && lastPctUpdate !== 100)) {
+        lastPctUpdate = nextPct;
+        setExplodePct(nextPct);
       }
 
       // Layer vertical separation (classic hardware keynote reveal)
@@ -674,6 +676,8 @@ export function ExplodedChip3D() {
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', readScrollExplode);
+      window.removeEventListener('resize', readScrollExplode);
       ro.disconnect();
       io.disconnect();
       renderer.domElement.removeEventListener('pointerdown', onDown);
