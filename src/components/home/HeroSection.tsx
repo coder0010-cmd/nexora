@@ -1,18 +1,10 @@
 import { ArrowRight, Compass, Cpu } from 'lucide-react';
-import { useState, type MouseEvent } from 'react';
 import { useRouter } from '../../context/useRouter';
-import { MEDIA_ASSETS, SITE_CONFIG } from '../../data';
+import { SITE_CONFIG } from '../../data';
+import { ExplodedChip3D } from './ExplodedChip3D';
 
 export function HeroSection() {
   const { navigate } = useRouter();
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 45, active: false });
-
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setSpotlight({ x, y, active: true });
-  };
 
   return (
     <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
@@ -77,13 +69,8 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Hero Signature Semiconductor Chip Frame */}
+        {/* Hero Signature Interactive 3D Exploded Semiconductor Processor */}
         <div
-          data-nx-tilt
-          data-nx-tilt-max="1.8"
-          data-nx-spotlight
-          onMouseMove={handleMouseMove}
-          onMouseLeave={() => setSpotlight((s) => ({ ...s, active: false }))}
           className="relative mx-auto mt-12 max-w-6xl overflow-hidden rounded-[26px] border border-[#9BCBB0]/20 bg-[#0D211B] p-1.5 shadow-[0_40px_110px_-28px_rgba(0,0,0,0.95)] sm:mt-14 sm:p-2"
         >
           {/* Champagne corner reticles */}
@@ -97,31 +84,9 @@ export function HeroSection() {
           />
 
           <div className="relative overflow-hidden rounded-[20px] bg-[#081A16]">
-            <div className="aspect-[16/9] w-full sm:aspect-[21/10]">
-              <img
-                src={MEDIA_ASSETS.heroChip.src}
-                alt={MEDIA_ASSETS.heroChip.alt}
-                loading="eager"
-                decoding="sync"
-                className="h-full w-full object-cover object-center"
-              />
+            <div className="aspect-[4/3] w-full sm:aspect-[21/10]">
+              <ExplodedChip3D />
             </div>
-
-            {/* Interactive radial sheen overlay */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 transition-opacity duration-500"
-              style={{
-                opacity: spotlight.active ? 1 : 0.45,
-                background: `radial-gradient(480px circle at ${spotlight.x}% ${spotlight.y}%, rgba(197, 170, 120, 0.14), rgba(54, 131, 99, 0.10) 40%, transparent 72%)`,
-              }}
-            />
-
-            {/* Vignette for edge fusion */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081A16] via-[#081A16]/15 to-[#081A16]/35"
-            />
 
             {/* Top-left coordinate & Top-right platform marker */}
             <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between sm:inset-x-7 sm:top-6">
