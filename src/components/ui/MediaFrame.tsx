@@ -25,7 +25,7 @@ export function MediaFrame({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#0a1222] ${aspectClass} ${className}`}
+      className={`relative overflow-hidden bg-[#0c0d10] ${aspectClass} ${className}`}
     >
       {!hasError ? (
         <img
@@ -35,16 +35,16 @@ export function MediaFrame({
           decoding={priority ? 'sync' : 'async'}
           onError={() => setFailedSrc(asset.src)}
           style={{ objectPosition: asset.focalPoint ?? 'center center' }}
-          className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
+          className={`nx-platinum-img h-full w-full object-cover transition-all duration-700 ease-out ${
             hoverZoom ? 'group-hover:scale-[1.035]' : ''
           }`}
         />
       ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.22),#060b16_75%)] p-6 pt-14 text-center">
-          <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#C5AA78] uppercase">
+        <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_center,rgba(216,220,227,0.22),#060608_75%)] p-6 pt-14 text-center">
+          <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#d8dce3] uppercase">
             Visual Frame Unavailable
           </span>
-          <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#94a5bd]">
+          <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#9399a6]">
             {asset.alt}
           </p>
         </div>
@@ -53,11 +53,11 @@ export function MediaFrame({
       {vignette && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060b16]/85 via-[#060b16]/15 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060608]/85 via-[#060608]/15 to-transparent"
         />
       )}
       {topRightTag && (
-        <span className="pointer-events-none absolute top-3.5 right-3.5 z-10 rounded-full border border-[#8fb8e8]/20 bg-[#060b16]/75 px-3 py-1 font-mono-tech text-[10px] tracking-[0.14em] text-[#8fb8e8] uppercase backdrop-blur-md">
+        <span className="pointer-events-none absolute top-3.5 right-3.5 z-10 rounded-full border border-[#c8ced8]/20 bg-[#060608]/75 px-3 py-1 font-mono-tech text-[10px] tracking-[0.14em] text-[#c8ced8] uppercase backdrop-blur-md">
           {topRightTag}
         </span>
       )}

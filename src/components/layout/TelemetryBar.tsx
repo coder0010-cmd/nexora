@@ -43,13 +43,13 @@ export function TelemetryBar() {
     : `${route.basePath === '/' ? 'Home' : route.basePath.slice(1).toUpperCase()} · ${activeSection}`;
 
   return (
-    <div className="border-t border-[#8fb8e8]/12 bg-[#020408]/92 px-4 py-1.5 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono-tech text-[9.5px] tracking-[0.12em] text-[#94a5bd]/80 uppercase">
+    <div className="border-t border-[#c8ced8]/12 bg-[#010102]/92 px-4 py-1.5 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono-tech text-[9.5px] tracking-[0.12em] text-[#9399a6]/80 uppercase">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="inline-flex items-center gap-1.5">
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                xrayMode ? 'bg-[#C5AA78]' : 'bg-[#2563eb]'
+                xrayMode ? 'bg-[#d8dce3]' : 'bg-[#cfd5de]'
               }`}
             />
             <span>FPS {fps}</span>
@@ -58,11 +58,11 @@ export function TelemetryBar() {
           <button
             type="button"
             onClick={toggleXrayMode}
-            className="transition hover:text-[#C5AA78]"
+            className="transition hover:text-[#d8dce3]"
             title="Toggle X-Ray Blueprint (X)"
           >
             MODE{' '}
-            <span className={xrayMode ? 'text-[#C5AA78]' : 'text-[#8fb8e8]'}>
+            <span className={xrayMode ? 'text-[#d8dce3]' : 'text-[#c8ced8]'}>
               {xrayMode ? 'X-RAY CAD' : 'OBSIDIAN'}
             </span>
           </button>
@@ -75,12 +75,12 @@ export function TelemetryBar() {
           <button
             type="button"
             onClick={() => openAxiom()}
-            className="max-w-[200px] truncate text-left transition hover:text-[#f1f5fb] sm:max-w-[280px]"
+            className="max-w-[200px] truncate text-left transition hover:text-[#f5f6f8] sm:max-w-[280px]"
             title="Inspect current context in AXIOM"
           >
-            CTX: <span className="text-[#8fb8e8]">{contextLabel}</span>
+            CTX: <span className="text-[#c8ced8]">{contextLabel}</span>
           </button>
-          <span className="hidden text-[#C5AA78]/80 sm:inline">BUILD {BUILD_HASH}</span>
+          <span className="hidden text-[#d8dce3]/80 sm:inline">BUILD {BUILD_HASH}</span>
         </div>
       </div>
     </div>

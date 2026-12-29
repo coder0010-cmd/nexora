@@ -54,32 +54,32 @@ export function FeaturedProjectsSection() {
         {/* Flagship Asymmetric Split Stage (inspired by atmospheric editorial split layout) */}
         <div
           data-nx-spotlight
-          className="mt-12 grid overflow-hidden rounded-[28px] border border-[#8fb8e8]/18 bg-[#0a1222] shadow-[0_32px_80px_-24px_rgba(0,0,0,0.85)] lg:grid-cols-12"
+          className="mt-12 grid overflow-hidden rounded-[28px] border border-[#c8ced8]/18 bg-[#0c0d10] shadow-[0_32px_80px_-24px_rgba(0,0,0,0.85)] lg:grid-cols-12"
         >
           {/* Left Surface: Editorial manifesto + action chips */}
-          <div className="relative flex flex-col justify-between overflow-hidden border-b border-[#8fb8e8]/12 p-6 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
+          <div className="relative flex flex-col justify-between overflow-hidden border-b border-[#c8ced8]/12 p-6 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full bg-[#2563eb]/20 blur-3xl"
+              className="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full bg-[#cfd5de]/20 blur-3xl"
             />
             <div className="relative space-y-5">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#C5AA78]">
+                <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#d8dce3]">
                   {flagship.code} · FLAGSHIP
                 </span>
                 <StatusBadge label={flagship.status} tone="emerald" />
               </div>
 
-              <h3 className="font-display text-3xl font-semibold tracking-tight text-[#f1f5fb] sm:text-4xl">
+              <h3 className="font-display text-3xl font-semibold tracking-tight text-[#f5f6f8] sm:text-4xl">
                 {flagship.name}{' '}
                 {flagship.italicAccent && (
-                  <span className="block font-editorial text-[1.14em] font-normal italic text-[#8fb8e8]">
+                  <span className="block font-editorial text-[1.14em] font-normal italic text-[#c8ced8]">
                     {flagship.italicAccent}
                   </span>
                 )}
               </h3>
 
-              <p className="text-sm leading-relaxed text-[#94a5bd] sm:text-[15px]">
+              <p className="text-sm leading-relaxed text-[#9399a6] sm:text-[15px]">
                 {flagship.summary}
               </p>
 
@@ -87,7 +87,7 @@ export function FeaturedProjectsSection() {
                 {flagship.technologies.slice(0, 3).map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-[#8fb8e8]/18 bg-[#0f1a30]/80 px-3 py-1 font-mono-tech text-[10px] text-[#8fb8e8]"
+                    className="rounded-full border border-[#c8ced8]/18 bg-[#111216]/80 px-3 py-1 font-mono-tech text-[10px] text-[#c8ced8]"
                   >
                     {tech}
                   </span>
@@ -95,13 +95,13 @@ export function FeaturedProjectsSection() {
               </div>
             </div>
 
-            <div className="relative mt-8 space-y-4 border-t border-[#8fb8e8]/12 pt-6">
+            <div className="relative mt-8 space-y-4 border-t border-[#c8ced8]/12 pt-6">
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   data-nx-magnetic
                   onClick={() => openProjectModal(flagship.slug)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#f1f5fb] px-5 py-2.5 text-xs font-semibold text-[#060b16] transition-transform hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#f5f6f8] px-5 py-2.5 text-xs font-semibold text-[#060608] transition-transform hover:scale-[1.02]"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   <span>Quick Inspect</span>
@@ -110,20 +110,20 @@ export function FeaturedProjectsSection() {
                   type="button"
                   data-nx-magnetic
                   onClick={() => navigate(`/lab/${flagship.slug}`)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/35 bg-[#0f1a30]/80 px-5 py-2.5 text-xs font-medium text-[#f1f5fb] transition-colors hover:border-[#C5AA78]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#d8dce3]/35 bg-[#111216]/80 px-5 py-2.5 text-xs font-medium text-[#f5f6f8] transition-colors hover:border-[#d8dce3]"
                 >
                   <span>View Project</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#C5AA78]" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#d8dce3]" />
                 </button>
               </div>
-              <p className="font-mono-tech text-[10px] text-[#94a5bd]/80">
+              <p className="font-mono-tech text-[10px] text-[#9399a6]/80">
                 CATEGORY // {flagship.category.toUpperCase()}
               </p>
             </div>
           </div>
 
           {/* Right Surface: Dramatic Hardware Photography + Dual Micro-Spec Strip */}
-          <div className="relative flex flex-col justify-between bg-[#060b16] lg:col-span-7">
+          <div className="relative flex flex-col justify-between bg-[#060608] lg:col-span-7">
             <div className="group relative flex-1 overflow-hidden">
               <MediaFrame
                 asset={flagship.media}
@@ -133,16 +133,16 @@ export function FeaturedProjectsSection() {
             </div>
 
             {/* Dual Spec Overlay Strip */}
-            <div className="grid gap-px bg-[#8fb8e8]/12 sm:grid-cols-2">
+            <div className="grid gap-px bg-[#c8ced8]/12 sm:grid-cols-2">
               {flagship.specifications.slice(0, 2).map((spec) => (
                 <div
                   key={spec.label}
-                  className="bg-[#0a1222]/95 px-6 py-4 backdrop-blur-md"
+                  className="bg-[#0c0d10]/95 px-6 py-4 backdrop-blur-md"
                 >
-                  <div className="font-mono-tech text-[10px] tracking-[0.15em] text-[#C5AA78] uppercase">
+                  <div className="font-mono-tech text-[10px] tracking-[0.15em] text-[#d8dce3] uppercase">
                     {spec.label}
                   </div>
-                  <div className="mt-1 font-display text-sm font-semibold text-[#f1f5fb]">
+                  <div className="mt-1 font-display text-sm font-semibold text-[#f5f6f8]">
                     {spec.value}
                   </div>
                 </div>
@@ -166,7 +166,7 @@ export function FeaturedProjectsSection() {
             return (
               <article
                 key={project.id}
-                className={`group nx-surface overflow-hidden rounded-[24px] transition-all duration-300 hover:border-[#C5AA78]/38 ${spanClass} ${
+                className={`group nx-surface overflow-hidden rounded-[24px] transition-all duration-300 hover:border-[#d8dce3]/38 ${spanClass} ${
                   isWideRow ? 'grid lg:grid-cols-12' : 'flex flex-col'
                 }`}
               >
@@ -189,7 +189,7 @@ export function FeaturedProjectsSection() {
                 >
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[#C5AA78]">
+                      <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[#d8dce3]">
                         {project.code}
                       </span>
                       <StatusBadge
@@ -198,33 +198,33 @@ export function FeaturedProjectsSection() {
                       />
                     </div>
 
-                    <h3 className="font-display text-xl font-semibold tracking-tight text-[#f1f5fb] sm:text-2xl">
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-[#f5f6f8] sm:text-2xl">
                       {project.name}{' '}
                       {project.italicAccent && (
-                        <span className="font-editorial text-[1.08em] font-normal italic text-[#8fb8e8]">
+                        <span className="font-editorial text-[1.08em] font-normal italic text-[#c8ced8]">
                           — {project.italicAccent}
                         </span>
                       )}
                     </h3>
 
-                    <p className="text-sm leading-relaxed text-[#94a5bd]">
+                    <p className="text-sm leading-relaxed text-[#9399a6]">
                       {project.summary}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#8fb8e8]/12 pt-4">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#c8ced8]/12 pt-4">
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => openProjectModal(project.slug)}
-                        className="text-xs font-medium text-[#8fb8e8] transition-colors hover:text-[#f1f5fb]"
+                        className="text-xs font-medium text-[#c8ced8] transition-colors hover:text-[#f5f6f8]"
                       >
                         Quick Spec
                       </button>
                       <button
                         type="button"
                         onClick={() => inspectInAxiom(project)}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#C5AA78] transition-colors hover:text-[#f1f5fb]"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#d8dce3] transition-colors hover:text-[#f5f6f8]"
                       >
                         <Sparkles className="h-3 w-3" />
                         <span>Ask AXIOM</span>
@@ -233,7 +233,7 @@ export function FeaturedProjectsSection() {
                     <button
                       type="button"
                       onClick={() => navigate(`/lab/${project.slug}`)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f1f5fb] transition-colors group-hover:text-[#C5AA78]"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f5f6f8] transition-colors group-hover:text-[#d8dce3]"
                     >
                       <span>View Project</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

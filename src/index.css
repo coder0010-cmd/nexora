@@ -3,20 +3,20 @@
 
 @layer base {
   :root {
-    --nx-bg-primary: #060b16;
-    --nx-bg-secondary: #0a1222;
-    --nx-bg-card: #0f1a30;
-    --nx-bg-elevated: #162542;
-    --nx-accent: #2563eb;
-    --nx-mint: #8fb8e8;
-    --nx-gold: #c5aa78;
-    --nx-text-primary: #f1f5fb;
-    --nx-text-secondary: #94a5bd;
+    --nx-bg-primary: #060608;
+    --nx-bg-secondary: #0c0d10;
+    --nx-bg-card: #111216;
+    --nx-bg-elevated: #1a1c22;
+    --nx-accent: #cfd5de;
+    --nx-mint: #c8ced8;
+    --nx-gold: #d8dce3;
+    --nx-text-primary: #f5f6f8;
+    --nx-text-secondary: #9399a6;
     --nx-scroll: 0;
 
-    --nx-border: rgba(143, 184, 232, 0.13);
-    --nx-border-strong: rgba(143, 184, 232, 0.26);
-    --nx-border-gold: rgba(197, 170, 120, 0.3);
+    --nx-border: rgba(200, 206, 216, 0.13);
+    --nx-border-strong: rgba(200, 206, 216, 0.26);
+    --nx-border-gold: rgba(232, 236, 242, 0.3);
 
     --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -75,96 +75,107 @@
 }
 
 .hlx-panel {
-  background-color: rgba(10, 18, 34, 0.94);
+  background-color: rgba(12, 13, 16, 0.94);
   border: 1px solid var(--nx-border);
 }
 
-/* Void-black & midnight sapphire sci-fi atmospheric layers evolving with scroll */
+/* Stealth Matte Black × Brushed Graphite × Platinum Atmosphere */
 .nx-atmosphere {
-  background-color: #04070d;
+  background-color: #020203;
   background-image:
     radial-gradient(
-      ellipse 80% 48% at 50% calc(-6% + var(--nx-scroll, 0) * 16%),
-      rgba(29, 78, 216, 0.28),
-      transparent 72%
+      ellipse 78% 44% at 50% calc(-8% + var(--nx-scroll, 0) * 14%),
+      rgba(255, 255, 255, 0.085),
+      transparent 68%
     ),
     radial-gradient(
       circle at calc(82% - var(--nx-scroll, 0) * 32%) calc(22% + var(--nx-scroll, 0) * 34%),
-      rgba(197, 170, 120, 0.085),
-      transparent 48%
+      rgba(216, 220, 227, 0.055),
+      transparent 44%
     ),
     radial-gradient(
       circle at calc(16% + var(--nx-scroll, 0) * 28%) 64%,
-      rgba(30, 58, 138, 0.18),
-      transparent 54%
+      rgba(165, 172, 184, 0.05),
+      transparent 50%
     );
 }
 
-/* Visible A. Circuit atmosphere + C. Topographic contour backdrop */
+/* Precision CNC Drafting Grid + Fine Dot Matrix */
 .nx-ambient-circuit {
   background-image:
-    linear-gradient(rgba(143, 184, 232, 0.085) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(143, 184, 232, 0.085) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 92% 82% at 50% 28%, #000 18%, transparent 84%);
-  mask-image: radial-gradient(ellipse 92% 82% at 50% 28%, #000 18%, transparent 84%);
+    radial-gradient(rgba(220, 224, 232, 0.14) 0.9px, transparent 0.9px),
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px, 84px 84px, 84px 84px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 28%, #000 18%, transparent 84%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 28%, #000 18%, transparent 84%);
   transform: translate3d(0, calc(var(--nx-scroll, 0) * -28px), 0);
   will-change: transform;
 }
 
 .nx-ambient-topo {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' fill='none'%3E%3Cpath d='M-40 120C90 70 190 190 320 140C450 90 520 20 660 80' stroke='%238FB8E8' stroke-opacity='0.14' stroke-width='1.1'/%3E%3Cpath d='M-40 160C110 110 210 230 340 180C470 130 530 60 660 120' stroke='%238FB8E8' stroke-opacity='0.10' stroke-width='1'/%3E%3Cpath d='M-40 300C80 230 220 350 360 280C500 210 560 290 660 240' stroke='%23C5AA78' stroke-opacity='0.13' stroke-width='1.1'/%3E%3Cpath d='M-40 340C100 270 240 390 380 320C510 255 570 330 660 280' stroke='%238FB8E8' stroke-opacity='0.10' stroke-width='1'/%3E%3Cpath d='M-40 470C120 420 210 520 370 460C500 410 560 460 660 430' stroke='%238FB8E8' stroke-opacity='0.12' stroke-width='1'/%3E%3Ccircle cx='460' cy='190' r='54' stroke='%238FB8E8' stroke-opacity='0.10' stroke-width='1'/%3E%3Ccircle cx='460' cy='190' r='92' stroke='%238FB8E8' stroke-opacity='0.07' stroke-width='1'/%3E%3Ccircle cx='140' cy='410' r='68' stroke='%23C5AA78' stroke-opacity='0.11' stroke-width='1'/%3E%3Ccircle cx='140' cy='410' r='112' stroke='%238FB8E8' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' fill='none'%3E%3Cpath d='M-40 120C90 70 190 190 320 140C450 90 520 20 660 80' stroke='%23E4E8EE' stroke-opacity='0.095' stroke-width='1'/%3E%3Cpath d='M-40 160C110 110 210 230 340 180C470 130 530 60 660 120' stroke='%23A3A8B2' stroke-opacity='0.07' stroke-width='1'/%3E%3Cpath d='M-40 300C80 230 220 350 360 280C500 210 560 290 660 240' stroke='%23FFFFFF' stroke-opacity='0.085' stroke-width='1'/%3E%3Cpath d='M-40 340C100 270 240 390 380 320C510 255 570 330 660 280' stroke='%23A3A8B2' stroke-opacity='0.065' stroke-width='1'/%3E%3Cpath d='M-40 470C120 420 210 520 370 460C500 410 560 460 660 430' stroke='%23E4E8EE' stroke-opacity='0.08' stroke-width='1'/%3E%3Ccircle cx='460' cy='190' r='54' stroke='%23E4E8EE' stroke-opacity='0.06' stroke-width='1'/%3E%3Ccircle cx='460' cy='190' r='92' stroke='%23A3A8B2' stroke-opacity='0.045' stroke-width='1'/%3E%3Ccircle cx='140' cy='410' r='68' stroke='%23FFFFFF' stroke-opacity='0.065' stroke-width='1'/%3E%3Ccircle cx='140' cy='410' r='112' stroke='%23A3A8B2' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
   background-size: 620px 620px;
   transform: translate3d(0, calc(var(--nx-scroll, 0) * -52px), 0);
   will-change: transform;
-  opacity: calc(0.68 + var(--nx-scroll, 0) * 0.3);
+  opacity: calc(0.68 + var(--nx-scroll, 0) * 0.28);
 }
 
 .nx-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.042'/%3E%3C/svg%3E");
 }
 
-/* Layered dark translucent architectural glass surfaces */
+/* Monochrome brushed-platinum treatment for all photography inside cards */
+.nx-platinum-img {
+  filter: grayscale(0.96) contrast(1.14) brightness(0.88);
+}
+
+.group:hover .nx-platinum-img,
+.nx-platinum-img:hover {
+  filter: grayscale(0.62) contrast(1.18) brightness(0.98);
+}
+
+/* Matte graphite & titanium translucent surfaces */
 .nx-surface {
   background: linear-gradient(
     180deg,
-    rgba(15, 26, 48, 0.64) 0%,
-    rgba(8, 14, 26, 0.84) 100%
+    rgba(20, 22, 26, 0.72) 0%,
+    rgba(9, 10, 13, 0.9) 100%
   );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--nx-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
-    inset 0 1px 0 0 rgba(241, 245, 251, 0.055),
-    0 20px 50px -26px rgba(0, 0, 0, 0.78);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 22px 54px -26px rgba(0, 0, 0, 0.9);
 }
 
 .nx-surface-elevated {
   background: linear-gradient(
     180deg,
-    rgba(18, 30, 54, 0.7) 0%,
-    rgba(10, 18, 34, 0.88) 100%
+    rgba(26, 28, 34, 0.78) 0%,
+    rgba(11, 12, 16, 0.92) 100%
   );
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--nx-border-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow:
-    inset 0 1px 0 0 rgba(197, 170, 120, 0.09),
-    0 24px 60px -24px rgba(0, 0, 0, 0.82);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 28px 70px -24px rgba(0, 0, 0, 0.92);
 }
 
 .nx-nav-glass {
-  background: rgba(4, 8, 18, 0.78);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid rgba(143, 184, 232, 0.16);
+  background: rgba(6, 6, 8, 0.82);
+  backdrop-filter: blur(22px) saturate(110%);
+  -webkit-backdrop-filter: blur(22px) saturate(110%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
-    inset 0 1px 0 rgba(241, 245, 251, 0.06),
-    0 18px 45px -18px rgba(0, 0, 0, 0.82);
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 18px 45px -18px rgba(0, 0, 0, 0.92);
 }
 
 .nx-hairline-gold {
-  border-color: rgba(197, 170, 120, 0.28);
+  border-color: rgba(232, 236, 242, 0.28);
 }
 
 /* Precision circuit trace animation */
@@ -252,8 +263,8 @@
   opacity: var(--nx-spot-opacity, 0);
   background: radial-gradient(
     420px circle at var(--nx-mx, 50%) var(--nx-my, 50%),
-    rgba(197, 170, 120, 0.12),
-    rgba(37, 99, 235, 0.12) 34%,
+    rgba(232, 236, 242, 0.12),
+    rgba(216, 220, 227, 0.12) 34%,
     transparent 72%
   );
   transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -272,8 +283,8 @@
   opacity: var(--nx-spot-opacity, 0);
   background: radial-gradient(
     260px circle at var(--nx-mx, 50%) var(--nx-my, 50%),
-    rgba(197, 170, 120, 0.42),
-    rgba(143, 184, 232, 0.24) 45%,
+    rgba(232, 236, 242, 0.42),
+    rgba(200, 206, 216, 0.24) 45%,
     transparent 75%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -286,8 +297,8 @@
 /* Interactive hero perspective grid */
 .nx-hero-grid {
   background-image:
-    linear-gradient(rgba(143, 184, 232, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(143, 184, 232, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(200, 206, 216, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 206, 216, 0.05) 1px, transparent 1px);
   background-size: 44px 44px;
   -webkit-mask-image: radial-gradient(ellipse 68% 60% at 50% 40%, #000 18%, transparent 74%);
   mask-image: radial-gradient(ellipse 68% 60% at 50% 40%, #000 18%, transparent 74%);
@@ -302,12 +313,12 @@
    X-RAY CAD BLUEPRINT MODE  (activated via html[data-xray="on"])
    ============================================================ */
 html[data-xray="on"] .nx-atmosphere {
-  background-color: #020408;
+  background-color: #010102;
   background-image:
-    linear-gradient(rgba(143, 184, 232, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(143, 184, 232, 0.075) 1px, transparent 1px),
-    linear-gradient(rgba(197, 170, 120, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(197, 170, 120, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(200, 206, 216, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 206, 216, 0.075) 1px, transparent 1px),
+    linear-gradient(rgba(232, 236, 242, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 236, 242, 0.03) 1px, transparent 1px);
   background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
 }
 
@@ -316,7 +327,7 @@ html[data-xray="on"] .nx-ambient-topo {
 }
 
 html[data-xray="on"] .nx-section-bp {
-  outline: 1px dashed rgba(143, 184, 232, 0.16);
+  outline: 1px dashed rgba(200, 206, 216, 0.16);
   outline-offset: -1px;
 }
 
@@ -327,10 +338,10 @@ html[data-xray="on"] .nx-section-bp::before {
   left: 16px;
   z-index: 25;
   padding: 2px 8px;
-  border: 1px solid rgba(197, 170, 120, 0.45);
+  border: 1px solid rgba(232, 236, 242, 0.45);
   border-radius: 4px;
-  background: rgba(2, 4, 8, 0.92);
-  color: #c5aa78;
+  background: rgba(2, 2, 3, 0.92);
+  color: #d8dce3;
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.16em;
@@ -344,7 +355,7 @@ html[data-xray="on"] .nx-section-bp::after {
   top: 8px;
   right: 14px;
   z-index: 25;
-  color: rgba(143, 184, 232, 0.6);
+  color: rgba(200, 206, 216, 0.6);
   font-family: var(--font-mono);
   font-size: 13px;
   pointer-events: none;
@@ -352,13 +363,13 @@ html[data-xray="on"] .nx-section-bp::after {
 
 html[data-xray="on"] .nx-surface,
 html[data-xray="on"] .nx-surface-elevated {
-  background: rgba(2, 4, 8, 0.56);
-  border-color: rgba(143, 184, 232, 0.34);
-  box-shadow: inset 0 0 0 1px rgba(197, 170, 120, 0.08);
+  background: rgba(2, 2, 3, 0.56);
+  border-color: rgba(200, 206, 216, 0.34);
+  box-shadow: inset 0 0 0 1px rgba(232, 236, 242, 0.08);
 }
 
 html[data-xray="on"] img {
-  filter: grayscale(0.65) contrast(1.12) brightness(0.78);
+  filter: grayscale(1) contrast(1.3) brightness(0.76);
 }
 
 /* Custom sleek scrollbars */
@@ -368,17 +379,17 @@ html[data-xray="on"] img {
 }
 
 ::-webkit-scrollbar-track {
-  background: #060b16;
+  background: #060608;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #162542;
+  background: #1a1c22;
   border-radius: 999px;
-  border: 2px solid #060b16;
+  border: 2px solid #060608;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2563eb;
+  background: #cfd5de;
 }
 
 /* Respect reduced motion preferences */

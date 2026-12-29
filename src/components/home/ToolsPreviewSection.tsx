@@ -25,17 +25,17 @@ export function ToolsPreviewSection() {
           {featuredTools.map((tool) => (
             <article
               key={tool.id}
-              className="group nx-surface flex flex-col justify-between rounded-[24px] p-6 transition-all duration-300 hover:border-[#C5AA78]/40 sm:p-7"
+              className="group nx-surface flex flex-col justify-between rounded-[24px] p-6 transition-all duration-300 hover:border-[#d8dce3]/40 sm:p-7"
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3.5">
                     <ToolIcon name={tool.iconName} size="md" />
                     <div>
-                      <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#C5AA78] uppercase">
+                      <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#d8dce3] uppercase">
                         {tool.code} · {tool.category}
                       </span>
-                      <h3 className="mt-0.5 font-display text-xl font-semibold text-[#f1f5fb]">
+                      <h3 className="mt-0.5 font-display text-xl font-semibold text-[#f5f6f8]">
                         {tool.name}
                       </h3>
                     </div>
@@ -43,34 +43,34 @@ export function ToolsPreviewSection() {
                   <StatusBadge label={tool.status} tone="gold" />
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-[#94a5bd]">
+                <p className="mt-4 text-sm leading-relaxed text-[#9399a6]">
                   {tool.description}
                 </p>
 
                 {/* Micro preview of schema hook readiness */}
-                <div className="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-[#8fb8e8]/12 bg-[#060b16]/70 px-3.5 py-2.5 text-[11px]">
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#2563eb]" />
-                  <span className="text-[#94a5bd]">Adapter Hook:</span>
-                  <code className="font-mono-tech text-[#8fb8e8]">
+                <div className="mt-5 flex flex-wrap items-center gap-2 rounded-xl border border-[#c8ced8]/12 bg-[#060608]/70 px-3.5 py-2.5 text-[11px]">
+                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#cfd5de]" />
+                  <span className="text-[#9399a6]">Adapter Hook:</span>
+                  <code className="font-mono-tech text-[#c8ced8]">
                     {tool.integrationHook.adapterId}
                   </code>
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#8fb8e8]/12 pt-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#c8ced8]/12 pt-4">
                 <button
                   type="button"
                   onClick={() => openToolModal(tool.slug)}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#8fb8e8]/24 bg-[#162542]/75 px-4 py-2 text-xs font-semibold text-[#f1f5fb] transition-all hover:border-[#C5AA78]/55 hover:bg-[#2563eb]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#c8ced8]/24 bg-[#1a1c22]/75 px-4 py-2 text-xs font-semibold text-[#f5f6f8] transition-all hover:border-[#f5f6f8] hover:bg-[#f5f6f8] hover:text-[#050507]"
                 >
                   <span>Open Tool Interface</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#C5AA78] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#d8dce3] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => navigate(`/tools/${tool.slug}`)}
-                  className="text-xs text-[#94a5bd] transition-colors hover:text-[#f1f5fb]"
+                  className="text-xs text-[#9399a6] transition-colors hover:text-[#f5f6f8]"
                 >
                   Full Workbench →
                 </button>

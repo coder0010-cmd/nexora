@@ -26,7 +26,7 @@ export function TechDiscoveriesSection() {
         {leadArticle && (
           <article
             onClick={() => navigate(`/explorer/${leadArticle.slug}`)}
-            className="group nx-surface mt-12 grid cursor-pointer overflow-hidden rounded-[28px] transition-all duration-300 hover:border-[#C5AA78]/45 lg:grid-cols-12"
+            className="group nx-surface mt-12 grid cursor-pointer overflow-hidden rounded-[28px] transition-all duration-300 hover:border-[#d8dce3]/45 lg:grid-cols-12"
           >
             <div className="lg:col-span-7">
               <MediaFrame
@@ -38,38 +38,38 @@ export function TechDiscoveriesSection() {
 
             <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-5">
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[#94a5bd]">
-                  <span className="font-mono-tech text-[#C5AA78]">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-[#9399a6]">
+                  <span className="font-mono-tech text-[#d8dce3]">
                     {leadArticle.issueNumber}
                   </span>
                   <span>·</span>
                   <span>{leadArticle.publishedAt}</span>
                   <span>·</span>
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3 w-3 text-[#8fb8e8]" />
+                    <Clock className="h-3 w-3 text-[#c8ced8]" />
                     {leadArticle.readTime}
                   </span>
                 </div>
 
-                <h3 className="font-display text-2xl font-semibold leading-[1.2] tracking-tight text-[#f1f5fb] sm:text-3xl">
+                <h3 className="font-display text-2xl font-semibold leading-[1.2] tracking-tight text-[#f5f6f8] sm:text-3xl">
                   {leadArticle.title}{' '}
                   {leadArticle.italicAccent && (
-                    <span className="block font-editorial text-[1.12em] font-normal italic text-[#8fb8e8]">
+                    <span className="block font-editorial text-[1.12em] font-normal italic text-[#c8ced8]">
                       {leadArticle.italicAccent}
                     </span>
                   )}
                 </h3>
 
-                <p className="text-sm leading-relaxed text-[#94a5bd] sm:text-[15px]">
+                <p className="text-sm leading-relaxed text-[#9399a6] sm:text-[15px]">
                   {leadArticle.excerpt}
                 </p>
               </div>
 
-              <div className="mt-7 flex items-center justify-between border-t border-[#8fb8e8]/12 pt-5">
-                <span className="font-mono-tech text-[11px] text-[#8fb8e8]">
+              <div className="mt-7 flex items-center justify-between border-t border-[#c8ced8]/12 pt-5">
+                <span className="font-mono-tech text-[11px] text-[#c8ced8]">
                   {leadArticle.authorLabel}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f1f5fb] transition-colors group-hover:text-[#C5AA78]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f5f6f8] transition-colors group-hover:text-[#d8dce3]">
                   <span>Read Monograph</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
@@ -84,7 +84,7 @@ export function TechDiscoveriesSection() {
             <article
               key={article.id}
               onClick={() => navigate(`/explorer/${article.slug}`)}
-              className="group nx-surface flex cursor-pointer flex-col overflow-hidden rounded-[22px] transition-all duration-300 hover:border-[#C5AA78]/40"
+              className="group nx-surface flex cursor-pointer flex-col overflow-hidden rounded-[22px] transition-all duration-300 hover:border-[#d8dce3]/40"
             >
               <MediaFrame
                 asset={article.coverImage}
@@ -94,29 +94,29 @@ export function TechDiscoveriesSection() {
 
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div className="space-y-3">
-                  <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.12em] text-[#C5AA78]">
+                  <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.12em] text-[#d8dce3]">
                     <span>{article.issueNumber}</span>
-                    <span className="text-[#8fb8e8]/35">/</span>
-                    <span className="text-[#94a5bd]">{article.publishedAt}</span>
+                    <span className="text-[#c8ced8]/35">/</span>
+                    <span className="text-[#9399a6]">{article.publishedAt}</span>
                   </div>
 
-                  <h3 className="font-display text-lg font-semibold leading-snug text-[#f1f5fb] transition-colors group-hover:text-[#8fb8e8]">
+                  <h3 className="font-display text-lg font-semibold leading-snug text-[#f5f6f8] transition-colors group-hover:text-[#c8ced8]">
                     {article.title}{' '}
                     {article.italicAccent && (
-                      <span className="font-editorial text-[1.12em] font-normal italic text-[#8fb8e8]">
+                      <span className="font-editorial text-[1.12em] font-normal italic text-[#c8ced8]">
                         {article.italicAccent}
                       </span>
                     )}
                   </h3>
 
-                  <p className="line-clamp-3 text-xs leading-relaxed text-[#94a5bd] sm:text-sm">
+                  <p className="line-clamp-3 text-xs leading-relaxed text-[#9399a6] sm:text-sm">
                     {article.excerpt}
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[#8fb8e8]/10 pt-4 text-xs">
-                  <span className="text-[#94a5bd]">{article.readTime}</span>
-                  <span className="inline-flex items-center gap-1 font-medium text-[#f1f5fb] group-hover:text-[#C5AA78]">
+                <div className="mt-5 flex items-center justify-between border-t border-[#c8ced8]/10 pt-4 text-xs">
+                  <span className="text-[#9399a6]">{article.readTime}</span>
+                  <span className="inline-flex items-center gap-1 font-medium text-[#f5f6f8] group-hover:text-[#d8dce3]">
                     Read More
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>

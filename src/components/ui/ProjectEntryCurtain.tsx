@@ -56,20 +56,20 @@ export function ProjectEntryCurtain() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[70] flex items-center justify-center bg-[#020408]/96 backdrop-blur-xl transition-opacity duration-300 ${
+      className={`pointer-events-none fixed inset-0 z-[70] flex items-center justify-center bg-[#010102]/96 backdrop-blur-xl transition-opacity duration-300 ${
         phase === 'enter' ? 'opacity-100' : 'opacity-0'
       }`}
     >
       <div className="flex flex-col items-center gap-2 text-center">
-        <div className="flex items-center gap-3 font-mono-tech text-[10px] tracking-[0.26em] text-[#C5AA78] uppercase">
-          <span className="h-px w-8 bg-[#C5AA78]/50" />
+        <div className="flex items-center gap-3 font-mono-tech text-[10px] tracking-[0.26em] text-[#d8dce3] uppercase">
+          <span className="h-px w-8 bg-[#d8dce3]/50" />
           <span>{chapter.code}</span>
-          <span className="h-px w-8 bg-[#C5AA78]/50" />
+          <span className="h-px w-8 bg-[#d8dce3]/50" />
         </div>
-        <div className="font-display text-3xl font-semibold tracking-tight text-[#f1f5fb] sm:text-5xl">
+        <div className="font-display text-3xl font-semibold tracking-tight text-[#f5f6f8] sm:text-5xl">
           {chapter.title}
         </div>
-        <span className="mt-2 h-px w-24 bg-gradient-to-r from-transparent via-[#8fb8e8]/70 to-transparent" />
+        <span className="mt-2 h-px w-24 bg-gradient-to-r from-transparent via-[#c8ced8]/70 to-transparent" />
       </div>
     </div>
   );

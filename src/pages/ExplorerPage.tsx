@@ -44,7 +44,7 @@ function ArticleReadingRoom({ article }: { article: TechArticle }) {
         className="fixed inset-x-0 top-0 z-40 h-[2px] bg-transparent"
       >
         <div
-          className="h-full bg-gradient-to-r from-[#2563eb] via-[#8fb8e8] to-[#C5AA78] transition-all duration-150"
+          className="h-full bg-gradient-to-r from-[#cfd5de] via-[#c8ced8] to-[#d8dce3] transition-all duration-150"
           style={{ width: `${readProgress}%` }}
         />
       </div>
@@ -53,7 +53,7 @@ function ArticleReadingRoom({ article }: { article: TechArticle }) {
         <button
           type="button"
           onClick={() => navigate('/explorer')}
-          className="inline-flex items-center gap-2 rounded-full border border-[#8fb8e8]/20 bg-[#0f1a30]/65 px-4 py-2 text-xs font-medium text-[#94a5bd] transition-colors hover:border-[#C5AA78]/45 hover:text-[#f1f5fb]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#c8ced8]/20 bg-[#111216]/65 px-4 py-2 text-xs font-medium text-[#9399a6] transition-colors hover:border-[#d8dce3]/45 hover:text-[#f5f6f8]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Tech Explorer</span>
@@ -61,39 +61,39 @@ function ArticleReadingRoom({ article }: { article: TechArticle }) {
 
         {/* Masthead Header */}
         <header className="mt-8 space-y-5">
-          <div className="flex flex-wrap items-center gap-3 font-mono-tech text-xs text-[#C5AA78]">
+          <div className="flex flex-wrap items-center gap-3 font-mono-tech text-xs text-[#d8dce3]">
             <span>{article.issueNumber}</span>
-            <span className="text-[#8fb8e8]/35">/</span>
-            <span className="text-[#8fb8e8]">{article.category}</span>
-            <span className="text-[#8fb8e8]/35">/</span>
-            <span className="text-[#94a5bd]">{article.publishedAt}</span>
-            <span className="text-[#8fb8e8]/35">/</span>
-            <span className="inline-flex items-center gap-1 text-[#94a5bd]">
+            <span className="text-[#c8ced8]/35">/</span>
+            <span className="text-[#c8ced8]">{article.category}</span>
+            <span className="text-[#c8ced8]/35">/</span>
+            <span className="text-[#9399a6]">{article.publishedAt}</span>
+            <span className="text-[#c8ced8]/35">/</span>
+            <span className="inline-flex items-center gap-1 text-[#9399a6]">
               <Clock className="h-3.5 w-3.5" />
               {article.readTime}
             </span>
           </div>
 
-          <h1 className="font-display text-3xl font-semibold leading-[1.15] tracking-tight text-[#f1f5fb] sm:text-5xl">
+          <h1 className="font-display text-3xl font-semibold leading-[1.15] tracking-tight text-[#f5f6f8] sm:text-5xl">
             {article.title}{' '}
             {article.italicAccent && (
-              <span className="block font-editorial text-[1.12em] font-normal italic text-[#8fb8e8]">
+              <span className="block font-editorial text-[1.12em] font-normal italic text-[#c8ced8]">
                 {article.italicAccent}
               </span>
             )}
           </h1>
 
-          <p className="text-base leading-relaxed text-[#94a5bd] sm:text-lg">
+          <p className="text-base leading-relaxed text-[#9399a6] sm:text-lg">
             {article.excerpt}
           </p>
 
-          <div className="flex items-center justify-between border-y border-[#8fb8e8]/14 py-3 text-xs text-[#94a5bd]">
+          <div className="flex items-center justify-between border-y border-[#c8ced8]/14 py-3 text-xs text-[#9399a6]">
             <span>By {article.authorLabel}</span>
             <div className="flex flex-wrap gap-2">
               {article.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-[#8fb8e8]/18 bg-[#0a1222] px-2.5 py-0.5 font-mono-tech text-[10px] text-[#8fb8e8]"
+                  className="rounded-full border border-[#c8ced8]/18 bg-[#0c0d10] px-2.5 py-0.5 font-mono-tech text-[10px] text-[#c8ced8]"
                 >
                   {tag}
                 </span>
@@ -106,12 +106,12 @@ function ArticleReadingRoom({ article }: { article: TechArticle }) {
         <div className="mt-8">
           <MediaFrame
             asset={article.coverImage}
-            aspectClass="aspect-[16/9] rounded-[24px] border border-[#8fb8e8]/16"
+            aspectClass="aspect-[16/9] rounded-[24px] border border-[#c8ced8]/16"
             hoverZoom={false}
             priority
           />
           {article.coverImage.caption && (
-            <p className="mt-2.5 font-mono-tech text-[11px] text-[#94a5bd]">
+            <p className="mt-2.5 font-mono-tech text-[11px] text-[#9399a6]">
               {article.coverImage.caption}
             </p>
           )}
@@ -119,7 +119,7 @@ function ArticleReadingRoom({ article }: { article: TechArticle }) {
 
         {/* Key Takeaways Box */}
         <div className="nx-surface mt-10 rounded-2xl p-6">
-          <div className="mb-3 flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.16em] text-[#C5AA78] uppercase">
+          <div className="mb-3 flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.16em] text-[#d8dce3] uppercase">
             <BookOpen className="h-3.5 w-3.5" />
             <span>Key Architectural Takeaways</span>
           </div>
@@ -127,9 +127,9 @@ function ArticleReadingRoom({ article }: { article: TechArticle }) {
             {article.keyTakeaways.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#f1f5fb]/90"
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#f5f6f8]/90"
               >
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C5AA78]" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d8dce3]" />
                 <span>{item}</span>
               </li>
             ))}
@@ -140,16 +140,16 @@ function ArticleReadingRoom({ article }: { article: TechArticle }) {
         <div className="mt-10 space-y-10">
           {article.sections.map((section) => (
             <section key={section.heading} className="space-y-4">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-[#f1f5fb]">
+              <h2 className="font-display text-2xl font-semibold tracking-tight text-[#f5f6f8]">
                 {section.heading}
               </h2>
-              <div className="space-y-4 text-base leading-[1.78] text-[#94a5bd] sm:text-[17px]">
+              <div className="space-y-4 text-base leading-[1.78] text-[#9399a6] sm:text-[17px]">
                 {section.body.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
               </div>
               {section.pullQuote && (
-                <blockquote className="my-6 border-l-2 border-[#C5AA78] bg-[#0a1222]/70 py-4 pr-5 pl-6 font-editorial text-2xl leading-snug italic text-[#f1f5fb]">
+                <blockquote className="my-6 border-l-2 border-[#d8dce3] bg-[#0c0d10]/70 py-4 pr-5 pl-6 font-editorial text-2xl leading-snug italic text-[#f5f6f8]">
                   &ldquo;{section.pullQuote}&rdquo;
                 </blockquote>
               )}
@@ -158,16 +158,16 @@ function ArticleReadingRoom({ article }: { article: TechArticle }) {
         </div>
 
         {/* Related Dispatches */}
-        <div className="mt-16 border-t border-[#8fb8e8]/14 pt-10">
-          <h2 className="font-display text-2xl font-semibold text-[#f1f5fb]">
-            Continue in <span className="font-editorial italic text-[#8fb8e8]">Tech Explorer</span>
+        <div className="mt-16 border-t border-[#c8ced8]/14 pt-10">
+          <h2 className="font-display text-2xl font-semibold text-[#f5f6f8]">
+            Continue in <span className="font-editorial italic text-[#c8ced8]">Tech Explorer</span>
           </h2>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {related.map((item) => (
               <article
                 key={item.id}
                 onClick={() => navigate(`/explorer/${item.slug}`)}
-                className="group nx-surface flex cursor-pointer flex-col overflow-hidden rounded-2xl transition-colors hover:border-[#C5AA78]/40"
+                className="group nx-surface flex cursor-pointer flex-col overflow-hidden rounded-2xl transition-colors hover:border-[#d8dce3]/40"
               >
                 <MediaFrame
                   asset={item.coverImage}
@@ -175,18 +175,18 @@ function ArticleReadingRoom({ article }: { article: TechArticle }) {
                   topRightTag={item.category}
                 />
                 <div className="p-5">
-                  <span className="font-mono-tech text-[10px] text-[#C5AA78]">
+                  <span className="font-mono-tech text-[10px] text-[#d8dce3]">
                     {item.issueNumber} · {item.readTime}
                   </span>
-                  <h3 className="mt-1.5 font-display text-lg font-semibold text-[#f1f5fb]">
+                  <h3 className="mt-1.5 font-display text-lg font-semibold text-[#f5f6f8]">
                     {item.title}{' '}
                     {item.italicAccent && (
-                      <span className="font-editorial italic text-[#8fb8e8]">
+                      <span className="font-editorial italic text-[#c8ced8]">
                         {item.italicAccent}
                       </span>
                     )}
                   </h3>
-                  <div className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#C5AA78]">
+                  <div className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#d8dce3]">
                     <span>Read Monograph</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </div>
@@ -238,17 +238,17 @@ export function ExplorerPage({ slug }: { slug: string | null }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Masthead */}
         <div className="max-w-3xl space-y-4">
-          <div className="flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.18em] text-[#C5AA78] uppercase">
-            <span className="h-px w-6 bg-[#C5AA78]/50" />
+          <div className="flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.18em] text-[#d8dce3] uppercase">
+            <span className="h-px w-6 bg-[#d8dce3]/50" />
             <span>NEXORA // TECH EXPLORER</span>
           </div>
-          <h1 className="font-display text-4xl font-semibold tracking-tight text-[#f1f5fb] sm:text-5xl">
+          <h1 className="font-display text-4xl font-semibold tracking-tight text-[#f5f6f8] sm:text-5xl">
             Dispatches on intelligence,{' '}
-            <span className="font-editorial text-[1.12em] font-normal italic text-[#8fb8e8]">
+            <span className="font-editorial text-[1.12em] font-normal italic text-[#c8ced8]">
               silicon & emerging computation.
             </span>
           </h1>
-          <p className="text-base leading-relaxed text-[#94a5bd]">
+          <p className="text-base leading-relaxed text-[#9399a6]">
             An independent technology publication tracking breakthroughs in semiconductor physics, hardware architecture, robotics, quantum systems, and next-generation compute.
           </p>
         </div>
@@ -256,7 +256,7 @@ export function ExplorerPage({ slug }: { slug: string | null }) {
         {/* Featured Discovery */}
         <article
           onClick={() => navigate(`/explorer/${featuredArticle.slug}`)}
-          className="group nx-surface-elevated mt-10 grid cursor-pointer overflow-hidden rounded-[28px] transition-all hover:border-[#C5AA78]/45 lg:grid-cols-12"
+          className="group nx-surface-elevated mt-10 grid cursor-pointer overflow-hidden rounded-[28px] transition-all hover:border-[#d8dce3]/45 lg:grid-cols-12"
         >
           <div className="lg:col-span-7">
             <MediaFrame
@@ -268,28 +268,28 @@ export function ExplorerPage({ slug }: { slug: string | null }) {
           </div>
           <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-5">
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-2.5 font-mono-tech text-[11px] text-[#C5AA78]">
+              <div className="flex flex-wrap items-center gap-2.5 font-mono-tech text-[11px] text-[#d8dce3]">
                 <span>{featuredArticle.issueNumber}</span>
                 <span>·</span>
-                <span className="text-[#8fb8e8]">{featuredArticle.category}</span>
+                <span className="text-[#c8ced8]">{featuredArticle.category}</span>
                 <span>·</span>
-                <span className="text-[#94a5bd]">{featuredArticle.readTime}</span>
+                <span className="text-[#9399a6]">{featuredArticle.readTime}</span>
               </div>
-              <h2 className="font-display text-2xl font-semibold text-[#f1f5fb] sm:text-3xl">
+              <h2 className="font-display text-2xl font-semibold text-[#f5f6f8] sm:text-3xl">
                 {featuredArticle.title}{' '}
                 {featuredArticle.italicAccent && (
-                  <span className="block font-editorial text-[1.12em] font-normal italic text-[#8fb8e8]">
+                  <span className="block font-editorial text-[1.12em] font-normal italic text-[#c8ced8]">
                     {featuredArticle.italicAccent}
                   </span>
                 )}
               </h2>
-              <p className="text-sm leading-relaxed text-[#94a5bd]">
+              <p className="text-sm leading-relaxed text-[#9399a6]">
                 {featuredArticle.excerpt}
               </p>
             </div>
-            <div className="mt-6 flex items-center justify-between border-t border-[#8fb8e8]/14 pt-5 text-xs">
-              <span className="text-[#94a5bd]">{featuredArticle.publishedAt}</span>
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#C5AA78]">
+            <div className="mt-6 flex items-center justify-between border-t border-[#c8ced8]/14 pt-5 text-xs">
+              <span className="text-[#9399a6]">{featuredArticle.publishedAt}</span>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#d8dce3]">
                 <span>Read Monograph</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
@@ -298,7 +298,7 @@ export function ExplorerPage({ slug }: { slug: string | null }) {
         </article>
 
         {/* Category Filters & Search */}
-        <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-[#8fb8e8]/14 bg-[#0a1222]/80 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-[#c8ced8]/14 bg-[#0c0d10]/80 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             {EXPLORER_CATEGORIES.map((category) => {
               const active = selectedCategory === category;
@@ -309,8 +309,8 @@ export function ExplorerPage({ slug }: { slug: string | null }) {
                   onClick={() => setSelectedCategory(category)}
                   className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     active
-                      ? 'border-[#C5AA78]/60 bg-[#162542] text-[#f1f5fb]'
-                      : 'border-[#8fb8e8]/15 bg-[#060b16]/70 text-[#94a5bd] hover:text-[#f1f5fb]'
+                      ? 'border-[#d8dce3]/60 bg-[#1a1c22] text-[#f5f6f8]'
+                      : 'border-[#c8ced8]/15 bg-[#060608]/70 text-[#9399a6] hover:text-[#f5f6f8]'
                   }`}
                 >
                   {category}
@@ -320,22 +320,22 @@ export function ExplorerPage({ slug }: { slug: string | null }) {
           </div>
 
           <div className="relative w-full lg:w-72">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#94a5bd]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#9399a6]" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search dispatches..."
               aria-label="Search Tech Explorer articles"
-              className="w-full rounded-xl border border-[#8fb8e8]/18 bg-[#060b16] py-2 pr-3 pl-9 text-xs text-[#f1f5fb] placeholder-[#94a5bd]/60 focus:border-[#C5AA78] focus:outline-none"
+              className="w-full rounded-xl border border-[#c8ced8]/18 bg-[#060608] py-2 pr-3 pl-9 text-xs text-[#f5f6f8] placeholder-[#9399a6]/60 focus:border-[#d8dce3] focus:outline-none"
             />
           </div>
         </div>
 
         {/* Editorial Article Grid */}
         {filteredArticles.length === 0 ? (
-          <div className="mt-12 rounded-2xl border border-[#8fb8e8]/14 bg-[#0a1222]/60 py-16 text-center">
-            <p className="text-sm text-[#f1f5fb]">
+          <div className="mt-12 rounded-2xl border border-[#c8ced8]/14 bg-[#0c0d10]/60 py-16 text-center">
+            <p className="text-sm text-[#f5f6f8]">
               No editorial articles match this filter.
             </p>
             <button
@@ -344,7 +344,7 @@ export function ExplorerPage({ slug }: { slug: string | null }) {
                 setSelectedCategory('All');
                 setSearchQuery('');
               }}
-              className="mt-3 text-xs text-[#C5AA78] hover:underline"
+              className="mt-3 text-xs text-[#d8dce3] hover:underline"
             >
               Show All Disciplines
             </button>
@@ -355,7 +355,7 @@ export function ExplorerPage({ slug }: { slug: string | null }) {
               <article
                 key={article.id}
                 onClick={() => navigate(`/explorer/${article.slug}`)}
-                className="group nx-surface flex cursor-pointer flex-col overflow-hidden rounded-[22px] transition-all hover:border-[#C5AA78]/40"
+                className="group nx-surface flex cursor-pointer flex-col overflow-hidden rounded-[22px] transition-all hover:border-[#d8dce3]/40"
               >
                 <MediaFrame
                   asset={article.coverImage}
@@ -364,26 +364,26 @@ export function ExplorerPage({ slug }: { slug: string | null }) {
                 />
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between font-mono-tech text-[10px] text-[#C5AA78]">
+                    <div className="flex items-center justify-between font-mono-tech text-[10px] text-[#d8dce3]">
                       <span>{article.issueNumber}</span>
-                      <span className="text-[#94a5bd]">{article.publishedAt}</span>
+                      <span className="text-[#9399a6]">{article.publishedAt}</span>
                     </div>
-                    <h3 className="font-display text-xl font-semibold leading-snug text-[#f1f5fb] group-hover:text-[#8fb8e8]">
+                    <h3 className="font-display text-xl font-semibold leading-snug text-[#f5f6f8] group-hover:text-[#c8ced8]">
                       {article.title}{' '}
                       {article.italicAccent && (
-                        <span className="font-editorial italic text-[#8fb8e8]">
+                        <span className="font-editorial italic text-[#c8ced8]">
                           {article.italicAccent}
                         </span>
                       )}
                     </h3>
-                    <p className="line-clamp-3 text-xs leading-relaxed text-[#94a5bd] sm:text-sm">
+                    <p className="line-clamp-3 text-xs leading-relaxed text-[#9399a6] sm:text-sm">
                       {article.excerpt}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#8fb8e8]/12 pt-4 text-xs">
-                    <span className="text-[#94a5bd]">{article.readTime}</span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#f1f5fb] group-hover:text-[#C5AA78]">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#c8ced8]/12 pt-4 text-xs">
+                    <span className="text-[#9399a6]">{article.readTime}</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#f5f6f8] group-hover:text-[#d8dce3]">
                       <span>Read More</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>

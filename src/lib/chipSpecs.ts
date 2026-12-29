@@ -158,4 +158,4 @@ export const GUIDED_TOUR_STEPS: GuidedTourStep[] = [
   },
 ];
 
-export const BUILD_HASH = 'NX-3.0';
+export const BUILD_HASH = 'NX-4.0';

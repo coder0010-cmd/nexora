@@ -32,23 +32,23 @@ export function ResearchPreviewSection() {
               topRightTag="BENCH ARCHIVE"
             />
             <div className="space-y-4 p-6 sm:p-7">
-              <div className="flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.14em] text-[#C5AA78] uppercase">
+              <div className="flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.14em] text-[#d8dce3] uppercase">
                 <FlaskConical className="h-3.5 w-3.5" />
                 <span>Independent Methodology</span>
               </div>
-              <h3 className="font-display text-xl font-semibold text-[#f1f5fb] sm:text-2xl">
+              <h3 className="font-display text-xl font-semibold text-[#f5f6f8] sm:text-2xl">
                 Documenting hypotheses{' '}
-                <span className="font-editorial text-[1.12em] font-normal italic text-[#8fb8e8]">
+                <span className="font-editorial text-[1.12em] font-normal italic text-[#c8ced8]">
                   before they harden into dogma.
                 </span>
               </h3>
-              <p className="text-sm leading-relaxed text-[#94a5bd]">
+              <p className="text-sm leading-relaxed text-[#9399a6]">
                 Each archive entry separates core physical questions, analytical methodology, observed trade-offs, and unanswered bottlenecks across silicon and AI systems.
               </p>
               <button
                 type="button"
                 onClick={() => navigate('/research')}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C5AA78] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#d8dce3] hover:underline"
               >
                 <span>Browse All Research Dossiers</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -65,8 +65,8 @@ export function ResearchPreviewSection() {
                   key={entry.id}
                   className={`rounded-2xl border transition-all duration-300 ${
                     isOpen
-                      ? 'border-[#C5AA78]/40 bg-[#0f1a30]/90'
-                      : 'border-[#8fb8e8]/14 bg-[#0a1222]/75 hover:border-[#8fb8e8]/30'
+                      ? 'border-[#d8dce3]/40 bg-[#111216]/90'
+                      : 'border-[#c8ced8]/14 bg-[#0c0d10]/75 hover:border-[#c8ced8]/30'
                   }`}
                 >
                   <button
@@ -77,24 +77,24 @@ export function ResearchPreviewSection() {
                   >
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono-tech text-[11px] text-[#C5AA78]">
+                        <span className="font-mono-tech text-[11px] text-[#d8dce3]">
                           {entry.referenceCode}
                         </span>
-                        <span className="rounded border border-[#8fb8e8]/18 bg-[#060b16]/75 px-2 py-0.5 text-[10px] font-medium text-[#8fb8e8]">
+                        <span className="rounded border border-[#c8ced8]/18 bg-[#060608]/75 px-2 py-0.5 text-[10px] font-medium text-[#c8ced8]">
                           {entry.type}
                         </span>
-                        <span className="text-xs text-[#94a5bd]">
+                        <span className="text-xs text-[#9399a6]">
                           {entry.category}
                         </span>
                       </div>
-                      <h4 className="font-display text-base font-semibold text-[#f1f5fb] sm:text-lg">
+                      <h4 className="font-display text-base font-semibold text-[#f5f6f8] sm:text-lg">
                         {entry.title}
                       </h4>
                     </div>
 
-                    <div className="mt-1 shrink-0 rounded-full border border-[#8fb8e8]/16 bg-[#060b16]/70 p-1.5 text-[#94a5bd]">
+                    <div className="mt-1 shrink-0 rounded-full border border-[#c8ced8]/16 bg-[#060608]/70 p-1.5 text-[#9399a6]">
                       {isOpen ? (
-                        <ChevronUp className="h-4 w-4 text-[#C5AA78]" />
+                        <ChevronUp className="h-4 w-4 text-[#d8dce3]" />
                       ) : (
                         <ChevronDown className="h-4 w-4" />
                       )}
@@ -102,17 +102,17 @@ export function ResearchPreviewSection() {
                   </button>
 
                   {isOpen && (
-                    <div className="space-y-4 border-t border-[#8fb8e8]/12 px-5 pt-4 pb-5">
-                      <p className="text-sm leading-relaxed text-[#94a5bd]">
+                    <div className="space-y-4 border-t border-[#c8ced8]/12 px-5 pt-4 pb-5">
+                      <p className="text-sm leading-relaxed text-[#9399a6]">
                         {entry.abstract}
                       </p>
 
                       {entry.observations[0] && (
-                        <div className="rounded-xl border border-[#8fb8e8]/12 bg-[#060b16]/75 p-3.5 text-xs">
-                          <span className="font-mono-tech text-[10px] tracking-[0.12em] text-[#8fb8e8] uppercase">
+                        <div className="rounded-xl border border-[#c8ced8]/12 bg-[#060608]/75 p-3.5 text-xs">
+                          <span className="font-mono-tech text-[10px] tracking-[0.12em] text-[#c8ced8] uppercase">
                             Key Observation · {entry.observations[0].parameter}
                           </span>
-                          <p className="mt-1 text-[#f1f5fb]">
+                          <p className="mt-1 text-[#f5f6f8]">
                             {entry.observations[0].observation}
                           </p>
                         </div>
@@ -123,7 +123,7 @@ export function ResearchPreviewSection() {
                         <button
                           type="button"
                           onClick={() => navigate(`/research/${entry.slug}`)}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C5AA78] hover:underline"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#d8dce3] hover:underline"
                         >
                           <span>Open Full Research Note</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />

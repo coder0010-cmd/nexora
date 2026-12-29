@@ -15,7 +15,7 @@
       name="description"
       content="NEXORA is an independent AI innovation and technology platform by Abhishek featuring AETHER-X, Silicon Universe, HELIX Bio-AI, Tokamak Fusion Reactor, PROJECT COSMOS, and AXIOM AI."
     />
-    <meta name="theme-color" content="#060b16" />
+    <meta name="theme-color" content="#060608" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -34,12 +34,12 @@
         align-items: center;
         justify-content: center;
         gap: 1.5rem;
-        background-color: #060b16;
+        background-color: #060608;
         background-image:
-          radial-gradient(circle at 50% 46%, rgba(37, 99, 235, 0.28), transparent 46%),
-          radial-gradient(circle at 50% 46%, rgba(197, 170, 120, 0.08), transparent 62%),
-          linear-gradient(rgba(143, 184, 232, 0.035) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(143, 184, 232, 0.035) 1px, transparent 1px);
+          radial-gradient(circle at 50% 46%, rgba(216, 220, 227, 0.28), transparent 46%),
+          radial-gradient(circle at 50% 46%, rgba(232, 236, 242, 0.08), transparent 62%),
+          linear-gradient(rgba(200, 206, 216, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(200, 206, 216, 0.035) 1px, transparent 1px);
         background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
         opacity: 1;
         transform: scale(1);
@@ -66,7 +66,7 @@
         position: absolute;
         inset: 14%;
         border-radius: 28%;
-        background: radial-gradient(circle, rgba(37, 99, 235, 0.42) 0%, rgba(197, 170, 120, 0.14) 48%, transparent 74%);
+        background: radial-gradient(circle, rgba(216, 220, 227, 0.42) 0%, rgba(232, 236, 242, 0.14) 48%, transparent 74%);
         filter: blur(22px);
         animation: nxBootGlow 2.4s ease-in-out infinite;
       }
@@ -136,13 +136,13 @@
         font-weight: 800;
         letter-spacing: 0.34em;
         text-transform: uppercase;
-        color: #f1f5fb;
+        color: #f5f6f8;
         padding-left: 0.34em;
         line-height: 1;
       }
 
       .nx-boot-brand span {
-        color: #c5aa78;
+        color: #d8dce3;
       }
 
       .nx-boot-bar {
@@ -150,7 +150,7 @@
         width: 148px;
         height: 2px;
         border-radius: 999px;
-        background: rgba(143, 184, 232, 0.16);
+        background: rgba(200, 206, 216, 0.16);
         overflow: hidden;
       }
 
@@ -160,7 +160,7 @@
         inset: 0;
         width: 46%;
         border-radius: 999px;
-        background: linear-gradient(90deg, transparent, #2563eb, #8fb8e8, #c5aa78, transparent);
+        background: linear-gradient(90deg, transparent, #cfd5de, #c8ced8, #d8dce3, transparent);
         animation: nxBootBar 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
       }
 
@@ -169,7 +169,7 @@
         font-size: 10.5px;
         letter-spacing: 0.22em;
         text-transform: uppercase;
-        color: #8fb8e8;
+        color: #c8ced8;
         opacity: 0.82;
         padding-left: 0.22em;
       }
@@ -196,8 +196,8 @@
       }
 
       @keyframes nxCellPulse {
-        0%, 100% { fill: rgba(37, 99, 235, 0.16); stroke: rgba(143, 184, 232, 0.24); }
-        50% { fill: rgba(143, 184, 232, 0.34); stroke: rgba(197, 170, 120, 0.65); }
+        0%, 100% { fill: rgba(216, 220, 227, 0.16); stroke: rgba(200, 206, 216, 0.24); }
+        50% { fill: rgba(200, 206, 216, 0.34); stroke: rgba(232, 236, 242, 0.65); }
       }
 
       @keyframes nxDieScan {
@@ -245,21 +245,21 @@
       }
     </style>
   </head>
-  <body class="bg-[#060b16] text-[#f1f5fb] antialiased selection:bg-[#2563eb]/40 selection:text-[#f1f5fb]">
+  <body class="bg-[#060608] text-[#f5f6f8] antialiased selection:bg-[#cfd5de]/40 selection:text-[#f5f6f8]">
     <div id="nx-boot-loader" role="status" aria-live="polite" aria-label="Loading NEXORA">
       <div class="nx-chip-stage" aria-hidden="true">
         <div class="nx-chip-glow"></div>
         <svg class="nx-chip-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="nxPkgGrad" x1="40" y1="40" x2="160" y2="160" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#162542" />
-              <stop offset="55%" stop-color="#0a1222" />
-              <stop offset="100%" stop-color="#060b16" />
+              <stop offset="0%" stop-color="#1a1c22" />
+              <stop offset="55%" stop-color="#0c0d10" />
+              <stop offset="100%" stop-color="#060608" />
             </linearGradient>
             <linearGradient id="nxScanGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#8fb8e8" stop-opacity="0" />
-              <stop offset="50%" stop-color="#C5AA78" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#8fb8e8" stop-opacity="0" />
+              <stop offset="0%" stop-color="#c8ced8" stop-opacity="0" />
+              <stop offset="50%" stop-color="#d8dce3" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#c8ced8" stop-opacity="0" />
             </linearGradient>
             <clipPath id="nxDieClip">
               <rect x="70" y="70" width="60" height="60" rx="6" />
@@ -268,9 +268,9 @@
 
           <!-- Outer rotating silicon-wafer telemetry ring -->
           <g class="nx-chip-orbit">
-            <circle cx="100" cy="100" r="91" stroke="rgba(143, 184, 232, 0.16)" stroke-width="1" stroke-dasharray="3 9" />
-            <path d="M100 9 A91 91 0 0 1 132 15" stroke="#C5AA78" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
-            <path d="M100 191 A91 91 0 0 1 68 185" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" opacity="0.85" />
+            <circle cx="100" cy="100" r="91" stroke="rgba(200, 206, 216, 0.16)" stroke-width="1" stroke-dasharray="3 9" />
+            <path d="M100 9 A91 91 0 0 1 132 15" stroke="#d8dce3" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+            <path d="M100 191 A91 91 0 0 1 68 185" stroke="#cfd5de" stroke-width="1.5" stroke-linecap="round" opacity="0.85" />
           </g>
 
           <!-- Base IC pins (28 pins across 4 sides) -->
@@ -282,15 +282,15 @@
           </g>
 
           <!-- Animated electrical signal pulses flowing into the chip -->
-          <g stroke="#8fb8e8" stroke-width="2" stroke-linecap="round">
+          <g stroke="#c8ced8" stroke-width="2" stroke-linecap="round">
             <path class="nx-chip-pin-pulse" d="M64 26V44M88 26V44M112 26V44M136 26V44" />
-            <path class="nx-chip-pin-pulse d2" d="M76 174V156M100 174V156M124 174V156" stroke="#C5AA78" />
+            <path class="nx-chip-pin-pulse d2" d="M76 174V156M100 174V156M124 174V156" stroke="#d8dce3" />
             <path class="nx-chip-pin-pulse d3" d="M26 64H44M26 100H44M26 136H44" />
-            <path class="nx-chip-pin-pulse" d="M174 76H156M174 112H156" stroke="#C5AA78" />
+            <path class="nx-chip-pin-pulse" d="M174 76H156M174 112H156" stroke="#d8dce3" />
           </g>
 
           <!-- Gold pin-tip pads -->
-          <g fill="#C5AA78" opacity="0.72">
+          <g fill="#d8dce3" opacity="0.72">
             <circle cx="64" cy="25" r="1.4" /><circle cx="76" cy="25" r="1.4" /><circle cx="88" cy="25" r="1.4" /><circle cx="100" cy="25" r="1.4" /><circle cx="112" cy="25" r="1.4" /><circle cx="124" cy="25" r="1.4" /><circle cx="136" cy="25" r="1.4" />
             <circle cx="64" cy="175" r="1.4" /><circle cx="76" cy="175" r="1.4" /><circle cx="88" cy="175" r="1.4" /><circle cx="100" cy="175" r="1.4" /><circle cx="112" cy="175" r="1.4" /><circle cx="124" cy="175" r="1.4" /><circle cx="136" cy="175" r="1.4" />
             <circle cx="25" cy="64" r="1.4" /><circle cx="25" cy="76" r="1.4" /><circle cx="25" cy="88" r="1.4" /><circle cx="25" cy="100" r="1.4" /><circle cx="25" cy="112" r="1.4" /><circle cx="25" cy="124" r="1.4" /><circle cx="25" cy="136" r="1.4" />
@@ -298,24 +298,24 @@
           </g>
 
           <!-- IC substrate package -->
-          <rect x="44" y="44" width="112" height="112" rx="16" fill="url(#nxPkgGrad)" stroke="rgba(143, 184, 232, 0.34)" stroke-width="1.5" />
-          <rect x="52" y="52" width="96" height="96" rx="11" fill="none" stroke="rgba(143, 184, 232, 0.14)" stroke-width="1" />
+          <rect x="44" y="44" width="112" height="112" rx="16" fill="url(#nxPkgGrad)" stroke="rgba(200, 206, 216, 0.34)" stroke-width="1.5" />
+          <rect x="52" y="52" width="96" height="96" rx="11" fill="none" stroke="rgba(200, 206, 216, 0.14)" stroke-width="1" />
 
           <!-- Gold Pin-1 orientation marker -->
-          <circle cx="57" cy="57" r="2.2" fill="#C5AA78" />
+          <circle cx="57" cy="57" r="2.2" fill="#d8dce3" />
 
           <!-- Inner trace buses converging toward the die -->
-          <g stroke="#2563eb" stroke-width="1.15" stroke-linecap="round" opacity="0.55">
+          <g stroke="#cfd5de" stroke-width="1.15" stroke-linecap="round" opacity="0.55">
             <path d="M52 76L70 76M52 124L70 124M130 76L148 76M130 124L148 124" />
             <path d="M76 52L76 70M124 52L124 70M76 130L76 148M124 130L124 148" />
           </g>
-          <g stroke="#8fb8e8" stroke-width="1.25" stroke-linecap="round">
+          <g stroke="#c8ced8" stroke-width="1.25" stroke-linecap="round">
             <path class="nx-chip-trace" d="M56 56L72 72M144 56L128 72" />
-            <path class="nx-chip-trace d2" d="M56 144L72 128M144 144L128 128" stroke="#C5AA78" />
+            <path class="nx-chip-trace d2" d="M56 144L72 128M144 144L128 128" stroke="#d8dce3" />
           </g>
 
           <!-- Gold-framed silicon die -->
-          <rect x="68" y="68" width="64" height="64" rx="8" fill="#091224" stroke="#C5AA78" stroke-width="1.6" />
+          <rect x="68" y="68" width="64" height="64" rx="8" fill="#0b0c10" stroke="#d8dce3" stroke-width="1.6" />
 
           <!-- Lithography transistor clusters & scan sweep inside the die -->
           <g clip-path="url(#nxDieClip)">
@@ -329,9 +329,9 @@
           </g>
 
           <!-- Inner die core (matches NexoraLogo mark) -->
-          <rect x="85" y="85" width="30" height="30" rx="5" fill="#060b16" stroke="#8fb8e8" stroke-width="1.25" />
-          <circle class="nx-chip-core-ring" cx="100" cy="100" r="8" stroke="#C5AA78" stroke-width="1.1" fill="none" />
-          <circle class="nx-chip-core-dot" cx="100" cy="100" r="4.6" fill="#C5AA78" />
+          <rect x="85" y="85" width="30" height="30" rx="5" fill="#060608" stroke="#c8ced8" stroke-width="1.25" />
+          <circle class="nx-chip-core-ring" cx="100" cy="100" r="8" stroke="#d8dce3" stroke-width="1.1" fill="none" />
+          <circle class="nx-chip-core-dot" cx="100" cy="100" r="4.6" fill="#d8dce3" />
         </svg>
       </div>
 

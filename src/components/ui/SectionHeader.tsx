@@ -34,25 +34,25 @@ export function SectionHeader({
     >
       <div className={isCenter ? 'space-y-3' : 'max-w-2xl space-y-3'}>
         <div
-          className={`flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.18em] text-[#C5AA78] uppercase ${
+          className={`flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.18em] text-[#d8dce3] uppercase ${
             isCenter ? 'justify-center' : ''
           }`}
         >
-          <span className="h-px w-6 bg-[#C5AA78]/50" aria-hidden="true" />
+          <span className="h-px w-6 bg-[#d8dce3]/50" aria-hidden="true" />
           <span>{eyebrow}</span>
         </div>
 
-        <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#f1f5fb] sm:text-4xl lg:text-[2.6rem] lg:leading-[1.12]">
+        <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#f5f6f8] sm:text-4xl lg:text-[2.6rem] lg:leading-[1.12]">
           {title}{' '}
           {italicAccent && (
-            <span className="font-editorial text-[1.14em] font-normal italic text-[#8fb8e8]">
+            <span className="font-editorial text-[1.14em] font-normal italic text-[#c8ced8]">
               {italicAccent}
             </span>
           )}
         </h2>
 
         {subtitle && (
-          <p className="text-sm leading-relaxed text-[#94a5bd] sm:text-base">
+          <p className="text-sm leading-relaxed text-[#9399a6] sm:text-base">
             {subtitle}
           </p>
         )}
@@ -62,10 +62,10 @@ export function SectionHeader({
         <button
           type="button"
           onClick={onAction}
-          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#8fb8e8]/20 bg-[#0f1a30]/70 px-5 py-2.5 text-sm font-medium text-[#f1f5fb] transition-all duration-300 hover:border-[#C5AA78]/50 hover:bg-[#162542] md:self-auto"
+          className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#c8ced8]/20 bg-[#111216]/70 px-5 py-2.5 text-sm font-medium text-[#f5f6f8] transition-all duration-300 hover:border-[#d8dce3]/50 hover:bg-[#1a1c22] md:self-auto"
         >
           <span>{actionLabel}</span>
-          <ArrowUpRight className="h-4 w-4 text-[#C5AA78] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="h-4 w-4 text-[#d8dce3] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </button>
       )}
 

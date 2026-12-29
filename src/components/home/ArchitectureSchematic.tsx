@@ -53,26 +53,26 @@ export function ArchitectureSchematic() {
         onClick={() => navigate(node.targetPath)}
         className={`group w-full rounded-2xl border p-4 text-left transition-all duration-300 ${
           isActive
-            ? 'border-[#C5AA78]/55 bg-[#162542]/85 shadow-[0_14px_34px_-16px_rgba(197,170,120,0.28)]'
-            : 'border-[#8fb8e8]/14 bg-[#0f1a30]/55 hover:border-[#8fb8e8]/35 hover:bg-[#0f1a30]'
+            ? 'border-[#d8dce3]/55 bg-[#1a1c22]/85 shadow-[0_14px_34px_-16px_rgba(232,236,242,0.28)]'
+            : 'border-[#c8ced8]/14 bg-[#111216]/55 hover:border-[#c8ced8]/35 hover:bg-[#111216]'
         }`}
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#C5AA78]">
+          <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#d8dce3]">
             {node.code}
           </span>
           <ArrowUpRight
             className={`h-3.5 w-3.5 transition-all ${
               isActive
-                ? 'translate-x-0.5 -translate-y-0.5 text-[#C5AA78]'
-                : 'text-[#94a5bd] group-hover:text-[#f1f5fb]'
+                ? 'translate-x-0.5 -translate-y-0.5 text-[#d8dce3]'
+                : 'text-[#9399a6] group-hover:text-[#f5f6f8]'
             }`}
           />
         </div>
-        <div className="mt-1.5 font-display text-sm font-semibold text-[#f1f5fb]">
+        <div className="mt-1.5 font-display text-sm font-semibold text-[#f5f6f8]">
           {node.label}
         </div>
-        <div className="mt-0.5 text-xs text-[#94a5bd]">{node.subtitle}</div>
+        <div className="mt-0.5 text-xs text-[#9399a6]">{node.subtitle}</div>
       </button>
     );
   };
@@ -97,7 +97,7 @@ export function ArchitectureSchematic() {
           }}
         />
 
-        <div className="mt-12 rounded-[28px] border border-[#8fb8e8]/16 bg-[#0a1222]/80 p-5 sm:p-8 lg:p-10">
+        <div className="mt-12 rounded-[28px] border border-[#c8ced8]/16 bg-[#0c0d10]/80 p-5 sm:p-8 lg:p-10">
           {/* Desktop Schematic Grid */}
           <div className="grid items-center gap-6 lg:grid-cols-12">
             {/* Left Bus Nodes */}
@@ -120,14 +120,14 @@ export function ArchitectureSchematic() {
                       <path
                         d={LEFT_PATHS[i]}
                         fill="none"
-                        stroke={isActive ? '#C5AA78' : 'rgba(143,184,232,0.22)'}
+                        stroke={isActive ? '#d8dce3' : 'rgba(200,206,216,0.22)'}
                         strokeWidth={isActive ? 2 : 1.25}
                       />
                       {isActive && (
                         <path
                           d={LEFT_PATHS[i]}
                           fill="none"
-                          stroke="#8fb8e8"
+                          stroke="#c8ced8"
                           strokeWidth="2.2"
                           className="nx-trace-animate"
                         />
@@ -136,7 +136,7 @@ export function ArchitectureSchematic() {
                         cx="20"
                         cy={[68, 155, 242][i]}
                         r={isActive ? 4.5 : 3}
-                        fill={isActive ? '#C5AA78' : '#2563eb'}
+                        fill={isActive ? '#d8dce3' : '#cfd5de'}
                       />
                     </g>
                   );
@@ -150,14 +150,14 @@ export function ArchitectureSchematic() {
                       <path
                         d={RIGHT_PATHS[i]}
                         fill="none"
-                        stroke={isActive ? '#C5AA78' : 'rgba(143,184,232,0.22)'}
+                        stroke={isActive ? '#d8dce3' : 'rgba(200,206,216,0.22)'}
                         strokeWidth={isActive ? 2 : 1.25}
                       />
                       {isActive && (
                         <path
                           d={RIGHT_PATHS[i]}
                           fill="none"
-                          stroke="#8fb8e8"
+                          stroke="#c8ced8"
                           strokeWidth="2.2"
                           className="nx-trace-animate"
                         />
@@ -166,7 +166,7 @@ export function ArchitectureSchematic() {
                         cx="540"
                         cy={[68, 155, 242][i]}
                         r={isActive ? 4.5 : 3}
-                        fill={isActive ? '#C5AA78' : '#2563eb'}
+                        fill={isActive ? '#d8dce3' : '#cfd5de'}
                       />
                     </g>
                   );
@@ -180,8 +180,8 @@ export function ArchitectureSchematic() {
                     width="120"
                     height="120"
                     rx="20"
-                    fill="#060b16"
-                    stroke="rgba(143,184,232,0.25)"
+                    fill="#060608"
+                    stroke="rgba(200,206,216,0.25)"
                     strokeWidth="1.25"
                   />
                   <rect
@@ -190,8 +190,8 @@ export function ArchitectureSchematic() {
                     width="92"
                     height="92"
                     rx="14"
-                    fill="#0f1a30"
-                    stroke="#C5AA78"
+                    fill="#111216"
+                    stroke="#d8dce3"
                     strokeOpacity="0.65"
                     strokeWidth="1.5"
                   />
@@ -201,13 +201,13 @@ export function ArchitectureSchematic() {
                     width="56"
                     height="56"
                     rx="10"
-                    fill="#060b16"
-                    stroke="#2563eb"
+                    fill="#060608"
+                    stroke="#cfd5de"
                     strokeWidth="1.25"
                   />
                   {/* Gold pins */}
                   {[42, 54, 66, 78].map((pos) => (
-                    <g key={pos} stroke="#C5AA78" strokeOpacity="0.7" strokeWidth="1.5">
+                    <g key={pos} stroke="#d8dce3" strokeOpacity="0.7" strokeWidth="1.5">
                       <line x1={pos} y1="6" x2={pos} y2="14" />
                       <line x1={pos} y1="106" x2={pos} y2="114" />
                     </g>
@@ -216,7 +216,7 @@ export function ArchitectureSchematic() {
                     x="60"
                     y="57"
                     textAnchor="middle"
-                    fill="#f1f5fb"
+                    fill="#f5f6f8"
                     fontSize="11"
                     fontWeight="700"
                     letterSpacing="2.4"
@@ -228,7 +228,7 @@ export function ArchitectureSchematic() {
                     x="60"
                     y="73"
                     textAnchor="middle"
-                    fill="#8fb8e8"
+                    fill="#c8ced8"
                     fontSize="8"
                     letterSpacing="1.4"
                     fontFamily="JetBrains Mono, monospace"
@@ -239,17 +239,17 @@ export function ArchitectureSchematic() {
               </svg>
 
               {/* Active Bus Node Inspection Card */}
-              <div className="w-full rounded-2xl border border-[#C5AA78]/30 bg-[#060b16]/85 p-4 sm:p-5 lg:-mt-2">
+              <div className="w-full rounded-2xl border border-[#d8dce3]/30 bg-[#060608]/85 p-4 sm:p-5 lg:-mt-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#C5AA78]/35 bg-[#0f1a30]">
-                      <Cpu className="h-4 w-4 text-[#C5AA78]" />
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#d8dce3]/35 bg-[#111216]">
+                      <Cpu className="h-4 w-4 text-[#d8dce3]" />
                     </div>
                     <div>
-                      <div className="font-mono-tech text-[10px] tracking-[0.14em] text-[#C5AA78]">
+                      <div className="font-mono-tech text-[10px] tracking-[0.14em] text-[#d8dce3]">
                         {activeNode.code} · {activeNode.specBadge}
                       </div>
-                      <div className="font-display text-sm font-semibold text-[#f1f5fb]">
+                      <div className="font-display text-sm font-semibold text-[#f5f6f8]">
                         {activeNode.label}
                       </div>
                     </div>
@@ -261,7 +261,7 @@ export function ArchitectureSchematic() {
                         activateNode(activeNode);
                         openAxiom();
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#C5AA78]/35 bg-[#0f1a30]/80 px-3 py-1.5 text-xs font-medium text-[#C5AA78] transition-colors hover:border-[#C5AA78] hover:text-[#f1f5fb]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#d8dce3]/35 bg-[#111216]/80 px-3 py-1.5 text-xs font-medium text-[#d8dce3] transition-colors hover:border-[#d8dce3] hover:text-[#f5f6f8]"
                     >
                       <Sparkles className="h-3 w-3" />
                       <span>Ask AXIOM</span>
@@ -269,14 +269,14 @@ export function ArchitectureSchematic() {
                     <button
                       type="button"
                       onClick={() => navigate(activeNode.targetPath)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#8fb8e8]/22 bg-[#0f1a30] px-3.5 py-1.5 text-xs font-medium text-[#f1f5fb] transition-colors hover:border-[#C5AA78]/50"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#c8ced8]/22 bg-[#111216] px-3.5 py-1.5 text-xs font-medium text-[#f5f6f8] transition-colors hover:border-[#d8dce3]/50"
                     >
                       <span>Open</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#C5AA78]" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#d8dce3]" />
                     </button>
                   </div>
                 </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-[#94a5bd] sm:text-sm">
+                <p className="mt-2.5 text-xs leading-relaxed text-[#9399a6] sm:text-sm">
                   {activeNode.detail}
                 </p>
               </div>

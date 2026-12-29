@@ -11,11 +11,11 @@ export function StatusBadge({
 }: StatusBadgeProps) {
   const toneClasses = {
     emerald:
-      'border-[#2563eb]/45 bg-[#2563eb]/14 text-[#8fb8e8]',
+      'border-[#cfd5de]/45 bg-[#cfd5de]/14 text-[#c8ced8]',
     gold:
-      'border-[#C5AA78]/40 bg-[#C5AA78]/10 text-[#C5AA78]',
+      'border-[#d8dce3]/40 bg-[#d8dce3]/10 text-[#d8dce3]',
     neutral:
-      'border-[#8fb8e8]/18 bg-[#162542]/60 text-[#94a5bd]',
+      'border-[#c8ced8]/18 bg-[#1a1c22]/60 text-[#9399a6]',
   }[tone];
 
   return (
@@ -26,10 +26,10 @@ export function StatusBadge({
         aria-hidden="true"
         className={`h-1.5 w-1.5 rounded-full ${
           tone === 'gold'
-            ? 'bg-[#C5AA78]'
+            ? 'bg-[#d8dce3]'
             : tone === 'emerald'
-              ? 'bg-[#8fb8e8]'
-              : 'bg-[#94a5bd]'
+              ? 'bg-[#c8ced8]'
+              : 'bg-[#9399a6]'
         }`}
       />
       {label}

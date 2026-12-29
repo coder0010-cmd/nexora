@@ -50,7 +50,7 @@ export function AetherPage({ slug }: { slug: string | null }) {
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="inline-flex items-center gap-2 rounded-full border border-[#8fb8e8]/20 bg-[#0f1a30]/65 px-4 py-2 text-xs font-medium text-[#94a5bd] transition-colors hover:border-[#C5AA78]/45 hover:text-[#f1f5fb]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#c8ced8]/20 bg-[#111216]/65 px-4 py-2 text-xs font-medium text-[#9399a6] transition-colors hover:border-[#d8dce3]/45 hover:text-[#f5f6f8]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to NEXORA Home</span>
@@ -60,7 +60,7 @@ export function AetherPage({ slug }: { slug: string | null }) {
               href="https://coder0010-cmd.github.io/aether-x/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#C5AA78]/40 bg-[#0f1a30]/80 px-4 py-2 text-xs font-medium text-[#C5AA78] transition-colors hover:border-[#C5AA78] hover:text-[#f1f5fb]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#d8dce3]/40 bg-[#111216]/80 px-4 py-2 text-xs font-medium text-[#d8dce3] transition-colors hover:border-[#d8dce3] hover:text-[#f5f6f8]"
             >
               <span>Open Standalone Studio</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -69,33 +69,33 @@ export function AetherPage({ slug }: { slug: string | null }) {
 
           <div className="mt-7 grid items-end gap-6 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-8">
-              <div className="flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.18em] text-[#C5AA78] uppercase">
-                <span className="h-px w-6 bg-[#C5AA78]/50" />
+              <div className="flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.18em] text-[#d8dce3] uppercase">
+                <span className="h-px w-6 bg-[#d8dce3]/50" />
                 <span>NEXORA × AETHER-X // AEROSPACE MODULAR STUDIO</span>
               </div>
 
-              <h1 className="font-display text-4xl font-semibold tracking-tight text-[#f1f5fb] sm:text-5xl">
+              <h1 className="font-display text-4xl font-semibold tracking-tight text-[#f5f6f8] sm:text-5xl">
                 Conceptual aircraft systems,{' '}
-                <span className="font-editorial text-[1.12em] font-normal italic text-[#8fb8e8]">
+                <span className="font-editorial text-[1.12em] font-normal italic text-[#c8ced8]">
                   engineered from physics.
                 </span>
               </h1>
 
-              <p className="max-w-3xl text-base leading-relaxed text-[#94a5bd]">
+              <p className="max-w-3xl text-base leading-relaxed text-[#9399a6]">
                 An interactive educational 3D digital twin for assembling modular conceptual aerospace platforms, comparing sourced material tradeoffs, and simulating 24-hour solar-battery-thermal energy balance — without build-ready dimensions, wiring, or propulsion sizing.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#C5AA78]/30 bg-[#0a1222]/90 p-4 text-xs lg:col-span-4">
-              <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.14em] text-[#C5AA78] uppercase">
+            <div className="rounded-2xl border border-[#d8dce3]/30 bg-[#0c0d10]/90 p-4 text-xs lg:col-span-4">
+              <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.14em] text-[#d8dce3] uppercase">
                 <Plane className="h-3.5 w-3.5" />
                 <span>Creator &amp; Scope</span>
               </div>
-              <p className="mt-1.5 leading-relaxed text-[#94a5bd]">
+              <p className="mt-1.5 leading-relaxed text-[#9399a6]">
                 Created &amp; engineered by{' '}
-                <strong className="font-medium text-[#f1f5fb]">Abhishek</strong>.
+                <strong className="font-medium text-[#f5f6f8]">Abhishek</strong>.
                 Educational conceptual simulator ONLY —{' '}
-                <strong className="font-medium text-[#C5AA78]">45 Modules · 12 Materials · 4 Presets</strong>{' '}
+                <strong className="font-medium text-[#d8dce3]">45 Modules · 12 Materials · 4 Presets</strong>{' '}
                 — responsive on mobile, tablet, and desktop.
               </p>
             </div>
@@ -106,13 +106,13 @@ export function AetherPage({ slug }: { slug: string | null }) {
               const Icon = pillar.icon;
               return (
                 <div key={pillar.title} className="nx-surface rounded-2xl p-5">
-                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#C5AA78]/25 bg-[#162542] text-[#8fb8e8]">
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#d8dce3]/25 bg-[#1a1c22] text-[#c8ced8]">
                     <Icon className="h-4 w-4" />
                   </div>
-                  <h2 className="mt-3 font-display text-sm font-semibold text-[#f1f5fb]">
+                  <h2 className="mt-3 font-display text-sm font-semibold text-[#f5f6f8]">
                     {pillar.title}
                   </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#94a5bd]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#9399a6]">
                     {pillar.summary}
                   </p>
                 </div>
@@ -126,7 +126,7 @@ export function AetherPage({ slug }: { slug: string | null }) {
           <LabErrorBoundary fallbackTitle="The embedded AETHER-X 3D studio encountered a loading issue. Tap Retry to reload it cleanly.">
             <Suspense
               fallback={
-                <div className="flex min-h-[540px] items-center justify-center rounded-[28px] border border-[#8fb8e8]/20 bg-[#0a1222] p-8 text-sm text-[#94a5bd]">
+                <div className="flex min-h-[540px] items-center justify-center rounded-[28px] border border-[#c8ced8]/20 bg-[#0c0d10] p-8 text-sm text-[#9399a6]">
                   Initializing Embedded 3D AETHER-X Studio...
                 </div>
               }

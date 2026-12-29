@@ -61,7 +61,7 @@ export function App() {
   return (
     <RouterProvider>
       <WorkspaceProvider>
-        <div className="relative min-h-screen bg-[#060b16] text-[#f1f5fb] nx-atmosphere">
+        <div className="relative min-h-screen bg-[#060608] text-[#f5f6f8] nx-atmosphere">
           {/* Evolving Ambient Environment: A. Circuit Grid + C. Topographic Contours + Film Grain */}
           <div
             aria-hidden="true"

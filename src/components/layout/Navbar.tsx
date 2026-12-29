@@ -43,7 +43,7 @@ export function Navbar() {
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-3.5 py-2 transition-all duration-300 sm:px-5 ${
           scrolled
             ? 'nx-nav-glass shadow-[0_24px_60px_-18px_rgba(0,0,0,0.85)]'
-            : 'border border-[#8fb8e8]/12 bg-[#050914]/62 backdrop-blur-lg'
+            : 'border border-[#c8ced8]/12 bg-[#050507]/62 backdrop-blur-lg'
         }`}
       >
         {/* Left: Brand + Tiny Technical Status Dot */}
@@ -52,17 +52,17 @@ export function Navbar() {
             type="button"
             onClick={() => navigate('/')}
             aria-label="NEXORA Home"
-            className="rounded-xl p-0.5 text-left transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5AA78]"
+            className="rounded-xl p-0.5 text-left transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d8dce3]"
           >
             <NexoraLogo />
           </button>
           <span
             title={xrayMode ? 'X-Ray CAD Blueprint active' : 'System nominal'}
-            className="hidden items-center gap-1.5 rounded-full border border-[#8fb8e8]/14 bg-[#060b16]/70 px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.14em] text-[#8fb8e8]/85 uppercase xl:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full border border-[#c8ced8]/14 bg-[#060608]/70 px-2 py-0.5 font-mono-tech text-[9px] tracking-[0.14em] text-[#c8ced8]/85 uppercase xl:inline-flex"
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                xrayMode ? 'bg-[#C5AA78]' : 'bg-[#2563eb]'
+                xrayMode ? 'bg-[#d8dce3]' : 'bg-[#cfd5de]'
               }`}
             />
             {xrayMode ? 'CAD' : 'SYS'}
@@ -79,17 +79,17 @@ export function Navbar() {
                 type="button"
                 onClick={() => navigate(item.path)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[12px] font-medium tracking-[0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C5AA78]/70 xl:px-3 xl:text-[12.5px] ${
+                className={`relative whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[12px] font-medium tracking-[0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#d8dce3]/70 xl:px-3 xl:text-[12.5px] ${
                   isActive
-                    ? 'text-[#f1f5fb]'
-                    : 'text-[#94a5bd] hover:bg-[#0f1a30]/55 hover:text-[#f1f5fb]'
+                    ? 'text-[#f5f6f8]'
+                    : 'text-[#9399a6] hover:bg-[#111216]/55 hover:text-[#f5f6f8]'
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-2.5 bottom-0.5 h-[1.5px] rounded-full bg-gradient-to-r from-[#2563eb] via-[#C5AA78] to-[#2563eb]"
+                    className="absolute inset-x-2.5 bottom-0.5 h-[1.5px] rounded-full bg-gradient-to-r from-[#cfd5de] via-[#d8dce3] to-[#cfd5de]"
                   />
                 )}
               </button>
@@ -106,10 +106,10 @@ export function Navbar() {
             aria-label={xrayMode ? 'Disable X-Ray Blueprint Mode' : 'Enable X-Ray Blueprint Mode'}
             aria-pressed={xrayMode}
             title="Toggle X-Ray Blueprint Mode (shortcut: X)"
-            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 font-mono-tech text-[10px] tracking-[0.12em] uppercase transition-all duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C5AA78]/70 ${
+            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 font-mono-tech text-[10px] tracking-[0.12em] uppercase transition-all duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#d8dce3]/70 ${
               xrayMode
-                ? 'border-[#C5AA78]/65 bg-[#C5AA78]/14 text-[#C5AA78] shadow-[0_0_20px_-8px_rgba(197,170,120,0.65)]'
-                : 'border-[#8fb8e8]/14 bg-[#0a1222]/65 text-[#94a5bd] hover:border-[#8fb8e8]/35 hover:text-[#f1f5fb]'
+                ? 'border-[#d8dce3]/65 bg-[#d8dce3]/14 text-[#d8dce3] shadow-[0_0_20px_-8px_rgba(232,236,242,0.65)]'
+                : 'border-[#c8ced8]/14 bg-[#0c0d10]/65 text-[#9399a6] hover:border-[#c8ced8]/35 hover:text-[#f5f6f8]'
             }`}
           >
             <ScanLine className="h-3.5 w-3.5" />
@@ -126,8 +126,8 @@ export function Navbar() {
             title={soundOn ? 'Interface audio ON' : 'Interface audio OFF'}
             className={`relative inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-all duration-200 ${
               soundOn
-                ? 'border-[#2563eb]/50 bg-[#0f1a30]/75 text-[#8fb8e8] hover:border-[#C5AA78]/55 hover:text-[#f1f5fb]'
-                : 'border-[#8fb8e8]/14 bg-[#0a1222]/65 text-[#94a5bd]/65 hover:border-[#8fb8e8]/35 hover:text-[#f1f5fb]'
+                ? 'border-[#cfd5de]/50 bg-[#111216]/75 text-[#c8ced8] hover:border-[#d8dce3]/55 hover:text-[#f5f6f8]'
+                : 'border-[#c8ced8]/14 bg-[#0c0d10]/65 text-[#9399a6]/65 hover:border-[#c8ced8]/35 hover:text-[#f5f6f8]'
             }`}
           >
             {soundOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
@@ -145,8 +145,8 @@ export function Navbar() {
             title="Open AXIOM Inspector (shortcut: Ctrl+.)"
             className={`hidden h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] font-medium transition-all duration-200 sm:inline-flex ${
               axiomOpen
-                ? 'border-[#C5AA78] bg-[#162542] text-[#f1f5fb]'
-                : 'border-[#C5AA78]/32 bg-[#0f1a30]/75 text-[#C5AA78] hover:border-[#C5AA78] hover:bg-[#162542] hover:text-[#f1f5fb]'
+                ? 'border-[#d8dce3] bg-[#1a1c22] text-[#f5f6f8]'
+                : 'border-[#d8dce3]/32 bg-[#111216]/75 text-[#d8dce3] hover:border-[#d8dce3] hover:bg-[#1a1c22] hover:text-[#f5f6f8]'
             }`}
           >
             <Sparkles className="h-3 w-3" />
@@ -161,10 +161,10 @@ export function Navbar() {
               setSearchOpen(true);
             }}
             aria-label="Open Command Palette"
-            className="group flex h-8 items-center gap-2 rounded-lg border border-[#8fb8e8]/16 bg-[#0f1a30]/65 px-2.5 text-[11px] text-[#94a5bd] transition-all duration-200 hover:border-[#C5AA78]/45 hover:bg-[#162542] hover:text-[#f1f5fb]"
+            className="group flex h-8 items-center gap-2 rounded-lg border border-[#c8ced8]/16 bg-[#111216]/65 px-2.5 text-[11px] text-[#9399a6] transition-all duration-200 hover:border-[#d8dce3]/45 hover:bg-[#1a1c22] hover:text-[#f5f6f8]"
           >
-            <Search className="h-3.5 w-3.5 text-[#8fb8e8] transition-colors group-hover:text-[#C5AA78]" />
-            <kbd className="hidden rounded border border-[#8fb8e8]/20 bg-[#060b16]/85 px-1 py-0.5 font-mono-tech text-[9px] text-[#8fb8e8] md:inline-block">
+            <Search className="h-3.5 w-3.5 text-[#c8ced8] transition-colors group-hover:text-[#d8dce3]" />
+            <kbd className="hidden rounded border border-[#c8ced8]/20 bg-[#060608]/85 px-1 py-0.5 font-mono-tech text-[9px] text-[#c8ced8] md:inline-block">
               ⌘K
             </kbd>
           </button>
@@ -175,7 +175,7 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#8fb8e8]/18 bg-[#0f1a30]/70 text-[#f1f5fb] transition-colors hover:border-[#C5AA78]/40 hover:bg-[#162542] lg:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#c8ced8]/18 bg-[#111216]/70 text-[#f5f6f8] transition-colors hover:border-[#d8dce3]/40 hover:bg-[#1a1c22] lg:hidden"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -184,9 +184,9 @@ export function Navbar() {
 
       {/* Responsive Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="mx-auto mt-2 max-w-7xl overflow-hidden rounded-2xl border border-[#8fb8e8]/20 bg-[#081020]/96 p-4 shadow-2xl backdrop-blur-xl lg:hidden">
-          <div className="mb-3 flex items-center justify-between border-b border-[#8fb8e8]/12 pb-2.5">
-            <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#C5AA78] uppercase">
+        <div className="mx-auto mt-2 max-w-7xl overflow-hidden rounded-2xl border border-[#c8ced8]/20 bg-[#090a0d]/96 p-4 shadow-2xl backdrop-blur-xl lg:hidden">
+          <div className="mb-3 flex items-center justify-between border-b border-[#c8ced8]/12 pb-2.5">
+            <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#d8dce3] uppercase">
               PLATFORM NAVIGATION
             </span>
             <button
@@ -195,7 +195,7 @@ export function Navbar() {
                 setMobileMenuOpen(false);
                 openAxiom();
               }}
-              className="inline-flex items-center gap-1 rounded-full border border-[#C5AA78]/35 px-2.5 py-1 text-[10px] font-medium text-[#C5AA78]"
+              className="inline-flex items-center gap-1 rounded-full border border-[#d8dce3]/35 px-2.5 py-1 text-[10px] font-medium text-[#d8dce3]"
             >
               <Sparkles className="h-3 w-3" />
               <span>AXIOM Inspector</span>
@@ -211,17 +211,17 @@ export function Navbar() {
                   onClick={() => navigate(item.path)}
                   className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition-all ${
                     isActive
-                      ? 'border-[#C5AA78]/45 bg-[#162542]/85 text-[#f1f5fb]'
-                      : 'border-transparent bg-[#0f1a30]/45 text-[#94a5bd] hover:border-[#8fb8e8]/20 hover:text-[#f1f5fb]'
+                      ? 'border-[#d8dce3]/45 bg-[#1a1c22]/85 text-[#f5f6f8]'
+                      : 'border-transparent bg-[#111216]/45 text-[#9399a6] hover:border-[#c8ced8]/20 hover:text-[#f5f6f8]'
                   }`}
                 >
                   <div>
                     <div className="text-sm font-medium">{item.label}</div>
-                    <div className="mt-0.5 text-[11px] text-[#94a5bd]/80">
+                    <div className="mt-0.5 text-[11px] text-[#9399a6]/80">
                       {item.description}
                     </div>
                   </div>
-                  <span className="font-mono-tech text-[11px] text-[#C5AA78]">
+                  <span className="font-mono-tech text-[11px] text-[#d8dce3]">
                     {item.code}
                   </span>
                 </button>
