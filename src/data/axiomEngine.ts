@@ -339,6 +339,58 @@ function answerLocally(
     };
   }
 
+  // 3a. PROJECT VITALIS queries
+  if (q.includes('vitalis') || q.includes('heart') || q.includes('cardio') || q.includes('brain') || q.includes('neuro') || q.includes('willis')) {
+    return {
+      text: `**PROJECT VITALIS** (*Explore the Architecture of Human Life*) is Abhishek's dual **Cardio & Neuro 3D Atlas** built on real **Z-Anatomy (CC-BY-SA 4.0) / BodyParts3D** GLB meshes.\n\n• **VITALIS CARDIO:** 676 real meshes — Heart Focus, Full Vascular, 4 valves with systolic/diastolic timing pulse, cutaways & Pulmonary/Systemic flow.\n• **VITALIS NEURO:** 306 real meshes — cerebral lobes, deep nuclei, CSF ventricles, pituitary/pineal glands, **Circle of Willis** & dural sinuses.\n• **Honest Scope:** Unsegmented structures (septa, chordae, pericardium, internal capsule) are flagged **Reference Only**.`,
+      mode: 'local-engine',
+      model: 'AXIOM Core',
+      actions: [
+        { label: 'Launch VITALIS Live 3D', externalUrl: 'https://coder0010-cmd.github.io/vitalis/' },
+        { label: 'Open Dossier', route: '/lab/vitalis-cardio-neuro-lab' },
+      ],
+    };
+  }
+
+  // 3b. PROJECT A.T.L.A.S. queries
+  if (q.includes('atlas') || q.includes('anatomy') || q.includes('skeletal') || q.includes('muscular') || q.includes('microscopic')) {
+    return {
+      text: `**PROJECT A.T.L.A.S.** (*Anatomical Technology & Lifeform Analysis System*) explores **2,094+ real segmented 3D human anatomy meshes** (2,252 with lymphatic layer) from Z-Anatomy & BodyParts3D — with X-Ray, cross-section cutaways, 12 system connections & an 8-specimen Microscopic Explorer.`,
+      mode: 'local-engine',
+      model: 'AXIOM Core',
+      actions: [
+        { label: 'Launch A.T.L.A.S. Live 3D', externalUrl: 'https://coder0010-cmd.github.io/atlas/' },
+        { label: 'Open Dossier', route: '/lab/atlas-3d-human-anatomy' },
+      ],
+    };
+  }
+
+  // 3c. PROJECT QUANTUM queries
+  if (q.includes('quantum') || q.includes('qubit') || q.includes('bloch') || q.includes('grover') || q.includes('qft') || q.includes('qpe') || q.includes('entangl') || q.includes('qec')) {
+    return {
+      text: `**PROJECT QUANTUM** is Abhishek's interactive **Quantum Computing & Research Laboratory** powered by a real client-side **TypeScript state-vector simulator** (zero fake outputs, 10/10 mathematical proofs passing including QPE φ=1/4 → P(|01⟩)=1.0000).\n\nIncludes a 3D superconducting QPU stack, drag-and-drop Circuit Studio, 3D Bloch sphere, Live Experiment runner, Kraus Noise Lab & 3-qubit QEC explorer.`,
+      mode: 'local-engine',
+      model: 'AXIOM Core',
+      actions: [
+        { label: 'Launch QUANTUM Live Lab', externalUrl: 'https://coder0010-cmd.github.io/quantum/' },
+        { label: 'Open Dossier', route: '/lab/quantum-computing-lab' },
+      ],
+    };
+  }
+
+  // 3d. PROJECT ALCHEMY queries
+  if (q.includes('alchemy') || q.includes('chemistry') || q.includes('orbital') || q.includes('sn2') || q.includes('periodic') || q.includes('jee') || q.includes('salt analysis')) {
+    return {
+      text: `**PROJECT ALCHEMY** is a scientifically verified **3D Chemistry Intelligence Lab** covering JEE Main & Advanced.\n\nIncludes step-by-step 3D organic reaction mechanisms (atom & charge conservation checked; unsupported reactions transparently flagged), exact **1s→4f** hydrogenic orbitals & radial nodes, complete **118-element IUPAC** periodic table, Coordination 3D Lab, salt analysis & JEE question engine.`,
+      mode: 'local-engine',
+      model: 'AXIOM Core',
+      actions: [
+        { label: 'Launch ALCHEMY Live Lab', externalUrl: 'https://coder0010-cmd.github.io/alchemy/' },
+        { label: 'Open Dossier', route: '/lab/alchemy-3d-chemistry-lab' },
+      ],
+    };
+  }
+
   // 4. Creator queries
   if (q.includes('abhishek') || q.includes('creator') || q.includes('owner') || q.includes('who built') || q.includes('kisne banaya')) {
     return {

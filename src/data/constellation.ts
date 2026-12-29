@@ -27,7 +27,67 @@ export const CONSTELLATION_NODES: ConstellationNode[] = [
       { label: 'Render', value: 'Three.js + X-Ray CAD' },
     ],
     route: '/',
-    connections: ['aether-x', 'silicon-universe', 'helix', 'tokamak', 'cosmos', 'webgl-glsl'],
+    connections: ['aether-x', 'silicon-universe', 'helix', 'tokamak', 'cosmos', 'atlas', 'quantum', 'alchemy', 'vitalis', 'webgl-glsl'],
+  },
+  {
+    id: 'atlas',
+    label: 'PROJECT A.T.L.A.S.',
+    code: 'LAB-06',
+    group: 'project',
+    position: [-1.45, 1.55, 1.85],
+    summary:
+      'Interactive 3D human anatomy platform on 2,094+ real Z-Anatomy GLB meshes with cross-sections, X-Ray, Microscopic Explorer & AXIOM.',
+    specs: [
+      { label: 'Meshes', value: '2,094+ Segmented GLB' },
+      { label: 'AI Guide', value: 'AXIOM Integrated' },
+    ],
+    externalUrl: 'https://coder0010-cmd.github.io/atlas/',
+    connections: ['nexora-core', 'webgl-glsl', 'vitalis'],
+  },
+  {
+    id: 'quantum',
+    label: 'PROJECT QUANTUM',
+    code: 'LAB-07',
+    group: 'project',
+    position: [1.55, 1.65, -1.65],
+    summary:
+      'Real TypeScript state-vector quantum simulator, 3D QPU stack, Circuit Studio, Bloch sphere, Kraus noise lab & QEC explorer.',
+    specs: [
+      { label: 'Proofs', value: '10/10 Verified Math' },
+      { label: 'AI Guide', value: 'AXIOM Integrated' },
+    ],
+    externalUrl: 'https://coder0010-cmd.github.io/quantum/',
+    connections: ['nexora-core', 'physics-sim', 'webgl-glsl'],
+  },
+  {
+    id: 'alchemy',
+    label: 'PROJECT ALCHEMY',
+    code: 'LAB-08',
+    group: 'project',
+    position: [-1.65, -0.35, 2.35],
+    summary:
+      'JEE Main & Advanced 3D chemistry lab: organic reaction mechanisms, exact 1s→4f hydrogenic orbitals, 118-element table & salt lab.',
+    specs: [
+      { label: 'Elements', value: '118 IUPAC Verified' },
+      { label: 'AI Guide', value: 'AXIOM Integrated' },
+    ],
+    externalUrl: 'https://coder0010-cmd.github.io/alchemy/',
+    connections: ['nexora-core', 'physics-sim', 'webgl-glsl'],
+  },
+  {
+    id: 'vitalis',
+    label: 'PROJECT VITALIS',
+    code: 'LAB-09',
+    group: 'project',
+    position: [1.65, -0.45, 2.25],
+    summary:
+      'Cardio & Neuro 3D atlas: 676 cardiovascular meshes with Pulmonary/Systemic blood flow + 306 brain, deep nuclei & Circle of Willis meshes.',
+    specs: [
+      { label: 'Assets', value: '676 Cardio · 306 Neuro' },
+      { label: 'AI Guide', value: 'AXIOM Integrated' },
+    ],
+    externalUrl: 'https://coder0010-cmd.github.io/vitalis/',
+    connections: ['nexora-core', 'atlas', 'molecular-ai', 'webgl-glsl'],
   },
   {
     id: 'aether-x',

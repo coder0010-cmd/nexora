@@ -37,6 +37,9 @@ export type LabCategory =
   | 'Aerospace & Physics'
   | 'Silicon & Hardware'
   | 'AI in Biology'
+  | 'Biomedical & Anatomy'
+  | 'Quantum Computing'
+  | 'Chemistry & Materials'
   | 'Fusion & Energy'
   | 'Astrophysics & Sim'
   | 'Local AI & Systems';

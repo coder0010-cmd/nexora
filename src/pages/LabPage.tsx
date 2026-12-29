@@ -9,6 +9,9 @@ import type { LabCategory, LabProject } from '../types/content';
 
 const LAB_CATEGORIES: Array<'All' | LabCategory> = [
   'All',
+  'Biomedical & Anatomy',
+  'Quantum Computing',
+  'Chemistry & Materials',
   'Aerospace & Physics',
   'Silicon & Hardware',
   'AI in Biology',

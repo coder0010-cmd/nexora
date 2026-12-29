@@ -11,8 +11,15 @@ export function FeaturedProjectsSection() {
   const { navigate, openProjectModal, openAxiom } = useRouter();
   const { setFocusedEntity } = useWorkspace();
   const flagship = getFlagshipProject();
+  const newLiveLabs = getFeaturedProjects().filter((p) =>
+    ['proj-atlas', 'proj-quantum', 'proj-alchemy', 'proj-vitalis'].includes(p.id),
+  );
   const secondaryFeatured = getFeaturedProjects()
-    .filter((p) => p.id !== flagship.id)
+    .filter(
+      (p) =>
+        p.id !== flagship.id &&
+        !['proj-atlas', 'proj-quantum', 'proj-alchemy', 'proj-vitalis'].includes(p.id),
+    )
     .slice(0, 3);
 
   const inspectInAxiom = (project: LabProject) => {
@@ -150,6 +157,105 @@ export function FeaturedProjectsSection() {
             </div>
           </div>
         </div>
+
+        {/* NEW 2026 LIVE 3D LABS — Crisp Preview Thumbnails Visible Before Click */}
+        {newLiveLabs.length > 0 && (
+          <div className="mt-10 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.16em] text-[#d8dce3] uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span>LIVE 3D SCIENTIFIC LABS // AXIOM INTEGRATED</span>
+              </div>
+              <span className="font-mono-tech text-[10px] text-[#9399a6]">
+                {newLiveLabs.length} Interactive Releases · Preview &amp; Launch
+              </span>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              {newLiveLabs.map((project) => (
+                <article
+                  key={project.id}
+                  data-nx-spotlight
+                  className="group nx-surface flex flex-col overflow-hidden rounded-[24px] transition-all duration-300 hover:border-[#d8dce3]/45"
+                >
+                  <a
+                    href={project.liveUrl ?? `#/lab/${project.slug}`}
+                    target={project.liveUrl ? '_blank' : undefined}
+                    rel={project.liveUrl ? 'noreferrer' : undefined}
+                    className="relative block aspect-[16/9] w-full overflow-hidden border-b border-[#c8ced8]/12 bg-[#060608]"
+                  >
+                    <img
+                      src={project.media.src}
+                      alt={project.media.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060608]/80 via-transparent to-transparent" />
+                    <span className="absolute top-3.5 right-3.5 rounded-md border border-white/15 bg-[#060608]/80 px-2.5 py-1 font-mono-tech text-[9.5px] tracking-wider text-[#f5f6f8] uppercase backdrop-blur-sm">
+                      {project.category}
+                    </span>
+                  </a>
+
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[#d8dce3]">
+                          {project.code} · {project.year}
+                        </span>
+                        <StatusBadge label="LIVE · AXIOM" tone="emerald" />
+                      </div>
+
+                      <h3 className="font-display text-xl font-semibold tracking-tight text-[#f5f6f8] sm:text-2xl">
+                        {project.name}{' '}
+                        {project.italicAccent && (
+                          <span className="font-editorial text-[1.06em] font-normal italic text-[#c8ced8]">
+                            — {project.italicAccent}
+                          </span>
+                        )}
+                      </h3>
+
+                      <p className="text-xs leading-relaxed text-[#9399a6] sm:text-sm">
+                        {project.summary}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#c8ced8]/12 pt-4">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 rounded-full bg-[#f5f6f8] px-3.5 py-1.5 text-[11px] font-semibold text-[#060608] transition hover:scale-[1.02]"
+                          >
+                            <span>Launch Live</span>
+                            <ArrowUpRight className="h-3 w-3" />
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => inspectInAxiom(project)}
+                          className="inline-flex items-center gap-1 rounded-full border border-[#d8dce3]/30 bg-[#111216] px-3 py-1.5 text-[11px] font-medium text-[#d8dce3] hover:border-[#d8dce3]"
+                        >
+                          <Sparkles className="h-3 w-3" />
+                          <span>Ask AXIOM</span>
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/lab/${project.slug}`)}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#c8ced8] hover:text-white"
+                      >
+                        <span>Dossier</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Editorial Asymmetric Grid for Remaining Featured Projects */}
         <div className="mt-8 grid gap-6 lg:grid-cols-12">

@@ -5,6 +5,7 @@ export interface PublicGitHubProject {
   language: string | null;
   url: string;
   liveUrl: string | null;
+  thumbnail?: string;
   updatedAt: string;
   credits?: string;
   highlights?: string[];
@@ -12,7 +13,7 @@ export interface PublicGitHubProject {
 }
 
 export const GITHUB_OWNER = 'coder0010-cmd';
-const CACHE_KEY = 'nexora.axiom.github_projects.v3';
+const CACHE_KEY = 'nexora.axiom.github_projects.v4';
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes to respect GitHub public API limits
 
 const HIDDEN_PUBLIC_REPOS = new Set([
@@ -30,6 +31,78 @@ const HIDDEN_PUBLIC_REPOS = new Set([
  * New public repos added to GitHub automatically merge in via live sync.
  */
 export const CURATED_PUBLIC_PROJECTS: PublicGitHubProject[] = [
+  {
+    name: 'vitalis',
+    title: 'PROJECT VITALIS — 3D Cardio & Neuro Anatomy Atlas',
+    description:
+      'Dual interactive 3D biomedical labs on real Z-Anatomy GLB assets: 676 cardiovascular meshes with Pulmonary/Systemic blood flow + 306 brain, deep nuclei & Circle of Willis meshes.',
+    language: 'TypeScript',
+    url: 'https://github.com/coder0010-cmd/vitalis',
+    liveUrl: 'https://coder0010-cmd.github.io/vitalis/',
+    thumbnail: 'images/vitalis-cardio.webp',
+    updatedAt: '2026-12-29T18:35:00Z',
+    credits: 'Built by Abhishek · Z-Anatomy & BodyParts3D',
+    highlights: [
+      'VITALIS CARDIO: Heart Focus, Full Vascular, 4 valves & Pulmonary/Systemic circulation flow',
+      'VITALIS NEURO: Cerebral lobes, deep nuclei, ventricles, Circle of Willis & dural sinuses',
+      'Embedded AXIOM companion with live structure context',
+    ],
+    source: 'curated-snapshot',
+  },
+  {
+    name: 'alchemy',
+    title: 'PROJECT ALCHEMY — 3D Chemistry Intelligence Lab',
+    description:
+      'Interactive 3D JEE Main & Advanced chemistry lab with organic reaction mechanisms, exact 1s→4f hydrogenic orbitals & radial nodes, 118-element table & salt analysis.',
+    language: 'TypeScript',
+    url: 'https://github.com/coder0010-cmd/alchemy',
+    liveUrl: 'https://coder0010-cmd.github.io/alchemy/',
+    thumbnail: 'images/alchemy-lab.webp',
+    updatedAt: '2026-12-29T17:50:00Z',
+    credits: 'Created & Engineered by Abhishek',
+    highlights: [
+      'Step-by-step 3D organic mechanisms with curved electron arrows & conservation validation',
+      'Exact 1s→4f hydrogenic wavefunctions & 7/7 verified radial node roots',
+      '118-element IUPAC periodic table, coordination 3D lab & AXIOM companion',
+    ],
+    source: 'curated-snapshot',
+  },
+  {
+    name: 'quantum',
+    title: 'PROJECT QUANTUM — Computing & Research Laboratory',
+    description:
+      'Real client-side TypeScript quantum state-vector simulator, 3D QPU dilution stack, drag-and-drop Circuit Studio, Bloch sphere, Kraus noise lab & QEC explorer.',
+    language: 'TypeScript',
+    url: 'https://github.com/coder0010-cmd/quantum',
+    liveUrl: 'https://coder0010-cmd.github.io/quantum/',
+    thumbnail: 'images/quantum-lab.webp',
+    updatedAt: '2026-12-29T16:10:00Z',
+    credits: 'Created & Engineered by Abhishek',
+    highlights: [
+      '10/10 mathematical proofs including verified QPE φ=1/4 → P(|01⟩)=1.0000',
+      'Synchronized Circuit Studio, Live Experiment playback & histograms',
+      'Deutsch-Jozsa, Grover, QFT, Teleportation, Noise Lab & AXIOM companion',
+    ],
+    source: 'curated-snapshot',
+  },
+  {
+    name: 'atlas',
+    title: 'PROJECT A.T.L.A.S. — 3D Human Anatomy System',
+    description:
+      'Interactive obsidian biomedical 3D human atlas built on 2,094+ real segmented Z-Anatomy & BodyParts3D meshes with X-Ray, cross-sections & Microscopic Explorer.',
+    language: 'TypeScript',
+    url: 'https://github.com/coder0010-cmd/atlas',
+    liveUrl: 'https://coder0010-cmd.github.io/atlas/',
+    thumbnail: 'images/atlas-anatomy.webp',
+    updatedAt: '2026-12-29T15:37:00Z',
+    credits: 'Built by Abhishek · Z-Anatomy & BodyParts3D',
+    highlights: [
+      '2,094+ real human anatomy meshes (2,252 with lymphatic layer)',
+      'Independent layer visibility, X-Ray mode & cutaway planes',
+      'Microscopic Explorer + embedded AXIOM companion',
+    ],
+    source: 'curated-snapshot',
+  },
   {
     name: 'aether-x',
     title: 'AETHER-X — Modular Aerospace Design Studio',
@@ -250,6 +323,7 @@ export async function syncPublicGitHubProjects(
           language: repo.language ?? curated?.language ?? null,
           url: repo.html_url,
           liveUrl: safeLiveUrl,
+          thumbnail: curated?.thumbnail,
           updatedAt: repo.updated_at,
           credits: curated?.credits,
           highlights: curated?.highlights,

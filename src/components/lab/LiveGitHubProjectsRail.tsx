@@ -50,7 +50,7 @@ export function LiveGitHubProjectsRail() {
           </h2>
           <p className="mt-1 text-sm text-[#9399a6]">
             Automatically synced from public repositories under{' '}
-            <code className="text-[#c8ced8]">github.com/{GITHUB_OWNER}</code> — including AETHER-X, Silicon Universe, Tokamak Fusion Reactor, HELIX &amp; COSMOS.
+            <code className="text-[#c8ced8]">github.com/{GITHUB_OWNER}</code> — including VITALIS, ALCHEMY, QUANTUM, A.T.L.A.S., AETHER-X, Silicon Universe, Tokamak, HELIX &amp; COSMOS.
           </p>
         </div>
 
@@ -65,12 +65,40 @@ export function LiveGitHubProjectsRail() {
       </div>
 
       <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((proj) => (
+        {projects.map((proj) => {
+          const thumbMap: Record<string, string> = {
+            vitalis: 'images/vitalis-cardio.webp',
+            alchemy: 'images/alchemy-lab.webp',
+            quantum: 'images/quantum-lab.webp',
+            atlas: 'images/atlas-anatomy.webp',
+            'aether-x': 'images/aether-x-studio.webp',
+            'silicon-universe': 'images/die-architecture.webp',
+            'tokamak-fusion-reactor': 'images/tokamak-reactor.webp',
+            helix: 'images/bio-ai-helix.webp',
+            cosmos: 'images/cosmos-universe.webp',
+            nexora: 'images/hero-chip.webp',
+          };
+          const thumb = proj.thumbnail ?? thumbMap[proj.name.toLowerCase()];
+          return (
           <article
             key={proj.name}
-            className="nx-surface flex flex-col justify-between rounded-[22px] p-5 transition-colors hover:border-[#d8dce3]/40"
+            className="group nx-surface flex flex-col justify-between overflow-hidden rounded-[22px] transition-colors hover:border-[#d8dce3]/45"
           >
-            <div>
+            {thumb && (
+              <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#c8ced8]/12 bg-[#060608]">
+                <img
+                  src={`${import.meta.env.BASE_URL}${thumb}`}
+                  alt={`${proj.title} live preview`}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060608]/80 via-transparent to-transparent" />
+                <span className="absolute top-3 right-3 rounded-md border border-white/15 bg-[#060608]/80 px-2 py-0.5 font-mono-tech text-[9px] text-[#e5e9f0] backdrop-blur-sm">
+                  {proj.language ?? 'LAB'}
+                </span>
+              </div>
+            )}
+            <div className="p-5 pb-0">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono-tech text-[10px] text-[#d8dce3]">
                   {proj.language ?? 'Project'}
@@ -95,7 +123,7 @@ export function LiveGitHubProjectsRail() {
               )}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#c8ced8]/12 pt-4">
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#c8ced8]/12 p-5 pt-4">
               {proj.liveUrl && (
                 <a
                   href={proj.liveUrl}
@@ -126,7 +154,8 @@ export function LiveGitHubProjectsRail() {
               </button>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
