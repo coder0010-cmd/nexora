@@ -84,20 +84,34 @@ export function KnowledgeConstellation() {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const isMobile =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: !isMobile,
         alpha: true,
-        powerPreference: 'high-performance',
+        powerPreference: isMobile ? 'default' : 'high-performance',
       });
     } catch {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      stopLoop();
+    };
+    const onContextRestored = () => {
+      if (visible && !document.hidden) startLoop();
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+    renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 80);
@@ -249,10 +263,16 @@ export function KnowledgeConstellation() {
       nodeVisuals.set(node.id, { core, halo, coreMat, haloMat });
     }
 
-    // Resize
+    // Resize (debounced so rapid pinch-zoom never reallocates WebGL buffers every frame)
+    let lastW = 0;
+    let lastH = 0;
+    let resizeTimer = 0;
     const resize = () => {
       const w = container.clientWidth || 640;
       const h = container.clientHeight || 420;
+      if (w === lastW && h === lastH) return;
+      lastW = w;
+      lastH = h;
       renderer.setSize(w, h, false);
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
@@ -264,12 +284,19 @@ export function KnowledgeConstellation() {
       camera.updateProjectionMatrix();
     };
     resize();
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver(() => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = 0;
+        resize();
+      }, 120);
+    });
     ro.observe(container);
 
-    // Drag-to-orbit + raycast node click
+    // Drag-to-orbit + raycast node click (yields cleanly to 2-finger pinch-zoom)
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
+    const activePointers = new Set<number>();
     let dragging = false;
     let movedDist = 0;
     let lastX = 0;
@@ -285,15 +312,19 @@ export function KnowledgeConstellation() {
     };
 
     const onDown = (e: PointerEvent) => {
+      activePointers.add(e.pointerId);
+      if (activePointers.size > 1 || !e.isPrimary) {
+        dragging = false;
+        return;
+      }
       dragging = true;
       movedDist = 0;
       lastX = e.clientX;
       lastY = e.clientY;
-      renderer.domElement.setPointerCapture(e.pointerId);
     };
 
     const onMove = (e: PointerEvent) => {
-      if (!dragging) return;
+      if (!dragging || activePointers.size > 1 || !e.isPrimary) return;
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
       movedDist += Math.hypot(dx, dy);
@@ -304,7 +335,8 @@ export function KnowledgeConstellation() {
     };
 
     const onUp = (e: PointerEvent) => {
-      const wasClick = movedDist < 6;
+      activePointers.delete(e.pointerId);
+      const wasClick = dragging && movedDist < 6;
       dragging = false;
       if (!wasClick) return;
       const rect = renderer.domElement.getBoundingClientRect();
@@ -325,20 +357,49 @@ export function KnowledgeConstellation() {
     renderer.domElement.addEventListener('pointercancel', onUp);
 
     let visible = true;
+    let rafId = 0;
+    let lastFrameTime = 0;
+    let cachedSelId = '';
+    let connectedSet = new Set<string>();
+    const clock = new THREE.Clock();
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (rafId || !visible || document.hidden) return;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
         visible = entries[0]?.isIntersecting ?? true;
+        if (visible) startLoop();
+        else stopLoop();
       },
-      { threshold: 0.05 },
+      { threshold: 0, rootMargin: '80px 0px' },
     );
     io.observe(container);
 
-    let rafId = 0;
-    const clock = new THREE.Clock();
+    const onVisibility = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
 
-    const tick = () => {
-      rafId = window.requestAnimationFrame(tick);
-      if (!visible) return;
+    const tick = (now = performance.now()) => {
+      rafId = 0;
+      if (!visible || document.hidden) return;
+      if (isMobile && lastFrameTime && now - lastFrameTime < 33) {
+        startLoop();
+        return;
+      }
+      lastFrameTime = now;
+
       const t = clock.getElapsedTime();
 
       if (!dragging && !prefersReduced) {
@@ -353,8 +414,11 @@ export function KnowledgeConstellation() {
       ring2.rotation.y = t * 0.04;
 
       const selId = selectedIdRef.current;
-      const selNode = nodeMap.get(selId);
-      const connectedSet = new Set(selNode?.connections ?? []);
+      if (selId !== cachedSelId) {
+        cachedSelId = selId;
+        const selNode = nodeMap.get(selId);
+        connectedSet = new Set(selNode?.connections ?? []);
+      }
       const xrayOn = xrayRef.current;
 
       ringMatA.opacity = xrayOn ? 0.34 : 0.16;
@@ -390,13 +454,18 @@ export function KnowledgeConstellation() {
       }
 
       renderer.render(scene, camera);
+      startLoop();
     };
     tick();
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
+      if (resizeTimer) window.clearTimeout(resizeTimer);
       ro.disconnect();
       io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+      renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
       renderer.domElement.removeEventListener('pointerdown', onDown);
       renderer.domElement.removeEventListener('pointermove', onMove);
       renderer.domElement.removeEventListener('pointerup', onUp);
@@ -451,7 +520,7 @@ export function KnowledgeConstellation() {
               {!webglFailed ? (
                 <div
                   ref={hostRef}
-                  className="h-full w-full cursor-grab touch-none active:cursor-grabbing"
+                  className="h-full w-full cursor-grab touch-pan-y touch-pinch-zoom active:cursor-grabbing"
                   aria-label="Interactive 3D Knowledge Constellation connecting NEXORA projects and technologies"
                 />
               ) : (

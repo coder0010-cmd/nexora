@@ -28,7 +28,6 @@
     background-color: var(--nx-bg-primary);
     color: var(--nx-text-primary);
     font-family: var(--font-sans);
-    overscroll-behavior-y: none;
     color-scheme: dark;
   }
 
@@ -37,9 +36,6 @@
     min-height: 100vh;
     background-color: var(--nx-bg-primary);
     color: var(--nx-text-primary);
-    overflow-x: clip;
-    overscroll-behavior-y: none;
-    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -80,7 +76,7 @@
   border: 1px solid var(--nx-border);
 }
 
-/* Stealth Matte Black × Brushed Graphite × Platinum Atmosphere (GPU-cached static layer — zero repaint on scroll) */
+/* Stealth Matte Black × Brushed Graphite × Platinum Atmosphere */
 .nx-atmosphere {
   background-color: #020203;
   background-image:
@@ -90,34 +86,19 @@
   background-attachment: scroll;
 }
 
-/* Precision CNC Drafting Grid + Fine Dot Matrix (locked on dedicated compositor layer) */
+/* Precision CNC Drafting Grid + Fine Dot Matrix (lightweight static layer — avoids mask/contain tile drops on mobile GPUs) */
 .nx-ambient-circuit {
   background-image:
-    radial-gradient(rgba(220, 224, 232, 0.14) 0.9px, transparent 0.9px),
-    linear-gradient(rgba(255, 255, 255, 0.042) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.042) 1px, transparent 1px);
+    radial-gradient(rgba(220, 224, 232, 0.11) 0.9px, transparent 0.9px),
+    linear-gradient(rgba(255, 255, 255, 0.036) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.036) 1px, transparent 1px);
   background-size: 28px 28px, 84px 84px, 84px 84px;
-  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 28%, #000 18%, transparent 84%);
-  mask-image: radial-gradient(ellipse 90% 80% at 50% 28%, #000 18%, transparent 84%);
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  contain: strict;
 }
 
 .nx-ambient-topo {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' fill='none'%3E%3Cpath d='M-40 120C90 70 190 190 320 140C450 90 520 20 660 80' stroke='%23E4E8EE' stroke-opacity='0.095' stroke-width='1'/%3E%3Cpath d='M-40 160C110 110 210 230 340 180C470 130 530 60 660 120' stroke='%23A3A8B2' stroke-opacity='0.07' stroke-width='1'/%3E%3Cpath d='M-40 300C80 230 220 350 360 280C500 210 560 290 660 240' stroke='%23FFFFFF' stroke-opacity='0.085' stroke-width='1'/%3E%3Cpath d='M-40 340C100 270 240 390 380 320C510 255 570 330 660 280' stroke='%23A3A8B2' stroke-opacity='0.065' stroke-width='1'/%3E%3Cpath d='M-40 470C120 420 210 520 370 460C500 410 560 460 660 430' stroke='%23E4E8EE' stroke-opacity='0.08' stroke-width='1'/%3E%3Ccircle cx='460' cy='190' r='54' stroke='%23E4E8EE' stroke-opacity='0.06' stroke-width='1'/%3E%3Ccircle cx='460' cy='190' r='92' stroke='%23A3A8B2' stroke-opacity='0.045' stroke-width='1'/%3E%3Ccircle cx='140' cy='410' r='68' stroke='%23FFFFFF' stroke-opacity='0.065' stroke-width='1'/%3E%3Ccircle cx='140' cy='410' r='112' stroke='%23A3A8B2' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
   background-size: 620px 620px;
   opacity: 0.72;
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  contain: strict;
-}
-
-.nx-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.036'/%3E%3C/svg%3E");
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  contain: strict;
 }
 
 /* Monochrome brushed-platinum treatment for all photography inside cards */
@@ -130,46 +111,79 @@
   filter: grayscale(0.62) contrast(1.18) brightness(0.98);
 }
 
-/* Matte graphite & titanium translucent surfaces (lightweight GPU blur prevents scroll tearing) */
+/* Matte graphite & titanium surfaces (zero forced translateZ layer explosion on mobile) */
 .nx-surface {
   background: linear-gradient(
     180deg,
-    rgba(20, 22, 26, 0.84) 0%,
-    rgba(9, 10, 13, 0.94) 100%
+    rgba(20, 22, 26, 0.94) 0%,
+    rgba(9, 10, 13, 0.97) 100%
   );
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
     0 20px 46px -26px rgba(0, 0, 0, 0.88);
-  transform: translateZ(0);
 }
 
 .nx-surface-elevated {
   background: linear-gradient(
     180deg,
-    rgba(25, 27, 33, 0.88) 0%,
-    rgba(11, 12, 16, 0.95) 100%
+    rgba(25, 27, 33, 0.95) 0%,
+    rgba(11, 12, 16, 0.98) 100%
   );
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
     0 24px 60px -24px rgba(0, 0, 0, 0.9);
-  transform: translateZ(0);
 }
 
 .nx-nav-glass {
-  background: rgba(6, 6, 8, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(6, 6, 8, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.09),
     0 18px 45px -18px rgba(0, 0, 0, 0.92);
-  transform: translateZ(0);
+}
+
+/* Enable translucent backdrop blur only on desktop fine-pointer GPUs */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .nx-ambient-circuit {
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 28%, #000 18%, transparent 84%);
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 28%, #000 18%, transparent 84%);
+  }
+
+  .nx-surface {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 22, 26, 0.84) 0%,
+      rgba(9, 10, 13, 0.94) 100%
+    );
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .nx-surface-elevated {
+    background: linear-gradient(
+      180deg,
+      rgba(25, 27, 33, 0.88) 0%,
+      rgba(11, 12, 16, 0.95) 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .nx-nav-glass {
+    background: rgba(6, 6, 8, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+/* On mobile/touch devices, neutralize nested backdrop-blur-* to prevent Android Chromium black-tile raster drops */
+@media (max-width: 1023px), (hover: none), (pointer: coarse) {
+  [class*="backdrop-blur"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
 }
 
 .nx-hairline-gold {
@@ -191,14 +205,13 @@
   }
 }
 
+/* Opacity-only page fade so the entire document never stays trapped inside a persistent transform compositor layer */
 @keyframes nxPageEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -233,7 +246,7 @@
 }
 
 .nx-page-enter {
-  animation: nxPageEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: nxPageEnter 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nx-trace-animate {
@@ -241,7 +254,7 @@
   animation: nxTracePulse 3.6s linear infinite;
 }
 
-/* Calm cursor-tracking spotlight sheen on cards */
+/* Calm cursor-tracking spotlight sheen on desktop cards only */
 .nx-surface,
 .nx-surface-elevated,
 [data-nx-spotlight] {
@@ -249,47 +262,49 @@
   overflow: hidden;
 }
 
-.nx-surface::before,
-.nx-surface-elevated::before,
-[data-nx-spotlight]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-  opacity: var(--nx-spot-opacity, 0);
-  background: radial-gradient(
-    420px circle at var(--nx-mx, 50%) var(--nx-my, 50%),
-    rgba(232, 236, 242, 0.12),
-    rgba(216, 220, 227, 0.12) 34%,
-    transparent 72%
-  );
-  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
+@media (hover: hover) and (pointer: fine) {
+  .nx-surface::before,
+  .nx-surface-elevated::before,
+  [data-nx-spotlight]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    opacity: var(--nx-spot-opacity, 0);
+    background: radial-gradient(
+      420px circle at var(--nx-mx, 50%) var(--nx-my, 50%),
+      rgba(232, 236, 242, 0.12),
+      rgba(216, 220, 227, 0.12) 34%,
+      transparent 72%
+    );
+    transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-.nx-surface::after,
-.nx-surface-elevated::after,
-[data-nx-spotlight]::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  z-index: 2;
-  opacity: var(--nx-spot-opacity, 0);
-  background: radial-gradient(
-    260px circle at var(--nx-mx, 50%) var(--nx-my, 50%),
-    rgba(232, 236, 242, 0.42),
-    rgba(200, 206, 216, 0.24) 45%,
-    transparent 75%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  .nx-surface::after,
+  .nx-surface-elevated::after,
+  [data-nx-spotlight]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: var(--nx-spot-opacity, 0);
+    background: radial-gradient(
+      260px circle at var(--nx-mx, 50%) var(--nx-my, 50%),
+      rgba(232, 236, 242, 0.42),
+      rgba(200, 206, 216, 0.24) 45%,
+      transparent 75%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 /* Interactive hero perspective grid */

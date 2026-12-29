@@ -51,34 +51,95 @@ export function NeuralMeshBackdrop() {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouchDevice =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(pointer: coarse)').matches;
 
     let width = 1280;
     let height = 720;
-    let nodes: MeshNode[] = createRibbonNodes(window.innerWidth < 768 ? 44 : 74);
+    let isMobile = window.innerWidth < 768 || isTouchDevice;
+    let nodes: MeshNode[] = createRibbonNodes(isMobile ? 26 : 64);
+    let maxScroll = 1;
+
+    const updateMaxScroll = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
+
+    let rafId = 0;
+    let scrollPauseTimer = 0;
+    let resizePauseTimer = 0;
+    let isScrolling = false;
+    let isResizing = false;
+    let lastDraw = 0;
+    let targetScroll = 0;
+    let curScroll = 0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      const nextMobile = nextW < 768 || isTouchDevice;
+
+      // Skip minor height-only jitter (mobile browser URL bar slide)
+      if (
+        canvas.width > 0 &&
+        nextW === width &&
+        Math.abs(nextH - height) < 120 &&
+        nextMobile === isMobile
+      ) {
+        return;
+      }
+
+      width = nextW;
+      height = nextH;
+      isMobile = nextMobile;
+      const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const desired = width < 768 ? 44 : 74;
+      const desired = isMobile ? 26 : 64;
       if (nodes.length !== desired) {
         nodes = createRibbonNodes(desired);
       }
+      updateMaxScroll();
     };
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
 
-    let rafId = 0;
-    let targetScroll = 0;
-    let curScroll = 0;
+    const onResize = () => {
+      isResizing = true;
+      if (resizePauseTimer) window.clearTimeout(resizePauseTimer);
+      resizePauseTimer = window.setTimeout(() => {
+        isResizing = false;
+        resizePauseTimer = 0;
+        resize();
+        if (!document.hidden && !prefersReduced && !rafId) {
+          rafId = window.requestAnimationFrame(draw);
+        }
+      }, 150);
+    };
+
+    resize();
+    window.addEventListener('resize', onResize, { passive: true });
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(updateMaxScroll)
+        : null;
+    ro?.observe(document.documentElement);
+
     const onScroll = () => {
-      const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      targetScroll = Math.max(0, Math.min(1, window.scrollY / maxS));
+      targetScroll = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      if (isMobile) {
+        isScrolling = true;
+        if (scrollPauseTimer) window.clearTimeout(scrollPauseTimer);
+        scrollPauseTimer = window.setTimeout(() => {
+          isScrolling = false;
+          scrollPauseTimer = 0;
+          if (!document.hidden && !prefersReduced && !rafId) {
+            rafId = window.requestAnimationFrame(draw);
+          }
+        }, 160);
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -86,6 +147,17 @@ export function NeuralMeshBackdrop() {
     const start = performance.now();
 
     const draw = (now: number) => {
+      rafId = 0;
+      if (document.hidden) return;
+      if ((isMobile && isScrolling) || isResizing) return;
+
+      const minFrameMs = isMobile ? 50 : 33; // ~20fps mobile / ~30fps desktop
+      if (!prefersReduced && lastDraw && now - lastDraw < minFrameMs) {
+        rafId = window.requestAnimationFrame(draw);
+        return;
+      }
+      lastDraw = now;
+
       const t = prefersReduced ? 0 : (now - start) * 0.001;
       curScroll += (targetScroll - curScroll) * 0.08;
       const centerShift = 0.56 - curScroll * 0.1;
@@ -126,9 +198,9 @@ export function NeuralMeshBackdrop() {
         }
       }
 
-      // Luminous platinum-white diamond/round nodes with lightweight halo rings
+      // Luminous platinum-white nodes with lightweight halo rings
       for (const p of pts) {
-        if (p.glow > 0.8) {
+        if (!isMobile && p.glow > 0.8) {
           ctx.fillStyle = 'rgba(220, 228, 240, 0.11)';
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size * 3.8, 0, Math.PI * 2);
@@ -161,8 +233,11 @@ export function NeuralMeshBackdrop() {
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (scrollPauseTimer) window.clearTimeout(scrollPauseTimer);
+      if (resizePauseTimer) window.clearTimeout(resizePauseTimer);
+      ro?.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
@@ -171,12 +246,7 @@ export function NeuralMeshBackdrop() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 opacity-85"
-      style={{
-        transform: 'translate3d(0,0,0)',
-        backfaceVisibility: 'hidden',
-        contain: 'strict',
-      }}
+      className="pointer-events-none fixed inset-0 z-0 opacity-80"
     />
   );
 }

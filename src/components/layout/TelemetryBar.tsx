@@ -6,18 +6,26 @@ import { BUILD_HASH } from '../../lib/chipSpecs';
 export function TelemetryBar() {
   const { route, openAxiom } = useRouter();
   const { xrayMode, toggleXrayMode, focusedEntity, activeSection } = useWorkspace();
-  const [fps, setFps] = useState(60);
+  const [fps, setFps] = useState<number | null>(null);
   const [scrollPct, setScrollPct] = useState(0);
   const [viewport, setViewport] = useState(() =>
     typeof window !== 'undefined' ? `${window.innerWidth}×${window.innerHeight}` : '—',
   );
 
   useEffect(() => {
+    let timer = 0;
     const onResize = () => {
-      setViewport(`${window.innerWidth}×${window.innerHeight}`);
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        timer = 0;
+        setViewport(`${window.innerWidth}×${window.innerHeight}`);
+      }, 150);
     };
     window.addEventListener('resize', onResize, { passive: true });
-    return () => window.removeEventListener('resize', onResize);
+    return () => {
+      if (timer) window.clearTimeout(timer);
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
   // Throttled local scroll percentage so parent tree never re-renders while scrolling
@@ -42,6 +50,11 @@ export function TelemetryBar() {
   }, [route.fullPath]);
 
   useEffect(() => {
+    const finePointer =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(pointer: fine)').matches;
+    if (!finePointer) return;
+
     let rafId = 0;
     let frames = 0;
     let last = performance.now();
@@ -64,10 +77,7 @@ export function TelemetryBar() {
     : `${route.basePath === '/' ? 'Home' : route.basePath.slice(1).toUpperCase()} · ${activeSection}`;
 
   return (
-    <div
-      className="border-t border-[#c8ced8]/12 bg-[#020203]/94 px-4 py-1.5 backdrop-blur-md"
-      style={{ transform: 'translate3d(0,0,0)', backfaceVisibility: 'hidden' }}
-    >
+    <div className="border-t border-[#c8ced8]/12 bg-[#020203]/96 px-4 py-1.5 lg:bg-[#020203]/94 lg:backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono-tech text-[9.5px] tracking-[0.12em] text-[#9399a6]/80 uppercase">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="inline-flex items-center gap-1.5">
@@ -76,7 +86,7 @@ export function TelemetryBar() {
                 xrayMode ? 'bg-[#d8dce3]' : 'bg-[#cfd5de]'
               }`}
             />
-            <span>FPS {fps}</span>
+            <span>{fps !== null ? `FPS ${fps}` : 'SYS LIVE'}</span>
           </span>
           <span className="hidden sm:inline">VP {viewport}</span>
           <button

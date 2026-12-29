@@ -60,7 +60,7 @@ export function FeaturedProjectsSection() {
           <div className="relative flex flex-col justify-between overflow-hidden border-b border-[#c8ced8]/12 p-6 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full bg-[#cfd5de]/20 blur-3xl"
+              className="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(207,213,222,0.22)_0%,transparent_70%)]"
             />
             <div className="relative space-y-5">
               <div className="flex flex-wrap items-center gap-2.5">

@@ -38,7 +38,7 @@ export function HeroSection() {
       {/* Subtle architectural radial key light behind hero */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-[520px] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.11)_0%,rgba(232,236,242,0.03)_42%,transparent_72%)] blur-2xl"
+        className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-[520px] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.12)_0%,rgba(232,236,242,0.035)_44%,transparent_72%)]"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

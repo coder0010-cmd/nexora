@@ -38,15 +38,12 @@ export function Navbar() {
   useEffect(() => subscribeSoundState(setSoundOn), []);
 
   return (
-    <header
-      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-3.5"
-      style={{ transform: 'translate3d(0,0,0)', backfaceVisibility: 'hidden' }}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-3.5">
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-3.5 py-2 transition-all duration-300 sm:px-5 ${
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-3.5 py-2 transition-colors duration-300 sm:px-5 ${
           scrolled
             ? 'nx-nav-glass shadow-[0_24px_60px_-18px_rgba(0,0,0,0.85)]'
-            : 'border border-[#c8ced8]/12 bg-[#050507]/62 backdrop-blur-lg'
+            : 'border border-[#c8ced8]/12 bg-[#050507]/90 lg:bg-[#050507]/62 lg:backdrop-blur-lg'
         }`}
       >
         {/* Left: Brand + Tiny Technical Status Dot */}

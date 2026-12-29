@@ -51,7 +51,7 @@ export function ArchitectureSchematic() {
         onMouseEnter={() => activateNode(node)}
         onFocus={() => activateNode(node)}
         onClick={() => navigate(node.targetPath)}
-        className={`group w-full rounded-2xl border p-4 text-left transition-all duration-300 ${
+        className={`group w-full rounded-2xl border p-4 text-left transition-colors duration-200 ${
           isActive
             ? 'border-[#d8dce3]/55 bg-[#1a1c22]/85 shadow-[0_14px_34px_-16px_rgba(232,236,242,0.28)]'
             : 'border-[#c8ced8]/14 bg-[#111216]/55 hover:border-[#c8ced8]/35 hover:bg-[#111216]'

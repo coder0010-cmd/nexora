@@ -7,12 +7,14 @@ import { MEDIA_ASSETS } from '../../data';
 import { CHIP_LAYERS, type ChipLayerId } from '../../lib/chipSpecs';
 import { playClick } from '../../lib/soundEngine';
 
-function createHeatspreaderTexture(): THREE.CanvasTexture {
+function createHeatspreaderTexture(isMobile: boolean): THREE.CanvasTexture {
   const c = document.createElement('canvas');
-  c.width = 1024;
-  c.height = 1024;
+  const size = isMobile ? 512 : 1024;
+  c.width = size;
+  c.height = size;
   const ctx = c.getContext('2d');
   if (ctx) {
+    if (isMobile) ctx.scale(0.5, 0.5);
     // Brushed gunmetal-titanium surface (sharp contrast on pitch black)
     const g = ctx.createLinearGradient(0, 0, 1024, 1024);
     g.addColorStop(0, '#323844');
@@ -80,16 +82,18 @@ function createHeatspreaderTexture(): THREE.CanvasTexture {
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = isMobile ? 1 : 4;
   return tex;
 }
 
-function createSubstrateTexture(): THREE.CanvasTexture {
+function createSubstrateTexture(isMobile: boolean): THREE.CanvasTexture {
   const c = document.createElement('canvas');
-  c.width = 1024;
-  c.height = 1024;
+  const size = isMobile ? 512 : 1024;
+  c.width = size;
+  c.height = size;
   const ctx = c.getContext('2d');
   if (ctx) {
+    if (isMobile) ctx.scale(0.5, 0.5);
     ctx.fillStyle = '#050507';
     ctx.fillRect(0, 0, 1024, 1024);
 
@@ -146,11 +150,11 @@ function createSubstrateTexture(): THREE.CanvasTexture {
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = isMobile ? 1 : 4;
   return tex;
 }
 
-function createSiliconDieTexture(): THREE.CanvasTexture {
+function createSiliconDieTexture(isMobile: boolean): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = 512;
   c.height = 512;
@@ -184,7 +188,7 @@ function createSiliconDieTexture(): THREE.CanvasTexture {
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = isMobile ? 1 : 4;
   return tex;
 }
 
@@ -236,22 +240,36 @@ export function ExplodedChip3D() {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const isMobile =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: !isMobile,
         alpha: true,
-        powerPreference: 'high-performance',
+        powerPreference: isMobile ? 'default' : 'high-performance',
       });
     } catch {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      stopLoop();
+    };
+    const onContextRestored = () => {
+      if (visible && !document.hidden) startLoop();
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost);
+    renderer.domElement.addEventListener('webglcontextrestored', onContextRestored);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 2, 0.1, 60);
@@ -278,9 +296,9 @@ export function ExplodedChip3D() {
     scene.add(root);
 
     // Textures
-    const ihsTex = createHeatspreaderTexture();
-    const subTex = createSubstrateTexture();
-    const dieTex = createSiliconDieTexture();
+    const ihsTex = createHeatspreaderTexture(isMobile);
+    const subTex = createSubstrateTexture(isMobile);
+    const dieTex = createSiliconDieTexture(isMobile);
 
     // Brushed stealth-titanium & chrome-platinum materials
     const goldMat = new THREE.MeshStandardMaterial({
@@ -523,10 +541,16 @@ export function ExplodedChip3D() {
     });
     scene.add(new THREE.Points(starGeo, starMat));
 
-    // Sizing
+    // Sizing (debounced so rapid pinch-zoom never reallocates WebGL buffers every frame)
+    let lastW = 0;
+    let lastH = 0;
+    let resizeTimer = 0;
     const resize = () => {
       const w = container.clientWidth || 640;
       const h = container.clientHeight || 360;
+      if (w === lastW && h === lastH) return;
+      lastW = w;
+      lastH = h;
       renderer.setSize(w, h, false);
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
@@ -538,10 +562,17 @@ export function ExplodedChip3D() {
       camera.updateProjectionMatrix();
     };
     resize();
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver(() => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = 0;
+        resize();
+      }, 120);
+    });
     ro.observe(container);
 
-    // Pointer drag orbit (calm damped inertia)
+    // Pointer drag orbit (calm damped inertia, yields cleanly to 2-finger pinch-zoom)
+    const activePointers = new Set<number>();
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
@@ -552,13 +583,17 @@ export function ExplodedChip3D() {
     let curExplode = 0;
 
     const onDown = (e: PointerEvent) => {
+      activePointers.add(e.pointerId);
+      if (activePointers.size > 1 || !e.isPrimary) {
+        dragging = false;
+        return;
+      }
       dragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
-      renderer.domElement.setPointerCapture(e.pointerId);
     };
     const onMove = (e: PointerEvent) => {
-      if (!dragging) return;
+      if (!dragging || activePointers.size > 1 || !e.isPrimary) return;
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
       lastX = e.clientX;
@@ -566,7 +601,8 @@ export function ExplodedChip3D() {
       targetRotY += dx * 0.0065;
       targetRotX = Math.max(-0.1, Math.min(0.95, targetRotX + dy * 0.0055));
     };
-    const onUp = () => {
+    const onUp = (e: PointerEvent) => {
+      activePointers.delete(e.pointerId);
       dragging = false;
     };
 
@@ -575,32 +611,66 @@ export function ExplodedChip3D() {
     renderer.domElement.addEventListener('pointerup', onUp);
     renderer.domElement.addEventListener('pointercancel', onUp);
 
-    // Pause when scrolled out of view
+    // Pause completely when scrolled out of view or tab is hidden
     let visible = true;
+    let rafId = 0;
+    let lastFrameTime = 0;
+    let lastPctUpdate = 0;
+    let cachedScrollExplode = 0;
+    let scrollRaf = 0;
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (rafId || !visible || document.hidden) return;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
         visible = entries[0]?.isIntersecting ?? true;
+        if (visible) startLoop();
+        else stopLoop();
       },
-      { threshold: 0.05 },
+      { threshold: 0, rootMargin: '80px 0px' },
     );
     io.observe(container);
 
-    let rafId = 0;
-    let lastPctUpdate = 0;
-    let cachedScrollExplode = 0;
+    const onVisibility = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     const readScrollExplode = () => {
+      scrollRaf = 0;
       const rect = container.getBoundingClientRect();
       const vh = window.innerHeight || 900;
       cachedScrollExplode = Math.max(0, Math.min(1, (vh * 0.38 - rect.top) / (vh * 0.72)));
     };
+    const onScroll = () => {
+      if (!scrollRaf) {
+        scrollRaf = window.requestAnimationFrame(readScrollExplode);
+      }
+    };
     readScrollExplode();
-    window.addEventListener('scroll', readScrollExplode, { passive: true });
-    window.addEventListener('resize', readScrollExplode, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     const clock = new THREE.Clock();
 
-    const tick = () => {
-      rafId = window.requestAnimationFrame(tick);
-      if (!visible) return;
+    const tick = (now = performance.now()) => {
+      rafId = 0;
+      if (!visible || document.hidden) return;
+      if (isMobile && lastFrameTime && now - lastFrameTime < 33) {
+        startLoop();
+        return;
+      }
+      lastFrameTime = now;
 
       const t = clock.getElapsedTime();
 
@@ -611,7 +681,11 @@ export function ExplodedChip3D() {
       curExplode += (goalExplode - curExplode) * (prefersReduced ? 1 : 0.085);
 
       const nextPct = Math.round(curExplode * 100);
-      if (Math.abs(nextPct - lastPctUpdate) >= 4 || (nextPct === 0 && lastPctUpdate !== 0) || (nextPct === 100 && lastPctUpdate !== 100)) {
+      if (
+        Math.abs(nextPct - lastPctUpdate) >= (isMobile ? 10 : 5) ||
+        (nextPct === 0 && lastPctUpdate !== 0) ||
+        (nextPct === 100 && lastPctUpdate !== 100)
+      ) {
         lastPctUpdate = nextPct;
         setExplodePct(nextPct);
       }
@@ -671,13 +745,19 @@ export function ExplodedChip3D() {
       underLight.intensity = (xrayOn ? 5.2 : 3.2) + curExplode * 3.8;
 
       renderer.render(scene, camera);
+      startLoop();
     };
     tick();
 
     return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', readScrollExplode);
-      window.removeEventListener('resize', readScrollExplode);
+      stopLoop();
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      document.removeEventListener('visibilitychange', onVisibility);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+      renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
+      if (resizeTimer) window.clearTimeout(resizeTimer);
       ro.disconnect();
       io.disconnect();
       renderer.domElement.removeEventListener('pointerdown', onDown);
@@ -756,7 +836,7 @@ export function ExplodedChip3D() {
       {/* Three.js mount container */}
       <div
         ref={hostRef}
-        className="h-full w-full cursor-grab touch-none active:cursor-grabbing"
+        className="h-full w-full cursor-grab touch-pan-y touch-pinch-zoom active:cursor-grabbing"
         aria-label="Interactive 3D exploded NEXORA processor. Drag to orbit, scroll to explode, or click a layer to inspect."
       />
 

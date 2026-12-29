@@ -63,22 +63,18 @@ export function App() {
     <RouterProvider>
       <WorkspaceProvider>
         <div className="relative min-h-screen bg-[#060608] text-[#f5f6f8] nx-atmosphere">
-          {/* Evolving Ambient Environment: A. Circuit Grid + C. Topographic Contours + Film Grain */}
+          {/* Lightweight Ambient Environment: Static Grid + Topographic Contours (desktop) + Neural Mesh */}
           <div
             aria-hidden="true"
             className="nx-ambient-circuit pointer-events-none fixed inset-0 z-0"
           />
           <div
             aria-hidden="true"
-            className="nx-ambient-topo pointer-events-none fixed inset-0 z-0"
+            className="nx-ambient-topo pointer-events-none fixed inset-0 z-0 hidden md:block"
           />
           <NeuralMeshBackdrop />
-          <div
-            aria-hidden="true"
-            className="nx-grain pointer-events-none fixed inset-0 z-0"
-          />
 
-          <div className="relative z-10 flex min-h-screen flex-col pb-7">
+          <div className="relative z-10 flex min-h-screen flex-col overflow-x-clip pb-7">
             <Navbar />
 
             <main className="flex-1">
