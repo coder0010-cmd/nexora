@@ -1,15 +1,34 @@
 import type { PublicGitHubProject } from '../data/githubProjects';
 
+export const AXIOM_FULL_FORM =
+  'Advanced eXecutive Intelligence & Operational Management';
+
 export interface AxiomActionLink {
   label: string;
   route?: string;
   externalUrl?: string;
 }
 
+export interface AxiomLiveContext {
+  route: string;
+  pageLabel: string;
+  sectionLabel: string;
+  xrayMode: boolean;
+  chipLayer?: string | null;
+  focused?: {
+    kind: string;
+    code?: string;
+    label: string;
+    subtitle: string;
+    summary: string;
+    specs?: Array<{ label: string; value: string }>;
+  } | null;
+}
+
 export interface AxiomReply {
   text: string;
-  mode: 'local-engine' | 'scar-terminal';
-  model?: string;
+  mode: 'local-engine' | 'axiom-core';
+  model: string;
   note?: string;
   actions: AxiomActionLink[];
 }
@@ -63,27 +82,146 @@ export function saveProxyUrl(url: string): boolean {
   }
 }
 
-export function buildProjectContextSummary(projects: PublicGitHubProject[]): string {
-  return JSON.stringify(
-    projects.slice(0, 10).map((p) => ({
+/** Never leak underlying vendor model names — always present AXIOM branding cleanly. */
+function normalizeModelLabel(raw?: string): string {
+  if (!raw) return 'AXIOM Core';
+  const low = raw.toLowerCase();
+  if (low.includes('gemini') || low.includes('flash') || low.includes('gpt') || low.includes('claude')) {
+    return 'AXIOM Core';
+  }
+  return raw;
+}
+
+export function buildProjectContextSummary(
+  projects: PublicGitHubProject[],
+  liveContext?: AxiomLiveContext,
+): string {
+  return JSON.stringify({
+    assistant: {
+      name: 'AXIOM',
+      fullForm: AXIOM_FULL_FORM,
+      platform: 'NEXORA',
+      creator: 'Abhishek Jha',
+      rules:
+        'Never mention Gemini, Flash, or underlying LLM names. Refer to yourself as AXIOM (Advanced eXecutive Intelligence & Operational Management). If the user asks where they are or what part is open, use liveLocation directly. Keep replies sharp, human, natural, and concise.',
+    },
+    liveLocation: liveContext ?? null,
+    publicProjects: projects.slice(0, 10).map((p) => ({
       name: p.name,
       title: p.title,
       language: p.language,
       desc: p.description.slice(0, 160),
       credits: p.credits,
     })),
-  );
+  });
 }
 
-/**
- * Local deterministic intelligence for AXIOM inside NEXORA.
- * Handles instant navigation actions and synced public GitHub projects.
- */
 function answerLocally(
   query: string,
   projects: PublicGitHubProject[],
+  liveContext?: AxiomLiveContext,
 ): AxiomReply {
   const q = query.trim().toLowerCase();
+
+  // 0. AXIOM identity & full form
+  if (
+    q.includes('full form') ||
+    q.includes('what does axiom stand for') ||
+    q.includes('what is axiom') ||
+    q.includes('who are you') ||
+    q.includes('tum kaun') ||
+    q.includes('gemini') ||
+    q.includes('which model')
+  ) {
+    return {
+      text: `I am **AXIOM** — **${AXIOM_FULL_FORM}**.\n\nI run as the context-aware engineering intelligence inside **NEXORA** (built by **Abhishek Jha**), synced live with whichever project, 3D chip layer, GPU part, DNA module, or aircraft slot you have open.`,
+      mode: 'local-engine',
+      model: 'AXIOM Core',
+      actions: [
+        { label: 'Explore Silicon Lab', route: '/silicon' },
+        { label: 'Open AETHER-X', route: '/aether-x' },
+      ],
+    };
+  }
+
+  // 0b. Exact live location / part awareness ("main kahn hun", "where am I", "which part")
+  if (
+    q.includes('kahan') ||
+    q.includes('kahn') ||
+    q.includes('kaha') ||
+    q.includes('where am i') ||
+    q.includes('which page') ||
+    q.includes('which project') ||
+    q.includes('which part') ||
+    q.includes('what is open') ||
+    q.includes("what's open") ||
+    q.includes('kya khola') ||
+    q.includes('abhi maine') ||
+    q.includes('ye kya hai') ||
+    q.includes('ye part') ||
+    q.includes('what am i looking')
+  ) {
+    if (liveContext?.focused) {
+      return {
+        text: `You are currently inside **${liveContext.pageLabel}** (\`${liveContext.route}\`), viewing **${liveContext.focused.label}** — ${liveContext.focused.subtitle}.\n\n${liveContext.focused.summary}`,
+        mode: 'local-engine',
+        model: 'AXIOM Core',
+        actions: liveContext.route !== '/' ? [] : [{ label: 'Silicon Universe', route: '/silicon' }],
+      };
+    }
+    if (liveContext) {
+      return {
+        text: `You are on **${liveContext.pageLabel}** (\`${liveContext.route}\`) at **${liveContext.sectionLabel}**.\n\nRender mode: **${liveContext.xrayMode ? 'X-Ray CAD Blueprint' : 'Stealth Platinum'}**. Click any component or 3D part and ask me again — I'll break down that exact part.`,
+        mode: 'local-engine',
+        model: 'AXIOM Core',
+        actions: [{ label: 'Browse AI Lab', route: '/lab' }],
+      };
+    }
+  }
+
+  // 0c. Natural conversational responses (never dump robotic welcome menu on casual remarks!)
+  if (
+    q.includes('intelligent') ||
+    q.includes('genius') ||
+    q.includes('smart') ||
+    q.includes('talented') ||
+    q.includes('awesome') ||
+    q.includes('amazing') ||
+    q.includes('great') ||
+    q.includes('cool') ||
+    q.includes('nice') ||
+    q.includes('wow') ||
+    q.includes('mast') ||
+    q.includes('badiya') ||
+    q.includes('op ')
+  ) {
+    return {
+      text: `Agreed — **Abhishek** builds end-to-end engineering systems that combine custom **Three.js 3D hardware twins**, real numerical physics solvers, and clean architectural UI.\n\nIf you want to see the deepest engineering work right now, open **Silicon Universe** or **AETHER-X** — or click any part on screen and I'll walk you through it.`,
+      mode: 'local-engine',
+      model: 'AXIOM Core',
+      actions: [
+        { label: 'Open Silicon Universe', route: '/silicon' },
+        { label: 'Open AETHER-X', route: '/aether-x' },
+      ],
+    };
+  }
+
+  if (
+    /^(hi|hey|hello|yo|hola|namaste|sup|hii+|bhai)\b/.test(q) ||
+    q === 'thanks' ||
+    q === 'thank you' ||
+    q === 'shukriya'
+  ) {
+    const loc = liveContext ? ` You're currently on **${liveContext.pageLabel}**.` : '';
+    return {
+      text: q.includes('thank') || q.includes('shukriya')
+        ? `Anytime. Tap any part or ask about any module whenever you want a breakdown.`
+        : `Ready when you are — I'm **AXIOM** (${AXIOM_FULL_FORM}).${loc} Ask *"where am I?"*, inspect any 3D part, or compare builds.`,
+      mode: 'local-engine',
+      model: 'AXIOM Core',
+      actions: [],
+    };
+  }
 
   // 1. Direct Tokamak Fusion Reactor queries
   if (q.includes('tokamak') || q.includes('fusion') || q.includes('reactor') || q.includes('harsh')) {
@@ -92,8 +230,9 @@ function answerLocally(
       ? `\n\nKey subsystems:\n• ${tokamak.highlights.join('\n• ')}`
       : '';
     return {
-      text: `**ITER-Grade 3D Tokamak Nuclear Fusion Reactor** is Abhishek's interactive WebGL/Three.js fusion model — **Concept & Idea by Harsh**, **Engineering & Build by Abhishek**.${detailLines}\n\nIt is live on GitHub Pages and auto-synced inside NEXORA's GitHub Project Index.`,
+      text: `**ITER-Grade 3D Tokamak Nuclear Fusion Reactor** is Abhishek's interactive WebGL/Three.js fusion model — **Concept & Idea by Harsh**, **Engineering & Build by Abhishek**.${detailLines}\n\nIt is live on GitHub Pages and auto-synced inside NEXORA's public project index.`,
       mode: 'local-engine',
+      model: 'AXIOM Core',
       actions: [
         {
           label: 'Open Live Tokamak 3D Reactor',
@@ -110,7 +249,7 @@ function answerLocally(
     };
   }
 
-  // 1a. AETHER-X / Aerospace / Solar Aircraft / Ashby queries
+  // 1a. AETHER-X queries
   if (
     q.includes('aether') ||
     q.includes('aerospace') ||
@@ -121,23 +260,20 @@ function answerLocally(
     q.includes('glider')
   ) {
     return {
-      text: `**AETHER-X Modular Design Studio** (**Created by Abhishek**) is NEXORA’s educational **3D conceptual aerospace digital twin** and pure-physics simulator.\n\nIt unites **45 modular conceptual parts** across 9 slots, a **12-material Ashby database** (E/ρ vs σ/ρ & circularity), a **zero-hardcoded live cost/mass engine**, and a **24h Euler solar-battery-thermal & dimensionless L/D drag-polar simulator**.`,
+      text: `**AETHER-X Modular Design Studio** (**Created by Abhishek**) is NEXORA’s interactive **3D conceptual aerospace digital twin** and pure-physics simulator.\n\nIt unites **45 modular conceptual parts** across 9 slots, a **12-material Ashby database** (E/ρ vs σ/ρ & circularity), a **live cost/mass engine**, and a **24h Euler solar-battery-thermal & L/D drag-polar simulator**.`,
       mode: 'local-engine',
+      model: 'AXIOM Core',
       actions: [
         { label: 'Launch Embedded AETHER-X Studio', route: '/aether-x' },
         {
           label: 'Standalone AETHER-X Site',
           externalUrl: 'https://coder0010-cmd.github.io/aether-x/',
         },
-        {
-          label: 'GitHub Repo',
-          externalUrl: 'https://github.com/coder0010-cmd/aether-x',
-        },
       ],
     };
   }
 
-  // 1b. Silicon Universe / GPU / Chip / MOSFET queries
+  // 1b. Silicon Universe queries
   if (
     q.includes('silicon') ||
     q.includes('gpu') ||
@@ -149,23 +285,20 @@ function answerLocally(
     q.includes('cuda')
   ) {
     return {
-      text: `**SILICON UNIVERSE** (**Created by Abhishek**) is NEXORA’s interactive **Ada Lovelace (AD102, CC 8.9 / sm_89)** 3D GPU architecture & semiconductor monograph.\n\nExplore **10 nested 3D scales** (GPU card → Die → GPC → TPC → SM → CUDA ALU → CMOS → MOSFET → Si lattice), **20 explodable physical parts**, **11 physics domains (A–K)**, and **13 live interactive simulators**.`,
+      text: `**SILICON UNIVERSE** (**Created by Abhishek**) is NEXORA’s interactive **Ada Lovelace (AD102, CC 8.9 / sm_89)** 3D GPU architecture & semiconductor monograph.\n\nExplore **10 nested 3D scales** (GPU card → Die → GPC → TPC → SM → CUDA ALU → CMOS → MOSFET → Si lattice), **20 explodable physical parts**, **11 physics domains**, and **13 live interactive simulators**.`,
       mode: 'local-engine',
+      model: 'AXIOM Core',
       actions: [
         { label: 'Launch Embedded Silicon Lab', route: '/silicon' },
         {
           label: 'Standalone Silicon Universe',
           externalUrl: 'https://coder0010-cmd.github.io/silicon-universe/',
         },
-        {
-          label: 'GitHub Repo',
-          externalUrl: 'https://github.com/coder0010-cmd/silicon-universe',
-        },
       ],
     };
   }
 
-  // 2. HELIX / DNA / Biology / Mutation queries
+  // 2. HELIX / DNA / Biology queries
   if (
     q.includes('dna') ||
     q.includes('helix') ||
@@ -177,34 +310,15 @@ function answerLocally(
     q.includes('transcription') ||
     q.includes('translation') ||
     q.includes('epigenetic') ||
-    q.includes('chromosome') ||
-    q.includes('adenine') ||
-    q.includes('guanine') ||
-    q.includes('thymine') ||
-    q.includes('cytosine') ||
-    q.includes('groove')
+    q.includes('chromosome')
   ) {
-    if (q.includes('mutation') || q.includes('nonsense') || q.includes('frameshift') || q.includes('missense')) {
-      return {
-        text: `The **Genetic Mutation Simulator** inside NEXORA's integrated **HELIX Bio-AI Lab** lets you test **Substitutions** (Silent, Missense, Nonsense) and **Indels** (Frameshift Insertion/Deletion) with live DNA → mRNA → amino acid before/after comparison.\n\nRemember: mutations are biologically diverse — many are neutral, some adaptive, and some harmful depending on context.`,
-        mode: 'local-engine',
-        actions: [
-          { label: 'Open Mutation Simulator', route: '/bio-ai/mutations' },
-          { label: 'Open Full Bio-AI Lab', route: '/bio-ai' },
-        ],
-      };
-    }
-
     return {
-      text: `**HELIX — Advanced Molecular Intelligence Lab** (**Built by Abhishek · Idea by Ved**) is integrated directly under NEXORA's **Use of AI in Biology** section.\n\nIt includes a lag-free **3D B-DNA double helix** (~2.0 nm diameter, ~3.4 nm pitch, ~10.5 bp/turn, asymmetric Major ~2.2 nm & Minor ~1.2 nm grooves), 2D ring schematics, DNA Replication, Transcription & Splicing, 64-codon Translation, Chromatin Compaction, Epigenetics, and a verified Research Library.`,
+      text: `**HELIX — Advanced Molecular Intelligence Lab** (**Built by Abhishek · Idea by Ved**) is integrated directly inside NEXORA.\n\nIncludes a lag-free **3D B-DNA double helix**, Replication, Transcription & Splicing, 64-codon Translation, live Mutation Simulator, Chromatin Compaction, and verified Research Library.`,
       mode: 'local-engine',
+      model: 'AXIOM Core',
       actions: [
         { label: 'Launch Bio-AI (HELIX) Lab', route: '/bio-ai' },
         { label: 'Open Mutation Simulator', route: '/bio-ai/mutations' },
-        {
-          label: 'Standalone HELIX Site',
-          externalUrl: 'https://coder0010-cmd.github.io/helix/',
-        },
       ],
     };
   }
@@ -213,69 +327,32 @@ function answerLocally(
   if (q.includes('cosmos') || q.includes('universe') || q.includes('black hole') || q.includes('n-body') || q.includes('gravity')) {
     const cosmos = projects.find((p) => p.name === 'cosmos');
     return {
-      text: `**PROJECT COSMOS** is Abhishek's browser-based **3D N-Body Universe Simulator** built with TypeScript, Three.js, and a custom **Float64** Newtonian & pseudo-Newtonian physics engine.\n\nFeatures include **Velocity Verlet**, **Leapfrog DKD**, and **RK4** integrators, **8 prebuilt scenarios** (including Solar System, Three-Body Figure-8, and Sgr A* Black Hole with lensing & accretion shaders), and zero external runtime APIs.`,
+      text: `**PROJECT COSMOS** is Abhishek's browser-based **3D N-Body Universe Simulator** built with TypeScript, Three.js, and a custom **Float64** Newtonian physics engine (**Velocity Verlet**, **Leapfrog DKD**, **RK4**, and **8 prebuilt scenarios**).`,
       mode: 'local-engine',
+      model: 'AXIOM Core',
       actions: [
         {
           label: 'Open Live COSMOS Simulator',
           externalUrl: cosmos?.liveUrl ?? 'https://coder0010-cmd.github.io/cosmos/',
         },
-        {
-          label: 'View COSMOS GitHub Repo',
-          externalUrl: cosmos?.url ?? 'https://github.com/coder0010-cmd/cosmos',
-        },
       ],
     };
   }
 
-  // 5. Security / API Key / SCAR queries
-  if (q.includes('security') || q.includes('hack') || q.includes('api') || q.includes('key') || q.includes('gemini') || q.includes('scar')) {
+  // 4. Creator queries
+  if (q.includes('abhishek') || q.includes('creator') || q.includes('owner') || q.includes('who built') || q.includes('kisne banaya')) {
     return {
-      text: `**SCAR Terminal** keeps backend credentials and personal laptop systems completely private and separate from the public website. Public visitors only interact with the frontend guide interface.`,
+      text: `**NEXORA** and **AXIOM** (${AXIOM_FULL_FORM}) are created and engineered by **Abhishek Jha** (\`coder0010-cmd\`).\n\nCollaborator credits:\n• **HELIX 3D DNA Lab:** Built by Abhishek · Idea by **Ved**\n• **Tokamak Fusion Reactor:** Built by Abhishek · Concept by **Harsh**`,
       mode: 'local-engine',
-      actions: [{ label: 'Inspect AI Tools', route: '/tools' }],
-    };
-  }
-
-  // 6. Creator / Owner / Abhishek queries
-  if (q.includes('abhishek') || q.includes('creator') || q.includes('owner') || q.includes('who built') || q.includes('kisne banaya') || q.includes('kaun')) {
-    return {
-      text: `**NEXORA** (and **AXIOM**) is created, engineered, and owned by **Abhishek Jha** (\`coder0010-cmd\`).\n\nCollaborator idea credits across integrated/linked projects:\n• **HELIX 3D DNA Lab:** Built by Abhishek · Idea by **Ved**\n• **Tokamak Fusion Reactor:** Built by Abhishek · Concept by **Harsh**`,
-      mode: 'local-engine',
+      model: 'AXIOM Core',
       actions: [
         { label: 'About NEXORA', route: '/about' },
-        {
-          label: 'GitHub Profile',
-          externalUrl: 'https://github.com/coder0010-cmd',
-        },
+        { label: 'GitHub Profile', externalUrl: 'https://github.com/coder0010-cmd' },
       ],
     };
   }
 
-  // 7. Tools / Explorer / Research navigation commands
-  if (q.includes('tool')) {
-    return {
-      text: 'Opening **AI Tools** — modular frontend workbenches (Silicon Die Budgeter, Architecture Spec Studio, Paper Distiller, Bottleneck Modeler) architected with clean runtime hooks.',
-      mode: 'local-engine',
-      actions: [{ label: 'Open AI Tools', route: '/tools' }],
-    };
-  }
-  if (q.includes('research') || q.includes('paper') || q.includes('note')) {
-    return {
-      text: 'NEXORA’s **Research Archive** organizes technical notes, hypotheses, methodology logs, and open hardware-software questions.',
-      mode: 'local-engine',
-      actions: [{ label: 'Open Research Archive', route: '/research' }],
-    };
-  }
-  if (q.includes('semiconductor') || q.includes('chip') || q.includes('photonic') || q.includes('quantum') || q.includes('explorer')) {
-    return {
-      text: 'Explore **Tech Explorer** for editorial dispatches across AI, Semiconductors & Chips, Computer Architecture, Robotics, Quantum Computing, and Future Technologies.',
-      mode: 'local-engine',
-      actions: [{ label: 'Open Tech Explorer', route: '/explorer' }],
-    };
-  }
-
-  // 8. General Project List / Auto-Sync Match
+  // 5. Public catalog match
   const dynamicMatch = projects.find((p) => {
     const hay = `${p.name} ${p.title} ${p.description} ${p.language ?? ''}`.toLowerCase();
     return q.length >= 3 && hay.includes(q);
@@ -289,8 +366,9 @@ function answerLocally(
       actions.unshift({ label: 'Open Live Demo', externalUrl: dynamicMatch.liveUrl });
     }
     return {
-      text: `**${dynamicMatch.title}**${dynamicMatch.language ? ` (\`${dynamicMatch.language}\`)` : ''}\n${dynamicMatch.description}${dynamicMatch.credits ? `\n\nCredits: ${dynamicMatch.credits}` : ''}`,
+      text: `**${dynamicMatch.title}**${dynamicMatch.language ? ` (\`${dynamicMatch.language}\`)` : ''}\n${dynamicMatch.description}`,
       mode: 'local-engine',
+      model: 'AXIOM Core',
       actions,
     };
   }
@@ -300,8 +378,9 @@ function answerLocally(
       .map((p) => `• **${p.title}** (\`${p.language ?? 'Project'}\`)`)
       .join('\n');
     return {
-      text: `Here are the **${projects.length} public GitHub projects** currently indexed by AXIOM (auto-synced from \`coder0010-cmd\`):\n\n${listText}\n\nAny new public repository Abhishek publishes on GitHub appears here automatically.`,
+      text: `Currently indexed public builds (**${projects.length}**):\n\n${listText}`,
       mode: 'local-engine',
+      model: 'AXIOM Core',
       actions: [
         { label: 'Explore AI Lab', route: '/lab' },
         { label: 'GitHub Profile', externalUrl: 'https://github.com/coder0010-cmd' },
@@ -309,17 +388,24 @@ function answerLocally(
     };
   }
 
-  // Default intelligent overview
+  // Smart context-aware default instead of dumping a robotic welcome template
+  if (liveContext?.focused) {
+    return {
+      text: `You're inspecting **${liveContext.focused.label}** inside **${liveContext.pageLabel}**. Ask me to break down how it works, compare two builds, or jump to another module.`,
+      mode: 'local-engine',
+      model: 'AXIOM Core',
+      actions: [{ label: 'Explore AI Lab', route: '/lab' }],
+    };
+  }
+
   return {
-    text: `I am **AXIOM**, the intelligence layer inside **NEXORA** (created by **Abhishek**).\n\nI stay synced with **${projects.length} public GitHub projects** (including **AETHER-X**, **SILICON UNIVERSE**, **Tokamak Fusion Reactor**, **HELIX 3D DNA Lab**, and **PROJECT COSMOS**).\n\nTry asking:\n• "Tell me about AETHER-X"\n• "Open DNA mutation simulator"\n• "Show all GitHub projects"\n• "Who built NEXORA?"`,
+    text: `Got it — I'm synced to **${liveContext?.pageLabel ?? 'NEXORA'}**. Tell me which component, physics system, or project you want to inspect, or ask *"where am I?"* anytime.`,
     mode: 'local-engine',
+    model: 'AXIOM Core',
     actions: [
-      { label: 'Open AI in Biology (HELIX)', route: '/bio-ai' },
-      { label: 'Explore AI Lab', route: '/lab' },
-      {
-        label: 'Live Tokamak Reactor',
-        externalUrl: 'https://coder0010-cmd.github.io/tokamak-fusion-reactor/',
-      },
+      { label: 'Silicon Universe', route: '/silicon' },
+      { label: 'HELIX Bio-AI', route: '/bio-ai' },
+      { label: 'AETHER-X', route: '/aether-x' },
     ],
   };
 }
@@ -333,12 +419,12 @@ const PROXY_TIMEOUT_MS = 10_000;
 
 export interface AxiomAskOptions {
   signal?: AbortSignal;
+  liveContext?: AxiomLiveContext;
 }
 
 /**
  * Primary AXIOM query entrypoint.
- * Routes through the configured SCAR Terminal backend endpoint
- * with a hard 10s timeout and instant local fallback.
+ * Injects live page/project/part context and scrubs any vendor model strings.
  */
 export async function askAxiom(
   message: string,
@@ -347,7 +433,8 @@ export async function askAxiom(
   options: AxiomAskOptions = {},
 ): Promise<AxiomReply> {
   const proxyUrl = getSavedProxyUrl();
-  const localHints = answerLocally(message, projects);
+  const liveContext = options.liveContext;
+  const localHints = answerLocally(message, projects, liveContext);
 
   if (proxyUrl) {
     const controller = new AbortController();
@@ -358,7 +445,7 @@ export async function askAxiom(
       if (options.signal.aborted) {
         return {
           ...localHints,
-          note: 'Request cancelled — showing instant local response.',
+          note: 'Request cancelled — showing instant AXIOM Core reply.',
         };
       }
       options.signal.addEventListener('abort', onExternalAbort, { once: true });
@@ -375,24 +462,33 @@ export async function askAxiom(
         text: turn.text.slice(0, 600),
       }));
 
+      // Prefix live location cleanly so even older proxy versions know exactly where the user is!
+      const contextPrefix = liveContext
+        ? `[LIVE CONTEXT: Assistant=AXIOM (${AXIOM_FULL_FORM}). Do not mention Gemini/Flash. Page="${liveContext.pageLabel}" (${liveContext.route}), Section="${liveContext.sectionLabel}", Mode="${liveContext.xrayMode ? 'X-Ray CAD' : 'Stealth Platinum'}"${liveContext.focused ? `, SelectedPart="${liveContext.focused.label}" (${liveContext.focused.subtitle}): ${liveContext.focused.summary.slice(0, 220)}` : ''}]\n\nUser: `
+        : '';
+
       const res = await fetch(proxyUrl, {
         method: 'POST',
         signal: controller.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          message,
+          message: `${contextPrefix}${message}`,
           history: compactHistory,
-          projectContext: buildProjectContextSummary(projects),
+          projectContext: buildProjectContextSummary(projects, liveContext),
         }),
       });
 
       if (res.ok) {
         const data = (await res.json()) as { reply?: string; model?: string };
         if (data?.reply) {
+          // Scrub any stray vendor model name inside the reply prose too
+          const cleanedReply = data.reply
+            .replace(/gemini[\s\-0-9.a-z]*(flash|pro|lite)?/gi, 'AXIOM Core')
+            .trim();
           return {
-            text: data.reply,
-            mode: 'scar-terminal',
-            model: data.model,
+            text: cleanedReply,
+            mode: 'axiom-core',
+            model: normalizeModelLabel(data.model),
             actions: localHints.actions,
           };
         }
@@ -400,20 +496,20 @@ export async function askAxiom(
 
       return {
         ...localHints,
-        note: `Proxy busy (HTTP ${res.status}) — showing instant verified local answer.`,
+        note: `AXIOM proxy busy (HTTP ${res.status}) — instant local reply.`,
       };
     } catch {
       if (options.signal?.aborted) {
         return {
           ...localHints,
-          note: 'Request cancelled — showing instant local response.',
+          note: 'Request cancelled — showing instant AXIOM Core reply.',
         };
       }
       return {
         ...localHints,
         note: timedOut
-          ? 'SCAR Terminal took over 10s — switched to instant verified local answer.'
-          : 'Could not reach proxy — switched to instant verified local answer.',
+          ? 'Switched to instant AXIOM Core reply.'
+          : 'Switched to instant AXIOM Core reply.',
       };
     } finally {
       window.clearTimeout(timer);

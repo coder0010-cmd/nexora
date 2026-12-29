@@ -13,18 +13,18 @@ function createHeatspreaderTexture(): THREE.CanvasTexture {
   c.height = 1024;
   const ctx = c.getContext('2d');
   if (ctx) {
-    // Brushed void-sapphire titanium surface
+    // Brushed gunmetal-titanium surface (sharp contrast on pitch black)
     const g = ctx.createLinearGradient(0, 0, 1024, 1024);
-    g.addColorStop(0, '#121318');
-    g.addColorStop(0.5, '#090a0d');
-    g.addColorStop(1, '#101217');
+    g.addColorStop(0, '#323844');
+    g.addColorStop(0.45, '#191d25');
+    g.addColorStop(1, '#282d38');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 1024, 1024);
 
-    // Subtle micro-brushed horizontal grain
+    // Crisp micro-brushed horizontal titanium grain
     for (let y = 0; y < 1024; y += 2) {
-      const a = 0.015 + Math.random() * 0.02;
-      ctx.fillStyle = `rgba(200,206,216,${a.toFixed(3)})`;
+      const a = 0.025 + Math.random() * 0.032;
+      ctx.fillStyle = `rgba(220,226,236,${a.toFixed(3)})`;
       ctx.fillRect(0, y, 1024, 1);
     }
 
@@ -258,20 +258,23 @@ export function ExplodedChip3D() {
     camera.position.set(0, 3.6, 8.2);
     camera.lookAt(0, 0.15, 0);
 
-    // Calm luxury studio lighting (champagne key + ice-sapphire rim)
-    scene.add(new THREE.HemisphereLight(0xf0f2f5, 0x060608, 0.95));
-    const keyLight = new THREE.DirectionalLight(0xf5f7fa, 2.35);
-    keyLight.position.set(5.5, 8.0, 5.0);
+    // High-contrast Leica/titanium studio softbox lighting so bevels gleam off pitch black
+    scene.add(new THREE.HemisphereLight(0xf5f7fa, 0x161920, 1.35));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    keyLight.position.set(5.2, 8.6, 5.4);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0xc8ced8, 1.65);
-    rimLight.position.set(-6.0, 4.0, -4.5);
+    const rimLight = new THREE.DirectionalLight(0xdce3ee, 2.35);
+    rimLight.position.set(-6.4, 4.8, -4.6);
     scene.add(rimLight);
-    const underLight = new THREE.PointLight(0xd8dce3, 4.5, 11);
-    underLight.position.set(0, -1.5, 1.5);
+    const sideAccent = new THREE.DirectionalLight(0xc8ced8, 1.35);
+    sideAccent.position.set(0.5, 1.8, -6.5);
+    scene.add(sideAccent);
+    const underLight = new THREE.PointLight(0xe8ecf2, 6.2, 13);
+    underLight.position.set(0, -1.2, 1.8);
     scene.add(underLight);
 
     const root = new THREE.Group();
-    root.rotation.set(0.28, -0.58, 0);
+    root.rotation.set(0.3, -0.58, 0);
     scene.add(root);
 
     // Textures
@@ -279,52 +282,51 @@ export function ExplodedChip3D() {
     const subTex = createSubstrateTexture();
     const dieTex = createSiliconDieTexture();
 
-    // Shared materials
+    // Brushed stealth-titanium & chrome-platinum materials
     const goldMat = new THREE.MeshStandardMaterial({
-      color: 0xe8ecf2,
-      metalness: 0.92,
-      roughness: 0.24,
+      color: 0xe6eaf0,
+      metalness: 0.96,
+      roughness: 0.18,
     });
     const darkMetalMat = new THREE.MeshStandardMaterial({
-      color: 0x101217,
-      metalness: 0.85,
-      roughness: 0.28,
+      color: 0x22262f,
+      metalness: 0.88,
+      roughness: 0.24,
     });
     const emeraldGlowMat = new THREE.MeshStandardMaterial({
-      color: 0xd8dce3,
-      emissive: 0xe8ecf2,
-      emissiveIntensity: 1.35,
-      metalness: 0.4,
-      roughness: 0.2,
+      color: 0xeef2f7,
+      emissive: 0xdce3ee,
+      emissiveIntensity: 1.55,
+      metalness: 0.35,
+      roughness: 0.16,
     });
 
-    // === LAYER 0: PCB Interposer + Gold BGA Solder Ball Grid ===
+    // === LAYER 0: PCB Interposer + 16x16 Chrome BGA Solder Ball Grid ===
     const layerSub = new THREE.Group();
-    const pcbGeo = new THREE.BoxGeometry(4.2, 0.14, 4.2);
-    const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x08080a, metalness: 0.55, roughness: 0.45 });
-    const pcbTopMat = new THREE.MeshStandardMaterial({ map: subTex, metalness: 0.42, roughness: 0.36 });
+    const pcbGeo = new THREE.BoxGeometry(4.25, 0.14, 4.25);
+    const pcbSideMat = new THREE.MeshStandardMaterial({ color: 0x1b1f27, metalness: 0.72, roughness: 0.36 });
+    const pcbTopMat = new THREE.MeshStandardMaterial({ map: subTex, metalness: 0.62, roughness: 0.3 });
     const pcbMesh = new THREE.Mesh(pcbGeo, [pcbSideMat, pcbSideMat, pcbTopMat, pcbSideMat, pcbSideMat, pcbSideMat]);
     layerSub.add(pcbMesh);
 
-    // Thin gold PCB trim
     const trimSub = new THREE.LineSegments(
       new THREE.EdgesGeometry(pcbGeo),
-      new THREE.LineBasicMaterial({ color: 0xe8ecf2, transparent: true, opacity: 0.42 }),
+      new THREE.LineBasicMaterial({ color: 0xd8dce3, transparent: true, opacity: 0.62 }),
     );
     layerSub.add(trimSub);
 
-    // 14x14 Instanced BGA gold solder balls beneath substrate
-    const gridN = 14;
-    const pinGeo = new THREE.SphereGeometry(0.055, 8, 8);
+    // 16x16 (256) Instanced mirror-platinum BGA solder balls beneath substrate
+    const gridN = 16;
+    const pinGeo = new THREE.SphereGeometry(0.052, 8, 8);
     const pins = new THREE.InstancedMesh(pinGeo, goldMat, gridN * gridN);
     const dummy = new THREE.Object3D();
     let idx = 0;
     for (let ix = 0; ix < gridN; ix++) {
       for (let iz = 0; iz < gridN; iz++) {
         dummy.position.set(
-          (ix / (gridN - 1) - 0.5) * 3.7,
+          (ix / (gridN - 1) - 0.5) * 3.82,
           -0.11,
-          (iz / (gridN - 1) - 0.5) * 3.7,
+          (iz / (gridN - 1) - 0.5) * 3.82,
         );
         dummy.updateMatrix();
         pins.setMatrixAt(idx++, dummy.matrix);
@@ -337,34 +339,34 @@ export function ExplodedChip3D() {
     // === LAYER 1: Redistribution Power Plane + Traveling Signal Pulses ===
     const layerBus = new THREE.Group();
     const busFrame = new THREE.Mesh(
-      new THREE.BoxGeometry(3.45, 0.045, 3.45),
+      new THREE.BoxGeometry(3.5, 0.048, 3.5),
       new THREE.MeshStandardMaterial({
-        color: 0x0e0f13,
-        metalness: 0.78,
-        roughness: 0.25,
+        color: 0x1e222b,
+        metalness: 0.85,
+        roughness: 0.22,
         transparent: true,
-        opacity: 0.9,
+        opacity: 0.92,
       }),
     );
     layerBus.add(busFrame);
 
-    // Glowing gold & emerald bus bars radiating toward center
+    // Radiant brushed-silver busbars & bright ice-white timing pulses
     const pulseMeshes: Array<{ mesh: THREE.Mesh; axis: 'x' | 'z'; dir: number; offset: number; speed: number }> = [];
-    const pulseGeo = new THREE.BoxGeometry(0.18, 0.032, 0.032);
+    const pulseGeo = new THREE.BoxGeometry(0.22, 0.034, 0.034);
     for (let side = 0; side < 4; side++) {
       for (let k = -2; k <= 2; k++) {
         const isX = side % 2 === 0;
         const dir = side < 2 ? 1 : -1;
-        const off = k * 0.28;
-        const barGeo = isX ? new THREE.BoxGeometry(1.15, 0.018, 0.028) : new THREE.BoxGeometry(0.028, 0.018, 1.15);
-        const bar = new THREE.Mesh(barGeo, k === 0 ? goldMat : darkMetalMat);
-        if (isX) bar.position.set(dir * 1.1, 0.032, off);
-        else bar.position.set(off, 0.032, dir * 1.1);
+        const off = k * 0.3;
+        const barGeo = isX ? new THREE.BoxGeometry(1.18, 0.02, 0.03) : new THREE.BoxGeometry(0.03, 0.02, 1.18);
+        const bar = new THREE.Mesh(barGeo, k % 2 === 0 ? goldMat : darkMetalMat);
+        if (isX) bar.position.set(dir * 1.12, 0.034, off);
+        else bar.position.set(off, 0.034, dir * 1.12);
         layerBus.add(bar);
 
         const pMesh = new THREE.Mesh(
           pulseGeo,
-          new THREE.MeshBasicMaterial({ color: k % 2 === 0 ? 0xc8ced8 : 0xe8ecf2 }),
+          new THREE.MeshBasicMaterial({ color: k % 2 === 0 ? 0xffffff : 0xb8c2d0 }),
         );
         if (!isX) pMesh.rotation.y = Math.PI / 2;
         layerBus.add(pMesh);
@@ -373,77 +375,113 @@ export function ExplodedChip3D() {
           axis: isX ? 'x' : 'z',
           dir,
           offset: off,
-          speed: 0.55 + Math.abs(k) * 0.14 + side * 0.05,
+          speed: 0.6 + Math.abs(k) * 0.14 + side * 0.05,
         });
       }
     }
     root.add(layerBus);
 
-    // === LAYER 2: Core Silicon Die + Dual HBM3E Stacks ===
+    // === LAYER 2: Core Silicon Die + 8 High-Density HBM3E Stacks ===
     const layerDie = new THREE.Group();
-    const interposer = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.07, 2.25), darkMetalMat);
+    const interposer = new THREE.Mesh(new THREE.BoxGeometry(2.78, 0.075, 2.38), darkMetalMat);
     layerDie.add(interposer);
 
-    const dieGeo = new THREE.BoxGeometry(1.45, 0.14, 1.45);
+    const dieGeo = new THREE.BoxGeometry(1.48, 0.15, 1.48);
     const dieTopMat = new THREE.MeshStandardMaterial({
       map: dieTex,
-      metalness: 0.72,
-      roughness: 0.22,
-      emissive: 0x1e2128,
-      emissiveIntensity: 0.55,
+      metalness: 0.78,
+      roughness: 0.2,
+      emissive: 0x3b4250,
+      emissiveIntensity: 0.62,
     });
     const dieMesh = new THREE.Mesh(dieGeo, [darkMetalMat, darkMetalMat, dieTopMat, darkMetalMat, darkMetalMat, darkMetalMat]);
-    dieMesh.position.y = 0.105;
+    dieMesh.position.y = 0.11;
     layerDie.add(dieMesh);
 
-    // Subtle central champagne core frame
     const dieEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(dieGeo),
-      new THREE.LineBasicMaterial({ color: 0xc8ced8, transparent: true, opacity: 0.75 }),
+      new THREE.LineBasicMaterial({ color: 0xf2f4f8, transparent: true, opacity: 0.85 }),
     );
-    dieEdges.translateY(0.105);
+    dieEdges.translateY(0.11);
     layerDie.add(dieEdges);
 
-    // Dual HBM3E memory stacks flanking the silicon die
-    const hbmGeo = new THREE.BoxGeometry(0.4, 0.16, 0.62);
-    for (const sx of [-1.02, 1.02]) {
-      for (const sz of [-0.42, 0.42]) {
+    // 8 high-density HBM3E memory stacks flanking the die
+    const hbmGeo = new THREE.BoxGeometry(0.4, 0.165, 0.42);
+    for (const sx of [-1.04, 1.04]) {
+      for (const sz of [-0.72, -0.24, 0.24, 0.72]) {
         const stack = new THREE.Mesh(hbmGeo, darkMetalMat);
-        stack.position.set(sx, 0.115, sz);
+        stack.position.set(sx, 0.12, sz);
         layerDie.add(stack);
-        const cap = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.02, 0.54), emeraldGlowMat);
-        cap.position.set(sx, 0.2, sz);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.022, 0.34), emeraldGlowMat);
+        cap.position.set(sx, 0.205, sz);
         layerDie.add(cap);
       }
     }
     root.add(layerDie);
 
-    // === LAYER 3: Brushed Titanium Integrated Heatspreader (IHS) ===
+    // === LAYER 3: Stepped Machined Titanium IHS + Corner Hex Bolts ===
     const layerIhs = new THREE.Group();
-    const ihsGeo = new THREE.BoxGeometry(3.25, 0.18, 3.25);
+    const ihsGeo = new THREE.BoxGeometry(3.25, 0.17, 3.25);
     const ihsTopMat = new THREE.MeshStandardMaterial({
       map: ihsTex,
-      metalness: 0.76,
-      roughness: 0.28,
+      metalness: 0.82,
+      roughness: 0.22,
+      emissive: 0x161920,
+      emissiveIntensity: 0.42,
     });
     const ihsSideMat = new THREE.MeshStandardMaterial({
-      color: 0x171920,
-      metalness: 0.88,
-      roughness: 0.26,
+      color: 0x4b525f,
+      metalness: 0.92,
+      roughness: 0.22,
     });
     const ihsMesh = new THREE.Mesh(ihsGeo, [ihsSideMat, ihsSideMat, ihsTopMat, ihsSideMat, ihsSideMat, ihsSideMat]);
     layerIhs.add(ihsMesh);
+
+    // Machined brushed-platinum chamfer collar beneath main lid
+    const collarMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(3.48, 0.055, 3.48),
+      new THREE.MeshStandardMaterial({ color: 0x9aa2b0, metalness: 0.94, roughness: 0.2 }),
+    );
+    collarMesh.position.y = -0.105;
+    layerIhs.add(collarMesh);
+
+    // 4 machined corner hex bolts
+    const boltGeo = new THREE.CylinderGeometry(0.095, 0.095, 0.05, 6);
+    for (const bx of [-1.42, 1.42]) {
+      for (const bz of [-1.42, 1.42]) {
+        const bolt = new THREE.Mesh(boltGeo, goldMat);
+        bolt.position.set(bx, 0.102, bz);
+        layerIhs.add(bolt);
+      }
+    }
+
     const ihsEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(ihsGeo),
-      new THREE.LineBasicMaterial({ color: 0xe8ecf2, transparent: true, opacity: 0.55 }),
+      new THREE.LineBasicMaterial({ color: 0xf2f4f8, transparent: true, opacity: 0.78 }),
     );
     layerIhs.add(ihsEdges);
     root.add(layerIhs);
 
+    // 4 vertical CAD datum-guide filaments connecting corners during explode
+    const guideMat = new THREE.LineBasicMaterial({
+      color: 0xc8ced8,
+      transparent: true,
+      opacity: 0.28,
+    });
+    for (const gx of [-1.52, 1.52]) {
+      for (const gz of [-1.52, 1.52]) {
+        const guideGeo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(gx, -1.2, gz),
+          new THREE.Vector3(gx, 1.45, gz),
+        ]);
+        root.add(new THREE.Line(guideGeo, guideMat));
+      }
+    }
+
     // Bus outline edge for X-Ray CAD highlight
     const busEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(busFrame.geometry),
-      new THREE.LineBasicMaterial({ color: 0xc8ced8, transparent: true, opacity: 0.26 }),
+      new THREE.LineBasicMaterial({ color: 0xc8ced8, transparent: true, opacity: 0.36 }),
     );
     layerBus.add(busEdges);
 

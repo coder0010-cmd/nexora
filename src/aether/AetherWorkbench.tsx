@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { WorkspaceContext } from '../context/useWorkspace';
 import { BoxSelect, Eye, Layers, RotateCcw, Tag } from 'lucide-react';
 import { BUILTIN_PRESETS } from './data/presets';
 import { getModule } from './data/modules';
@@ -87,10 +88,34 @@ export function AetherWorkbench({ initialMode = 'studio' }: { initialMode?: AppV
     [evaluation.selectedModules]
   );
 
+  const workspace = useContext(WorkspaceContext);
   const activePresetName = useMemo(
     () => allPresets.find((p) => p.id === activePresetId)?.name ?? 'Custom Concept',
     [allPresets, activePresetId]
   );
+
+  useEffect(() => {
+    if (!workspace) return;
+    const mod = selectedModuleId ? getModule(selectedModuleId) : null;
+    const modeLabel = mode.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    workspace.setFocusedEntity({
+      kind: 'project',
+      id: `aether-${mode}-${selectedModuleId ?? activePresetId}`,
+      code: mod ? `AETHER-X // ${mod.code}` : `AETHER-X // ${modeLabel.toUpperCase()}`,
+      label: mod ? mod.name : `${activePresetName} (${modeLabel})`,
+      subtitle: mod ? `Aircraft Slot: ${mod.slot} · AETHER-X Studio` : `AETHER-X Aerospace Studio · ${modeLabel}`,
+      summary: mod?.description ?? `Designing ${activePresetName} with live Ashby materials and 24h Euler solar-battery physics.`,
+      specs: [
+        { label: 'View Mode', value: modeLabel },
+        { label: 'Preset', value: activePresetName },
+        { label: 'Mass Est.', value: `${evaluation.totalMassKg.toFixed(1)} kg` },
+        { label: 'Active Part', value: mod ? mod.shortName : 'Full Airframe' },
+      ],
+      tags: ['AETHER-X', modeLabel, mod?.slot ?? 'Studio'],
+      route: '/aether-x',
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, activePresetId, activePresetName, selectedModuleId, evaluation.totalMassKg]);
 
   const handleApplyPreset = useCallback(
     (presetId: string) => {

@@ -15,7 +15,12 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from '../../context/useRouter';
 import { useWorkspace, type FocusedEntity } from '../../context/useWorkspace';
-import { askAxiom, type AxiomActionLink } from '../../data/axiomEngine';
+import {
+  AXIOM_FULL_FORM,
+  askAxiom,
+  type AxiomActionLink,
+  type AxiomLiveContext,
+} from '../../data/axiomEngine';
 import {
   CURATED_PUBLIC_PROJECTS,
   GITHUB_OWNER,
@@ -73,6 +78,31 @@ function renderFormattedText(text: string) {
   });
 }
 
+function formatPageLabel(basePath: string): string {
+  switch (basePath) {
+    case '/':
+      return 'NEXORA Home';
+    case '/silicon':
+      return 'Silicon Universe (AD102 GPU Lab)';
+    case '/bio-ai':
+      return 'HELIX Bio-AI Lab';
+    case '/aether-x':
+      return 'AETHER-X Aerospace Studio';
+    case '/lab':
+      return 'AI Lab Archive';
+    case '/tools':
+      return 'Modular AI Tools';
+    case '/explorer':
+      return 'Tech Explorer';
+    case '/research':
+      return 'Research Archive';
+    case '/about':
+      return 'About NEXORA';
+    default:
+      return basePath.slice(1).toUpperCase();
+  }
+}
+
 function formatSectionLabel(sectionId: string): string {
   switch (sectionId) {
     case 'hero-core':
@@ -119,9 +149,9 @@ export function AxiomConsoleModal() {
     {
       id: 'welcome',
       role: 'axiom',
-      title: 'Live Engineering Inspector',
-      meta: 'Context-Synced',
-      text: 'I stay aware of the page, section, 3D chip layer, and project you have open. Ask **"What is open right now?"**, click any part on the page, or trigger a live mode below.',
+      title: 'AXIOM · Live Inspector',
+      meta: 'AXIOM Core',
+      text: `**${AXIOM_FULL_FORM}**.\n\nI track whichever project, 3D chip layer, GPU part, DNA module, or aircraft slot you open. Ask **"Main kahan hun?"** / **"What's open?"** anytime, or trigger a live view below.`,
       actions: [
         { label: 'Silicon Universe', route: '/silicon' },
         { label: 'HELIX Bio-AI', route: '/bio-ai' },
@@ -210,27 +240,36 @@ export function AxiomConsoleModal() {
     const q = raw.trim().toLowerCase();
     const id = `ax-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
-    // 1. Live Context Query ("what's open", "abhi maine kya khola hai", "explain this")
+    // 1. Live Context Query ("what's open", "main kahn hun", "which part", "explain this")
     if (
       q.includes('what is open') ||
       q.includes("what's open") ||
       q.includes('kya khola') ||
       q.includes('abhi maine') ||
+      q.includes('kahan') ||
+      q.includes('kahn') ||
+      q.includes('kaha') ||
+      q.includes('where am i') ||
+      q.includes('which page') ||
+      q.includes('which project') ||
+      q.includes('which part') ||
+      q.includes('ye kya hai') ||
+      q.includes('ye part') ||
       q.includes('this view') ||
       q.includes('explain this') ||
       q.includes('current view') ||
-      q.includes('where am i') ||
       q.includes('selected')
     ) {
       const card = buildCurrentEntityCard(focusedEntity);
+      const pageLabel = formatPageLabel(route.basePath);
       return {
         id,
         role: 'axiom',
         title: 'Live Context Snapshot',
-        meta: 'Synced State',
+        meta: 'AXIOM Core',
         text: focusedEntity
-          ? `Currently focused on **${focusedEntity.label}**. Here is its live engineering breakdown:`
-          : `You are on **${route.fullPath}** viewing **${formatSectionLabel(activeSection)}**.`,
+          ? `You are inside **${pageLabel}** viewing **${focusedEntity.label}**. Here is its live engineering breakdown:`
+          : `You are on **${pageLabel}** (\`${route.fullPath}\`) at **${formatSectionLabel(activeSection)}**.`,
         card,
         actions: focusedEntity?.route
           ? [{ label: 'Open Module', route: focusedEntity.route }]
@@ -392,16 +431,34 @@ export function AxiomConsoleModal() {
         role: e.role === 'user' ? ('user' as const) : ('model' as const),
         text: e.text,
       }));
+      const liveContext: AxiomLiveContext = {
+        route: route.fullPath,
+        pageLabel: formatPageLabel(route.basePath),
+        sectionLabel: formatSectionLabel(activeSection),
+        xrayMode,
+        chipLayer: activeChipLayer,
+        focused: focusedEntity
+          ? {
+              kind: focusedEntity.kind,
+              code: focusedEntity.code,
+              label: focusedEntity.label,
+              subtitle: focusedEntity.subtitle,
+              summary: focusedEntity.summary,
+              specs: focusedEntity.specs,
+            }
+          : null,
+      };
       const reply = await askAxiom(text, projects, history, {
         signal: controller.signal,
+        liveContext,
       });
       setEntries((prev) => [
         ...prev,
         {
           id: `a-${Date.now()}`,
           role: 'axiom',
-          title: reply.mode === 'scar-terminal' ? 'Verified Response' : 'Index Synthesis',
-          meta: reply.model ? reply.model : 'NEXORA Index',
+          title: reply.mode === 'axiom-core' ? 'AXIOM Analysis' : 'AXIOM Core',
+          meta: 'AXIOM Core',
           text: reply.text,
           actions: reply.actions,
         },
@@ -460,8 +517,8 @@ export function AxiomConsoleModal() {
                 Live Inspector
               </span>
             </div>
-            <p className="font-mono-tech text-[9.5px] text-[#c8ced8]/80">
-              {sending ? 'Analyzing context...' : 'Context-aware · Zero clutter'}
+            <p className="max-w-[250px] truncate font-mono-tech text-[8.5px] text-[#c8ced8]/80" title={AXIOM_FULL_FORM}>
+              {sending ? 'Analyzing live context...' : 'Executive Intelligence & Op. Mgmt'}
             </p>
           </div>
         </div>

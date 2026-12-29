@@ -77,21 +77,15 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     };
   }, [route.fullPath]);
 
-  // Reset stale focusedEntity when switching pages so Live Context stays accurate
-  const prevBasePathRef = useRef(route.basePath);
-  useEffect(() => {
-    if (prevBasePathRef.current !== route.basePath) {
-      prevBasePathRef.current = route.basePath;
-      if (!tourActive) {
-        const t = window.setTimeout(() => {
-          setFocusedEntity(null);
-          setActiveChipLayer(null);
-        }, 0);
-        return () => window.clearTimeout(t);
-      }
+  // Derive valid focusedEntity cleanly during render (zero cascading effect renders)
+  const effectiveFocusedEntity = useMemo<FocusedEntity | null>(() => {
+    if (!focusedEntity) return null;
+    if (tourActive) return focusedEntity;
+    if (focusedEntity.route && focusedEntity.route !== route.basePath) {
+      return null;
     }
-    return undefined;
-  }, [route.basePath, tourActive]);
+    return focusedEntity;
+  }, [focusedEntity, route.basePath, tourActive]);
 
   // Observe visible sections on the page so AXIOM & ambient BG always know what's in view
   useEffect(() => {
@@ -261,7 +255,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       selectChipLayer,
       activeSection,
       setActiveSection,
-      focusedEntity,
+      focusedEntity: effectiveFocusedEntity,
       setFocusedEntity,
       scrollProgress,
       tourActive,
@@ -279,7 +273,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       activeChipLayer,
       selectChipLayer,
       activeSection,
-      focusedEntity,
+      effectiveFocusedEntity,
       scrollProgress,
       tourActive,
       tourStep,

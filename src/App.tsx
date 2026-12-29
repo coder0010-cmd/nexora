@@ -6,6 +6,7 @@ import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { TelemetryBar } from './components/layout/TelemetryBar';
 import { ToolWorkbenchModal } from './components/tools/ToolWorkbenchModal';
+import { NeuralMeshBackdrop } from './components/ui/NeuralMeshBackdrop';
 import { ProjectEntryCurtain } from './components/ui/ProjectEntryCurtain';
 import { RouterProvider } from './context/RouterContext';
 import { WorkspaceProvider } from './context/WorkspaceContext';
@@ -71,6 +72,7 @@ export function App() {
             aria-hidden="true"
             className="nx-ambient-topo pointer-events-none fixed inset-0 z-0"
           />
+          <NeuralMeshBackdrop />
           <div
             aria-hidden="true"
             className="nx-grain pointer-events-none fixed inset-0 z-0"

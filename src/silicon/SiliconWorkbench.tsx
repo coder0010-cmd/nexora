@@ -1,5 +1,6 @@
 import { ArrowUpLeft, ExternalLink } from 'lucide-react';
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useContext, useEffect, useMemo, useState } from 'react';
+import { WorkspaceContext } from '../context/useWorkspace';
 import { InspectorPanel } from './components/lab/InspectorPanel';
 import { SearchModal } from './components/lab/SearchModal';
 import { SectionRail } from './components/lab/SectionRail';
@@ -79,8 +80,32 @@ export function SiliconWorkbench({ initialSection = 'overview' }: { initialSecti
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  const workspace = useContext(WorkspaceContext);
   const currentSectionMeta = LAB_SECTIONS.find((s) => s.id === activeSection) ?? LAB_SECTIONS[0];
   const sceneMeta = SCENE_META[activeSceneId];
+
+  useEffect(() => {
+    if (!workspace) return;
+    const comp = getComponent(selectedComponentId);
+    const sceneLabel = SCENE_SHORT_LABELS[activeSceneId] ?? activeSceneId;
+    workspace.setFocusedEntity({
+      kind: 'project',
+      id: `silicon-${activeSceneId}-${selectedComponentId}`,
+      code: `SILICON // ${sceneLabel.toUpperCase()}`,
+      label: comp ? comp.name : `${currentSectionMeta.label}`,
+      subtitle: comp ? `${comp.category} · ${sceneLabel}` : `Silicon Universe · ${currentSectionMeta.label}`,
+      summary: comp?.operatingPrinciple || comp?.whyItExists || 'Exploring the Ada Lovelace (AD102) 3D GPU architecture digital twin.',
+      specs: [
+        { label: 'Section', value: currentSectionMeta.label },
+        { label: '3D Scale', value: sceneLabel },
+        { label: 'Status', value: comp?.specTag ?? 'AD102 Ref' },
+        { label: 'Level', value: explanationLevel },
+      ],
+      tags: ['Silicon Universe', sceneLabel, comp?.shortLabel ?? 'AD102'],
+      route: '/silicon',
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeSection, activeSceneId, selectedComponentId, explanationLevel]);
 
   const sceneState = useMemo(
     () => ({

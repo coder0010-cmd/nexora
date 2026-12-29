@@ -1,5 +1,6 @@
 import { Dna, ExternalLink } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import { WorkspaceContext } from '../context/useWorkspace';
 import { ComponentInspectorPanel } from './components/lab/ComponentInspectorPanel';
 import { LabErrorBoundary } from './components/lab/LabErrorBoundary';
 import { SimulationTimelineBar } from './components/lab/SimulationTimelineBar';
@@ -44,8 +45,31 @@ export function HelixWorkbench({ initialModule = 'overview' }: HelixWorkbenchPro
     'center',
   );
 
+  const workspace = useContext(WorkspaceContext);
   const activeModule = getModuleById(activeModuleId);
   const steps = activeModule.simulationSteps;
+
+  useEffect(() => {
+    if (!workspace) return;
+    const compLabel = selectedComponent.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    workspace.setFocusedEntity({
+      kind: 'project',
+      id: `helix-${activeModuleId}-${selectedComponent}`,
+      code: `HELIX // ${activeModule.code}`,
+      label: `${activeModule.title} · ${compLabel}`,
+      subtitle: `HELIX Bio-AI Lab · ${activeLayer.toUpperCase()} layer`,
+      summary: activeModule.subtitle,
+      specs: [
+        { label: 'Module', value: activeModule.navLabel },
+        { label: 'Focused Part', value: compLabel },
+        { label: 'Depth', value: activeLayer },
+        { label: 'Mode', value: visualizationMode },
+      ],
+      tags: ['HELIX Bio-AI', activeModule.navLabel, compLabel],
+      route: '/bio-ai',
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeModuleId, selectedComponent, activeLayer, visualizationMode]);
 
   const handleSelectModule = (id: ModuleId) => {
     const nextMod = getModuleById(id);
