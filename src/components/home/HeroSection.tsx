@@ -1,7 +1,7 @@
 import { ArrowRight, Compass, Cpu } from 'lucide-react';
 import { useRouter } from '../../context/useRouter';
 import { SITE_CONFIG } from '../../data';
-import { ExplodedChip3D } from './ExplodedChip3D';
+import { SemiconductorCore3D } from './SemiconductorCore3D';
 
 export function HeroSection() {
   const { navigate } = useRouter();
@@ -10,143 +10,115 @@ export function HeroSection() {
     <section
       id="hero-core"
       data-nx-section="hero-core"
-      data-nx-module="MOD_01 // N1_CORE_STAGE"
-      className="nx-section-bp relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-38 lg:pb-24"
+      data-nx-module="MOD_01 // N1_SILICON_STAGE"
+      className="relative flex min-h-[calc(100svh-56px)] w-full flex-col justify-between overflow-hidden border-b border-[#c8ced8]/12 bg-[#060608] pt-20"
     >
-      {/* Subtle architectural perspective grid */}
+      {/* Full-bleed interactive 3D Semiconductor Core */}
+      <div className="absolute inset-0 z-0">
+        <SemiconductorCore3D />
+      </div>
+
+      {/* Directional obsidian readability scrim (keeps right-side silicon core crisp) */}
       <div
         aria-hidden="true"
-        className="nx-hero-grid pointer-events-none absolute inset-0 opacity-65"
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background:
+            'linear-gradient(92deg, rgba(6,6,8,0.94) 0%, rgba(6,6,8,0.72) 38%, rgba(6,6,8,0.10) 70%, rgba(6,6,8,0.28) 100%)',
+        }}
       />
-
-      {/* Subtle hexagonal hardware calibration watermark (stealth titanium engineering motif) */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 600 400"
-        className="pointer-events-none absolute top-14 left-1/2 h-[380px] w-[620px] -translate-x-1/2 opacity-[0.14]"
-        fill="none"
-      >
-        <polygon points="300,26 424,98 424,242 300,314 176,242 176,98" stroke="rgba(255,255,255,0.45)" strokeWidth="1" />
-        <polygon points="300,48 404,108 404,232 300,292 196,232 196,108" stroke="rgba(255,255,255,0.18)" strokeWidth="0.75" strokeDasharray="3 5" />
-        <path d="M138 112 L100 170 L138 228" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
-        <path d="M114 112 L76 170 L114 228" stroke="rgba(255,255,255,0.14)" strokeWidth="0.9" />
-        <path d="M462 112 L500 170 L462 228" stroke="rgba(255,255,255,0.28)" strokeWidth="1" />
-        <path d="M486 112 L524 170 L486 228" stroke="rgba(255,255,255,0.14)" strokeWidth="0.9" />
-        <circle cx="300" cy="170" r="88" stroke="rgba(255,255,255,0.16)" strokeWidth="1" strokeDasharray="2 6" />
-      </svg>
-
-      {/* Subtle architectural radial key light behind hero */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-[520px] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.12)_0%,rgba(232,236,242,0.035)_44%,transparent_72%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-28"
+        style={{
+          background: 'linear-gradient(to top, rgba(6,6,8,0.96) 0%, rgba(6,6,8,0) 100%)',
+        }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Centered Editorial Headline Stack */}
-        <div className="mx-auto max-w-4xl text-center">
-          <div className="mb-6 inline-flex items-center gap-3 font-mono-tech text-[11px] tracking-[0.22em] text-[#d8dce3] uppercase">
-            <span className="h-px w-8 bg-[#d8dce3]/45" aria-hidden="true" />
+      {/* Subtle top instrumentation strip */}
+      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-6 sm:pt-6 lg:px-10">
+        <div className="flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.2em] text-[#9399a6] uppercase">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#e4e8ee]" />
+          <span>SILICON CORE // ACTIVE</span>
+        </div>
+        <div className="hidden items-center gap-6 font-mono-tech text-[10px] tracking-[0.2em] text-[#9399a6] uppercase md:flex">
+          <span>INTERPOSER // 2.5D STACK</span>
+          <span className="text-[#d8dce3]">DIE // NEXORA CORE</span>
+        </div>
+      </div>
+
+      {/* Primary Hero Copy */}
+      <div className="pointer-events-none relative z-10 mx-auto my-auto w-full max-w-[1440px] px-4 py-10 sm:px-6 sm:py-14 lg:px-10">
+        <div className="pointer-events-auto max-w-xl space-y-6">
+          <div className="inline-flex items-center gap-2.5 rounded-sm border border-[#d8dce3]/28 bg-[#0c0d10]/88 px-3 py-1 font-mono-tech text-[10px] tracking-[0.2em] text-[#cfd5de] uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#d8dce3]" aria-hidden="true" />
             <span>{SITE_CONFIG.heroEyebrow}</span>
-            <span className="h-px w-8 bg-[#d8dce3]/45" aria-hidden="true" />
           </div>
 
-          <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-[#f5f6f8] sm:text-6xl lg:text-[4.5rem] lg:leading-[1.06]">
+          <h1 className="font-display text-[clamp(2.5rem,5.4vw,4.85rem)] leading-[0.98] font-semibold tracking-[-0.03em] text-[#f5f6f8]">
             Explore. Engineer.{' '}
-            <span className="relative inline-block font-editorial text-[1.12em] font-normal italic text-[#c8ced8]">
+            <span className="relative inline-block font-editorial text-[1.12em] font-normal text-[#c8ced8] italic">
               Evolve.
               <span
                 aria-hidden="true"
-                className="absolute right-0 -bottom-1 left-0 h-px bg-gradient-to-r from-transparent via-[#d8dce3]/75 to-transparent"
+                className="absolute right-0 -bottom-1 left-0 h-px bg-gradient-to-r from-[#d8dce3]/75 via-[#d8dce3]/40 to-transparent"
               />
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#9399a6] sm:text-lg">
+          <p className="max-w-md text-[15px] leading-relaxed text-[#cfd5de]/78 sm:text-[17px]">
             {SITE_CONFIG.heroSupportingText}
           </p>
 
-          {/* Primary & Secondary CTAs */}
-          <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+          {/* Primary & Secondary CTAs (no backdrop-blur for 60fps smoothness) */}
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
-              data-nx-magnetic
               onClick={() => navigate('/lab')}
-              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#cfd5de] px-7 py-3.5 text-sm font-semibold text-[#050507] shadow-[0_14px_34px_-12px_rgba(216,220,227,0.75)] transition-all duration-300 hover:bg-[#e4e8ee] hover:shadow-[0_18px_40px_-10px_rgba(200,206,216,0.45)] sm:w-auto"
+              className="group inline-flex items-center justify-center gap-2 rounded-sm bg-[#e4e8ee] px-6 py-3 text-[13px] font-semibold tracking-wide text-[#060608] transition-colors hover:bg-white"
             >
-              <Cpu className="h-4 w-4 text-[#f5f6f8]" />
+              <Cpu className="h-4 w-4 text-[#060608]" />
               <span>Explore AI Lab</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
 
             <button
               type="button"
-              data-nx-magnetic
               onClick={() => navigate('/explorer')}
-              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#d8dce3]/35 bg-[#111216]/65 px-7 py-3.5 text-sm font-medium text-[#f5f6f8] backdrop-blur-md transition-all duration-300 hover:border-[#d8dce3]/70 hover:bg-[#1a1c22] sm:w-auto"
+              className="group inline-flex items-center justify-center gap-2 rounded-sm border border-[#d8dce3]/32 bg-[#0c0d10]/90 px-6 py-3 text-[13px] font-medium tracking-wide text-[#f5f6f8] transition-colors hover:border-[#e4e8ee]/65 hover:bg-[#1a1c22]"
             >
               <Compass className="h-4 w-4 text-[#d8dce3]" />
               <span>Discover Technology</span>
             </button>
           </div>
-        </div>
 
-        {/* Hero Signature Interactive 3D Exploded Semiconductor Processor */}
-        <div
-          className="relative mx-auto mt-12 max-w-6xl overflow-hidden rounded-[26px] border border-[#c8ced8]/20 bg-[#0c0d10] p-1.5 shadow-[0_40px_110px_-28px_rgba(0,0,0,0.95)] sm:mt-14 sm:p-2"
-        >
-          {/* Champagne corner reticles */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-4 left-4 z-20 h-4 w-4 border-t border-l border-[#d8dce3]/65"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-4 right-4 z-20 h-4 w-4 border-t border-r border-[#d8dce3]/65"
-          />
-
-          <div className="relative overflow-hidden rounded-[20px] bg-[#060608]">
-            <div className="aspect-[4/3] w-full sm:aspect-[21/10]">
-              <ExplodedChip3D />
-            </div>
-
-            {/* Top-left coordinate & Top-right platform marker */}
-            <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between sm:inset-x-7 sm:top-6">
-              <span className="rounded-full border border-[#c8ced8]/20 bg-[#060608]/75 px-3 py-1 font-mono-tech text-[10px] tracking-[0.16em] text-[#c8ced8] uppercase backdrop-blur-md">
-                SILICON × INTELLIGENCE
-              </span>
-              <span className="hidden rounded-full border border-[#d8dce3]/30 bg-[#060608]/75 px-3 py-1 font-mono-tech text-[10px] tracking-[0.16em] text-[#d8dce3] uppercase backdrop-blur-md sm:inline-flex">
-                DIE // NEXORA CORE
-              </span>
-            </div>
-
-            {/* Bottom Technical Status Indicators */}
-            <div className="relative z-10 border-t border-[#c8ced8]/14 bg-[#060608]/85 px-4 py-3.5 backdrop-blur-md sm:px-7">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-6">
-                {SITE_CONFIG.platformStatusItems.map((item, idx) => (
-                  <div
-                    key={item.label}
-                    className={`flex items-center justify-between sm:justify-start sm:gap-3 ${
-                      idx > 0 ? 'sm:border-l sm:border-[#c8ced8]/12 sm:pl-6' : ''
-                    }`}
-                  >
-                    <span className="font-mono-tech text-[10px] tracking-[0.16em] text-[#9399a6] uppercase">
-                      {item.label}
-                    </span>
-                    <span className="inline-flex items-center gap-2 font-mono-tech text-xs font-medium tracking-[0.08em] text-[#f5f6f8]">
-                      <span
-                        aria-hidden="true"
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          idx === 1 ? 'bg-[#d8dce3]' : 'bg-[#cfd5de]'
-                        }`}
-                      />
-                      {item.value}
-                    </span>
-                  </div>
-                ))}
+          {/* Platform Status Ledger */}
+          <div className="grid max-w-md grid-cols-3 gap-4 border-t border-[#c8ced8]/15 pt-5">
+            {SITE_CONFIG.platformStatusItems.map((item) => (
+              <div key={item.label} className="space-y-0.5">
+                <div className="font-mono-tech text-[10px] tracking-[0.14em] text-[#9399a6] uppercase">
+                  {item.label}
+                </div>
+                <div className="font-mono-tech text-[13px] font-semibold text-[#f5f6f8]">
+                  {item.value}
+                </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
+      </div>
+
+      {/* Bottom-left subtle instrumentation */}
+      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[1440px] flex-wrap items-center gap-x-6 gap-y-1.5 px-4 pr-56 pb-5 sm:px-6 sm:pr-80 sm:pb-6 lg:px-10">
+        <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#9399a6] uppercase">
+          SILICON × <span className="text-[#f5f6f8]">INTELLIGENCE</span>
+        </span>
+        <span className="hidden font-mono-tech text-[10px] tracking-[0.18em] text-[#9399a6] uppercase sm:inline">
+          BUS SIGNALS // <span className="text-[#d8dce3]">LIVE</span>
+        </span>
+        <span className="hidden font-mono-tech text-[9px] tracking-[0.12em] text-[#9399a6]/75 uppercase lg:inline">
+          Drag to orbit · Explode die layers
+        </span>
       </div>
     </section>
   );

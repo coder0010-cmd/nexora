@@ -191,7 +191,7 @@ export function FeaturedProjectsSection() {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060608]/80 via-transparent to-transparent" />
-                    <span className="absolute top-3.5 right-3.5 rounded-md border border-white/15 bg-[#060608]/80 px-2.5 py-1 font-mono-tech text-[9.5px] tracking-wider text-[#f5f6f8] uppercase backdrop-blur-sm">
+                    <span className="absolute top-3.5 right-3.5 rounded-md border border-white/15 bg-[#060608]/92 px-2.5 py-1 font-mono-tech text-[9.5px] tracking-wider text-[#f5f6f8] uppercase">
                       {project.category}
                     </span>
                   </a>

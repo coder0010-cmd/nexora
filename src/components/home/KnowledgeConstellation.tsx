@@ -508,10 +508,10 @@ export function KnowledgeConstellation() {
           {/* Interactive 3D Constellation Viewport */}
           <div className="nx-surface-elevated relative overflow-hidden rounded-[26px] lg:col-span-8">
             <div className="pointer-events-none absolute inset-x-4 top-4 z-10 flex items-center justify-between sm:inset-x-6">
-              <span className="rounded-full border border-[#c8ced8]/22 bg-[#050507]/80 px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[#c8ced8] uppercase backdrop-blur-md">
+              <span className="rounded-full border border-[#c8ced8]/22 bg-[#050507]/90 px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[#c8ced8] uppercase">
                 {CONSTELLATION_NODES.length} NODES · LIVE 3D GRAPH
               </span>
-              <span className="hidden rounded-full border border-[#d8dce3]/30 bg-[#050507]/80 px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[#d8dce3] uppercase backdrop-blur-md sm:inline-flex">
+              <span className="hidden rounded-full border border-[#d8dce3]/30 bg-[#050507]/90 px-3 py-1 font-mono-tech text-[9.5px] tracking-[0.14em] text-[#d8dce3] uppercase sm:inline-flex">
                 DRAG TO ORBIT · CLICK NODE
               </span>
             </div>
@@ -532,7 +532,7 @@ export function KnowledgeConstellation() {
               <button
                 type="button"
                 onClick={() => resetViewRef.current()}
-                className="absolute right-4 bottom-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-[#c8ced8]/22 bg-[#050507]/85 px-3 py-1.5 font-mono-tech text-[9.5px] tracking-[0.12em] text-[#9399a6] uppercase backdrop-blur-md transition hover:border-[#d8dce3]/50 hover:text-[#f5f6f8]"
+                className="absolute right-4 bottom-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-[#c8ced8]/22 bg-[#050507]/92 px-3 py-1.5 font-mono-tech text-[9.5px] tracking-[0.12em] text-[#9399a6] uppercase transition hover:border-[#d8dce3]/50 hover:text-[#f5f6f8]"
               >
                 <RotateCcw className="h-3 w-3" />
                 <span>Reset Orbit</span>

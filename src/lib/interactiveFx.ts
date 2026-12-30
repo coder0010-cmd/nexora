@@ -17,6 +17,8 @@ export function initInteractiveFx(): () => void {
   let pointerX = -9999;
   let pointerY = -9999;
   let activeSpotlight: HTMLElement | null = null;
+  let isScrolling = false;
+  let scrollTimer = 0;
 
   const clearSpotlight = () => {
     if (activeSpotlight) {
@@ -27,6 +29,7 @@ export function initInteractiveFx(): () => void {
 
   const updateFrame = () => {
     rafId = 0;
+    if (isScrolling) return;
     const el = document.elementFromPoint(pointerX, pointerY) as HTMLElement | null;
     const spotTarget = el?.closest?.(SPOTLIGHT_SELECTOR) as HTMLElement | null;
 
@@ -45,7 +48,7 @@ export function initInteractiveFx(): () => void {
   };
 
   const onPointerMove = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || isScrolling) return;
     pointerX = e.clientX;
     pointerY = e.clientY;
     if (!rafId) {
@@ -53,17 +56,30 @@ export function initInteractiveFx(): () => void {
     }
   };
 
+  const onScroll = () => {
+    isScrolling = true;
+    clearSpotlight();
+    if (scrollTimer) window.clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(() => {
+      isScrolling = false;
+      scrollTimer = 0;
+    }, 150);
+  };
+
   const onPointerLeave = () => {
     clearSpotlight();
   };
 
   document.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('pointerleave', onPointerLeave, { passive: true });
   window.addEventListener('blur', onPointerLeave, { passive: true });
 
   return () => {
     if (rafId) window.cancelAnimationFrame(rafId);
+    if (scrollTimer) window.clearTimeout(scrollTimer);
     document.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('scroll', onScroll);
     document.removeEventListener('pointerleave', onPointerLeave);
     window.removeEventListener('blur', onPointerLeave);
     clearSpotlight();
