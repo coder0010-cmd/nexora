@@ -44,14 +44,14 @@ export const SITE_CONFIG = {
     ],
   },
   footer: {
-    copyright: `© ${new Date().getFullYear()} NEXORA · Created by Abhishek. Independent AI & Technology Platform.`,
+    copyright: `© ${new Date().getFullYear()} NEXORA · Part of ANTHROX Group · Built by Abhishek Jha.`,
     editionNote:
-      'Includes HELIX Bio-AI Lab (Idea by Ved), Silicon Universe 3D GPU Lab & AETHER-X Aerospace Studio (Created by Abhishek)',
+      'Includes AXIOM AI · AERION · Silicon Universe · AETHER-X · HELIX (Idea by Ved) · ATLAS · QUANTUM · ALCHEMY · VITALIS · Tokamak (Concept by Harsh) · COSMOS',
     socialLinks: [
-      { label: 'GitHub', href: '#github-placeholder', note: 'Repository link slot' },
-      { label: 'X / Dispatch', href: '#x-placeholder', note: 'Editorial feed slot' },
-      { label: 'Research RSS', href: '#rss-placeholder', note: 'Feed endpoint slot' },
-      { label: 'Contact', href: '#contact-placeholder', note: 'Direct channel slot' },
+      { label: 'ANTHROX Group', href: 'https://coder0010-cmd.github.io/anthrox/', note: 'Parent Technology Group' },
+      { label: 'AETHERON', href: 'https://coder0010-cmd.github.io/aetheron/', note: 'Engineering & Dark Matter Institute' },
+      { label: 'Portfolio', href: 'https://coder0010-cmd.github.io/abhishek-jha-portfolio/', note: 'Abhishek Jha Developer Portfolio' },
+      { label: 'GitHub', href: 'https://github.com/coder0010-cmd', note: 'Public Repositories (@coder0010-cmd)' },
     ],
   },
 } as const;
