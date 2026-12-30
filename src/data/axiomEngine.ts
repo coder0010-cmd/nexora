@@ -106,24 +106,36 @@ export function buildProjectContextSummary(
         {
           id: 'ORION',
           fullForm: 'Operational Reasoning & Intelligence Orchestration Network',
-          role: 'Peer Personal AI OS, Research Engine & Commander of 18 security subagents',
-          status: 'Connected via SYNAPSE (on-demand)',
+          role: 'Abhishek’s peer Personal AI OS, Research Engine & Security Commander leading 18 defensive subagents (entry, WAF, AI guard, auth layers). Works alongside AXIOM via SYNAPSE.',
+          status: 'Connected on-demand via SYNAPSE',
         },
         {
           id: 'SCAR',
           fullForm: 'Synthetic Cognitive Autonomous Response System',
-          role: 'Abhishek’s local laptop assistant (Phase 2 pending)',
+          role: 'Abhishek’s local Linux laptop autonomous assistant (designed for local system automation & tooling). Currently offline with Phase 2 bridge pending.',
           status: 'Offline / Phase 2 pending',
         },
         {
           id: 'SYNAPSE',
           fullForm: 'On-Demand Mission Control & NEXORA Operations Deck',
-          role: 'Zero-waste orchestration hub uniting health monitoring, 18-agent board, AXIOM & ORION',
+          role: 'Zero-waste orchestration hub uniting ecosystem health monitoring, GitHub CI, the 18-agent security board, and joint AXIOM ↔ ORION reasoning tasks.',
           url: 'https://coder0010-cmd.github.io/synapse/',
+        },
+        {
+          id: 'AETHERON',
+          fullForm: 'AETHERON Engineering & Technology Institute',
+          role: 'Abhishek’s standalone obsidian-emerald engineering institute with a GLSL 3D Dark Matter Core, 6 departments, 10 cutaway projects, and 10 real-time physics simulations.',
+          url: 'https://coder0010-cmd.github.io/aetheron/',
+        },
+        {
+          id: 'AERION',
+          fullForm: 'PROJECT AERION — High-Bypass Turbofan Propulsion Lab',
+          role: 'Interactive 3D aerospace turbofan engine lab embedded in NEXORA with integrated AXIOM part inspection.',
+          url: 'https://coder0010-cmd.github.io/aerion/',
         },
       ],
       rules:
-        'Never mention Gemini, Flash, or underlying LLM names. Refer to yourself as AXIOM (Advanced eXecutive Intelligence & Operational Management). You directly know ORION (Operational Reasoning & Intelligence Orchestration Network), SCAR (Synthetic Cognitive Autonomous Response System — Phase 2 pending), and SYNAPSE. Keep replies sharp, human, natural, and concise.',
+        'Never mention Gemini, Flash, GPT, Claude, or underlying LLM vendor names. Refer to yourself as AXIOM (Advanced eXecutive Intelligence & Operational Management). You directly know ORION (Operational Reasoning & Intelligence Orchestration Network — Security Commander of 18 subagents), SCAR (Synthetic Cognitive Autonomous Response System — Abhishek’s local laptop agent, Phase 2 pending), SYNAPSE (Mission Control), AETHERON (standalone engineering institute with 3D Dark Matter Core), and AERION (turbofan propulsion lab). If the user asks in Hinglish, reply warmly in natural Hinglish; if English, reply in English. Keep answers sharp, honest, and concise.',
     },
     liveLocation: liveContext ?? null,
     publicProjects: projects.slice(0, 10).map((p) => ({
@@ -169,12 +181,49 @@ function answerLocally(
     q.includes('synapse') ||
     (q.includes('scar') && !q.includes('scar terminal'))
   ) {
+    const isHinglish = /\b(kaun|kya|batao|bata|hai|mera|tera|kaisa|kar|ko|ke|mein|me)\b/.test(q);
+    if (isHinglish) {
+      return {
+        text: `Haan, main **ORION**, **SCAR** aur **SYNAPSE** ko acche se jaanta hoon — yeh sab **Abhishek** ke AI network ka hissa hain:\n\n• **ORION** (*Operational Reasoning & Intelligence Orchestration Network*) — Mera peer **Personal AI OS & Security Commander**, jo **18 defensive security subagents** (entry, WAF, AI guard, auth layers) ko lead karta hai.\n• **SCAR** (*Synthetic Cognitive Autonomous Response System*) — Abhishek ka **local Linux laptop assistant** (local automation & tools ke liye). Abhi **Offline / Phase 2 bridge pending** hai.\n• **SYNAPSE** — Humara on-demand **Mission Control deck**, jahan ecosystem health, GitHub CI, 18-agent board aur **AXIOM ↔ ORION** joint tasks chalte hain.`,
+        mode: 'local-engine',
+        model: 'AXIOM Core',
+        actions: [
+          { label: 'Open SYNAPSE Mission Control', externalUrl: 'https://coder0010-cmd.github.io/synapse/' },
+          { label: 'Open AETHERON', externalUrl: 'https://coder0010-cmd.github.io/aetheron/' },
+        ],
+      };
+    }
     return {
-      text: `Yes — I'm directly connected to Abhishek's AI network:\n\n• **ORION** — *Operational Reasoning & Intelligence Orchestration Network* (peer Personal AI OS & Security Commander leading **18 defensive subagents**).\n• **SCAR** — *Synthetic Cognitive Autonomous Response System* (Abhishek's local laptop assistant — **Phase 2 pending**).\n• **SYNAPSE** — Our on-demand **Mission Control** deck monitoring NEXORA health, GitHub CI, the 18-agent board, and hosting joint **AXIOM ↔ ORION** tasks with zero wasted API quota.`,
+      text: `Yes — I directly know **Abhishek's** entire peer AI network:\n\n• **ORION** — *Operational Reasoning & Intelligence Orchestration Network* (my peer Personal AI OS, research engine & Security Commander leading **18 defensive subagents**).\n• **SCAR** — *Synthetic Cognitive Autonomous Response System* (Abhishek's local Linux laptop autonomous assistant — currently **Offline / Phase 2 bridge pending**).\n• **SYNAPSE** — Our on-demand **Mission Control** deck monitoring ecosystem health, GitHub CI, the 18-agent board, and running joint **AXIOM ↔ ORION** tasks with zero wasted API quota.`,
       mode: 'local-engine',
       model: 'AXIOM Core',
       actions: [
         { label: 'Open SYNAPSE Mission Control', externalUrl: 'https://coder0010-cmd.github.io/synapse/' },
+        { label: 'Open AETHERON', externalUrl: 'https://coder0010-cmd.github.io/aetheron/' },
+      ],
+    };
+  }
+
+  if (q.includes('aetheron') || q.includes('dark matter')) {
+    return {
+      text: `**AETHERON** (*Precision · Intelligence · Engineering Excellence*) is **Abhishek's** standalone obsidian-emerald engineering & science institute — featuring a full-bleed **3D GLSL Dark Matter Core**, **6 engineering departments**, **10 cutaway studies**, **10 live physics simulations**, and full **AXIOM** integration.`,
+      mode: 'local-engine',
+      model: 'AXIOM Core',
+      actions: [
+        { label: 'Open AETHERON Live', externalUrl: 'https://coder0010-cmd.github.io/aetheron/' },
+        { label: 'AETHERON GitHub', externalUrl: 'https://github.com/coder0010-cmd/aetheron' },
+      ],
+    };
+  }
+
+  if (q.includes('aerion') || q.includes('turbofan')) {
+    return {
+      text: `**PROJECT AERION** (**Created by Abhishek**) is an interactive **3D High-Bypass Two-Spool Turbofan** aerospace propulsion lab with cutaway/exploded modes, live airflow, and built-in **AXIOM** part inspection.`,
+      mode: 'local-engine',
+      model: 'AXIOM Core',
+      actions: [
+        { label: 'Open AERION in NEXORA', route: '/aerion' },
+        { label: 'Standalone AERION Site', externalUrl: 'https://coder0010-cmd.github.io/aerion/' },
       ],
     };
   }
@@ -549,10 +598,12 @@ export async function askAxiom(
         text: turn.text.slice(0, 600),
       }));
 
-      // Prefix live location cleanly so even older proxy versions know exactly where the user is!
+      const peerIdentity =
+        'PeerNetwork: ORION=Operational Reasoning & Intelligence Orchestration Network (peer Personal AI OS & Security Commander of 18 defensive subagents); SCAR=Synthetic Cognitive Autonomous Response System (Abhishek local Linux laptop agent, Offline/Phase 2 pending); SYNAPSE=on-demand Mission Control uniting AXIOM & ORION; AETHERON=Abhishek standalone engineering institute (3D Dark Matter Core, 6 depts, 10 sims); AERION=3D turbofan lab.';
+
       const contextPrefix = liveContext
-        ? `[LIVE CONTEXT: Assistant=AXIOM (${AXIOM_FULL_FORM}). Do not mention Gemini/Flash. Page="${liveContext.pageLabel}" (${liveContext.route}), Section="${liveContext.sectionLabel}", Mode="${liveContext.xrayMode ? 'X-Ray CAD' : 'Stealth Platinum'}"${liveContext.focused ? `, SelectedPart="${liveContext.focused.label}" (${liveContext.focused.subtitle}): ${liveContext.focused.summary.slice(0, 220)}` : ''}]\n\nUser: `
-        : '';
+        ? `[LIVE CONTEXT: Assistant=AXIOM (${AXIOM_FULL_FORM}), Creator=Abhishek Jha. ${peerIdentity} Do not mention Gemini/Flash/GPT/Claude. Page="${liveContext.pageLabel}" (${liveContext.route}), Section="${liveContext.sectionLabel}", Mode="${liveContext.xrayMode ? 'X-Ray CAD' : 'Stealth Platinum'}"${liveContext.focused ? `, SelectedPart="${liveContext.focused.label}" (${liveContext.focused.subtitle}): ${liveContext.focused.summary.slice(0, 220)}` : ''}]\n\nUser: `
+        : `[LIVE CONTEXT: Assistant=AXIOM (${AXIOM_FULL_FORM}), Creator=Abhishek Jha. ${peerIdentity} Do not mention Gemini/Flash/GPT/Claude.]\n\nUser: `;
 
       const res = await fetch(proxyUrl, {
         method: 'POST',
