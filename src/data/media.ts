@@ -9,6 +9,14 @@ const mediaUrl = (filename: string) =>
  * All assets are compressed WebP images for instant mobile & desktop loading.
  */
 export const MEDIA_ASSETS = {
+  aerionTurbofan: {
+    id: 'media-aerion-turbofan',
+    src: mediaUrl('project-aerion-turbofan.webp'),
+    alt: 'Photorealistic cutaway of a modern high-bypass two-spool turbofan jet engine showing wide-chord fan blades, compressor stages, glowing combustor, turbine, and chevron exhaust nozzle',
+    aspect: '16/9',
+    focalPoint: 'center center',
+    caption: 'PROJECT AERION interactive high-bypass two-spool turbofan cutaway.',
+  },
   heroChip: {
     id: 'media-hero-chip',
     src: mediaUrl('hero-chip.webp'),

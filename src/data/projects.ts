@@ -68,8 +68,8 @@ export const LAB_PROJECTS: LabProject[] = [
     internalRoute: '/aerion',
     liveUrl: 'https://coder0010-cmd.github.io/aerion/',
     repoUrl: 'https://github.com/coder0010-cmd/aerion',
-    media: MEDIA_ASSETS.aetherXStudio,
-    gallery: [MEDIA_ASSETS.aetherXStudio],
+    media: MEDIA_ASSETS.aerionTurbofan,
+    gallery: [MEDIA_ASSETS.aerionTurbofan],
     technologies: ['React Three Fiber', 'Three.js', 'TypeScript', 'Zustand', 'Web Audio API', 'AXIOM AI'],
     features: [
       '37 interactive 3D turbofan components across 10 aerospace systems with solid cutaway shells',

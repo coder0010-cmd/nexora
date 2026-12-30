@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { MediaAsset } from '../../types/content';
+import { AerionInteractivePreview } from '../lab/AerionInteractivePreview';
 
 interface MediaFrameProps {
   asset: MediaAsset;
@@ -22,6 +23,16 @@ export function MediaFrame({
 }: MediaFrameProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const hasError = failedSrc === asset.src;
+
+  if (asset.id === 'media-aerion-turbofan' && !hasError) {
+    return (
+      <AerionInteractivePreview
+        asset={asset}
+        topRightTag={topRightTag}
+        aspectClass={aspectClass}
+      />
+    );
+  }
 
   return (
     <div
