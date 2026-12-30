@@ -106,20 +106,14 @@ export function buildProjectContextSummary(
         {
           id: 'ORION',
           fullForm: 'Operational Reasoning & Intelligence Orchestration Network',
-          role: 'Abhishek’s peer Personal AI OS, Research Engine & Security Commander leading 18 defensive subagents (entry, WAF, AI guard, auth layers). Works alongside AXIOM via SYNAPSE.',
-          status: 'Connected on-demand via SYNAPSE',
+          role: 'Abhishek’s peer Personal AI OS, Research Engine & Security Commander leading 18 defensive subagents.',
+          status: 'Private / On-demand',
         },
         {
           id: 'SCAR',
           fullForm: 'Synthetic Cognitive Autonomous Response System',
           role: 'Abhishek’s local Linux laptop autonomous assistant (designed for local system automation & tooling). Currently offline with Phase 2 bridge pending.',
           status: 'Offline / Phase 2 pending',
-        },
-        {
-          id: 'SYNAPSE',
-          fullForm: 'On-Demand Mission Control & NEXORA Operations Deck',
-          role: 'Zero-waste orchestration hub uniting ecosystem health monitoring, GitHub CI, the 18-agent security board, and joint AXIOM ↔ ORION reasoning tasks.',
-          url: 'https://coder0010-cmd.github.io/synapse/',
         },
         {
           id: 'AETHERON',
@@ -188,8 +182,7 @@ function answerLocally(
         mode: 'local-engine',
         model: 'AXIOM Core',
         actions: [
-          { label: 'Open SYNAPSE Mission Control', externalUrl: 'https://coder0010-cmd.github.io/synapse/' },
-          { label: 'Open AETHERON', externalUrl: 'https://coder0010-cmd.github.io/aetheron/' },
+        { label: 'Open AETHERON', externalUrl: 'https://coder0010-cmd.github.io/aetheron/' },
         ],
       };
     }
@@ -198,7 +191,6 @@ function answerLocally(
       mode: 'local-engine',
       model: 'AXIOM Core',
       actions: [
-        { label: 'Open SYNAPSE Mission Control', externalUrl: 'https://coder0010-cmd.github.io/synapse/' },
         { label: 'Open AETHERON', externalUrl: 'https://coder0010-cmd.github.io/aetheron/' },
       ],
     };
