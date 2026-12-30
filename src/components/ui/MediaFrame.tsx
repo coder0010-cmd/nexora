@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { INTERACTIVE_PREVIEWS } from '../../data/interactivePreviews';
 import type { MediaAsset } from '../../types/content';
-import { AerionInteractivePreview } from '../lab/AerionInteractivePreview';
+import { InteractiveProjectPreview } from '../lab/InteractiveProjectPreview';
 
 interface MediaFrameProps {
   asset: MediaAsset;
@@ -23,11 +24,13 @@ export function MediaFrame({
 }: MediaFrameProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const hasError = failedSrc === asset.src;
+  const interactiveConfig = INTERACTIVE_PREVIEWS[asset.id];
 
-  if (asset.id === 'media-aerion-turbofan' && !hasError) {
+  if (interactiveConfig && !hasError) {
     return (
-      <AerionInteractivePreview
+      <InteractiveProjectPreview
         asset={asset}
+        config={interactiveConfig}
         topRightTag={topRightTag}
         aspectClass={aspectClass}
       />
