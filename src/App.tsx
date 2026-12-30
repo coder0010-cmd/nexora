@@ -14,6 +14,7 @@ import { useRouter } from './context/useRouter';
 import { initInteractiveFx } from './lib/interactiveFx';
 import { initGlobalSoundEngine } from './lib/soundEngine';
 import { AboutPage } from './pages/AboutPage';
+import { AerionPage } from './pages/AerionPage';
 import { AetherPage } from './pages/AetherPage';
 import { BioAIPage } from './pages/BioAIPage';
 import { ExplorerPage } from './pages/ExplorerPage';
@@ -37,6 +38,8 @@ function PageSwitch() {
       return <BioAIPage slug={route.slug} />;
     case '/aether-x':
       return <AetherPage slug={route.slug} />;
+    case '/aerion':
+      return <AerionPage />;
     case '/explorer':
       return <ExplorerPage slug={route.slug} />;
     case '/research':

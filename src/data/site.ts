@@ -94,21 +94,27 @@ export const NAV_ITEMS: NavItem[] = [
     description: 'Conceptual 3D aerospace modular design studio & pure-physics simulator',
   },
   {
+    label: 'Aerion',
+    path: '/aerion',
+    code: '06',
+    description: 'Interactive 3D high-bypass turbofan engine lab with live AXIOM integration',
+  },
+  {
     label: 'Explorer',
     path: '/explorer',
-    code: '06',
+    code: '07',
     description: 'Editorial coverage across AI, semiconductors, robotics, and quantum',
   },
   {
     label: 'Research',
     path: '/research',
-    code: '07',
+    code: '08',
     description: 'Technical notes, open experiments, and structured research entries',
   },
   {
     label: 'About',
     path: '/about',
-    code: '08',
+    code: '09',
     description: 'Creator profile, independent purpose, and content architecture',
   },
 ];

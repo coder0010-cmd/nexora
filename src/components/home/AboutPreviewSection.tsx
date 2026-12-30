@@ -1,9 +1,10 @@
-import { ArrowUpRight, Compass, Cpu, Dna, FlaskConical, Wrench } from 'lucide-react';
+import { ArrowUpRight, Compass, Cpu, Dna, FlaskConical, Wind, Wrench } from 'lucide-react';
 import { useRouter } from '../../context/useRouter';
 import { useWorkspace } from '../../context/useWorkspace';
 import { SITE_CONFIG } from '../../data';
 
 const LAB_DIRECTORY = [
+  { label: 'PROJECT AERION', code: 'TURBOFAN', route: '/aerion', icon: Wind },
   { label: 'Silicon Universe', code: 'AD102', route: '/silicon', icon: Cpu },
   { label: 'HELIX Bio-AI', code: 'B-DNA', route: '/bio-ai', icon: Dna },
   { label: 'AETHER-X Studio', code: 'AERO', route: '/aether-x', icon: Compass },

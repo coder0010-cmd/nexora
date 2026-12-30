@@ -27,7 +27,7 @@ export const CONSTELLATION_NODES: ConstellationNode[] = [
       { label: 'Render', value: 'Three.js + X-Ray CAD' },
     ],
     route: '/',
-    connections: ['aether-x', 'silicon-universe', 'helix', 'tokamak', 'cosmos', 'atlas', 'quantum', 'alchemy', 'vitalis', 'webgl-glsl'],
+    connections: ['aether-x', 'aerion', 'silicon-universe', 'helix', 'tokamak', 'cosmos', 'atlas', 'quantum', 'alchemy', 'vitalis', 'webgl-glsl'],
   },
   {
     id: 'atlas',
@@ -88,6 +88,22 @@ export const CONSTELLATION_NODES: ConstellationNode[] = [
     ],
     externalUrl: 'https://coder0010-cmd.github.io/vitalis/',
     connections: ['nexora-core', 'atlas', 'molecular-ai', 'webgl-glsl'],
+  },
+  {
+    id: 'aerion',
+    label: 'PROJECT AERION',
+    code: 'LAB-10',
+    group: 'project',
+    position: [-1.45, 1.55, -0.85],
+    summary:
+      'Interactive 3D high-bypass two-spool turbofan laboratory with cutaway/slicer, airflow, Brayton diagrams, and live AXIOM part sync.',
+    specs: [
+      { label: 'Anatomy', value: '37 Parts · 10 Systems' },
+      { label: 'AI Sync', value: 'Built-in + NEXORA AXIOM' },
+    ],
+    route: '/aerion',
+    externalUrl: 'https://coder0010-cmd.github.io/aerion/',
+    connections: ['nexora-core', 'aether-x', 'webgl-glsl', 'physics-sim'],
   },
   {
     id: 'aether-x',
