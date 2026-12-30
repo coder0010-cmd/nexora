@@ -102,8 +102,28 @@ export function buildProjectContextSummary(
       fullForm: AXIOM_FULL_FORM,
       platform: 'NEXORA',
       creator: 'Abhishek Jha',
+      peerNetwork: [
+        {
+          id: 'ORION',
+          fullForm: 'Operational Reasoning & Intelligence Orchestration Network',
+          role: 'Peer Personal AI OS, Research Engine & Commander of 18 security subagents',
+          status: 'Connected via SYNAPSE (on-demand)',
+        },
+        {
+          id: 'SCAR',
+          fullForm: 'Synthetic Cognitive Autonomous Response System',
+          role: 'Abhishek’s local laptop assistant (Phase 2 pending)',
+          status: 'Offline / Phase 2 pending',
+        },
+        {
+          id: 'SYNAPSE',
+          fullForm: 'On-Demand Mission Control & NEXORA Operations Deck',
+          role: 'Zero-waste orchestration hub uniting health monitoring, 18-agent board, AXIOM & ORION',
+          url: 'https://coder0010-cmd.github.io/synapse/',
+        },
+      ],
       rules:
-        'Never mention Gemini, Flash, or underlying LLM names. Refer to yourself as AXIOM (Advanced eXecutive Intelligence & Operational Management). If the user asks where they are or what part is open, use liveLocation directly. Keep replies sharp, human, natural, and concise.',
+        'Never mention Gemini, Flash, or underlying LLM names. Refer to yourself as AXIOM (Advanced eXecutive Intelligence & Operational Management). You directly know ORION (Operational Reasoning & Intelligence Orchestration Network), SCAR (Synthetic Cognitive Autonomous Response System — Phase 2 pending), and SYNAPSE. Keep replies sharp, human, natural, and concise.',
     },
     liveLocation: liveContext ?? null,
     publicProjects: projects.slice(0, 10).map((p) => ({
@@ -140,6 +160,21 @@ function answerLocally(
       actions: [
         { label: 'Explore Silicon Lab', route: '/silicon' },
         { label: 'Open AETHER-X', route: '/aether-x' },
+      ],
+    };
+  }
+
+  if (
+    q.includes('orion') ||
+    q.includes('synapse') ||
+    (q.includes('scar') && !q.includes('scar terminal'))
+  ) {
+    return {
+      text: `Yes — I'm directly connected to Abhishek's AI network:\n\n• **ORION** — *Operational Reasoning & Intelligence Orchestration Network* (peer Personal AI OS & Security Commander leading **18 defensive subagents**).\n• **SCAR** — *Synthetic Cognitive Autonomous Response System* (Abhishek's local laptop assistant — **Phase 2 pending**).\n• **SYNAPSE** — Our on-demand **Mission Control** deck monitoring NEXORA health, GitHub CI, the 18-agent board, and hosting joint **AXIOM ↔ ORION** tasks with zero wasted API quota.`,
+      mode: 'local-engine',
+      model: 'AXIOM Core',
+      actions: [
+        { label: 'Open SYNAPSE Mission Control', externalUrl: 'https://coder0010-cmd.github.io/synapse/' },
       ],
     };
   }
